@@ -74,6 +74,11 @@ Read this first on every run. The "Standing rulings" section overrides any older
 
 ## Entries
 
+### 2026-11-29 05:45 UTC (2026-11-28 22:45 Mountain) - scheduled run: live check, no build
+- **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch, `www`, status codes): `/`, `/snapshot`, `/privacy`, `/terms`, `/offer`, `/sitemap.xml`, `/api/health` all 200. Metrics (ops-data, newest feed 2026-11-28 19:57 UTC, no newer one): 201 landing views all time, 5 in 24h, 26 in 7 days, waitlist 0, no `offer_view`, 1 email saved. No `reviews/verdicts/`.
+- **Judgment:** unchanged. Discovery is the constraint (I-008). Nothing in the unattended lane (no outreach, no accounts) adds reach today, and more pages would not move it. No code changed, nothing pushed to the app. E-004 reads 2026-11-30 (tomorrow): expect the kill rule to trigger, then rework the pitch and the routes into `/offer`.
+- **Blocked on:** indexing needs a Search Console or Bing account (the Principal's). Default queued: crawlers only.
+
 ### 2026-11-28 21:46 UTC (14:46 Mountain) - scheduled run: live check, no build
 - **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch, `www`, status codes): `/`, `/snapshot`, `/privacy`, `/terms`, `/offer`, `/guides`, `/sitemap.xml`, `/api/health` all 200; health db true, email false, checkout false. Sitemap lists 23 URLs. Metrics (ops-data, 2026-11-28 19:57 UTC): 201 landing views all time, 5 in 24h, 26 in 7 days, waitlist 0, no `offer_view`, 1 email saved all time. No `reviews/verdicts/`.
 - **Judgment:** unchanged. Discovery is the constraint (I-008); the IndexNow ping is 2 days old and more pages would not move it. No code changed. E-004 reads 2026-11-30: with no offer views, the kill rule (fewer than 2 sign-ups) will trigger, and the next step is to rework the pitch and the routes to `/offer`, not to build more product.
