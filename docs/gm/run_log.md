@@ -74,6 +74,11 @@ Read this first on every run. The "Standing rulings" section overrides any older
 
 ## Entries
 
+### 2026-11-30 21:45 UTC (14:45 Mountain) - scheduled run: live check, no build
+- **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch, `www`, status codes): `/`, `/snapshot`, `/privacy`, `/terms`, `/offer`, `/api/health` all 200; health db true, email false, checkout false. Metrics (ops-data, 2026-11-30 08:10 UTC, newest feed): 204 landing views all time, 1 in 24h, 25 in 7 days, waitlist 0. No `reviews/verdicts/`. Did not run the `site:` search.
+- **Judgment:** unchanged. Discovery is the constraint (I-008); nothing in the unattended lane adds reach. No code changed. Daily brief already written this morning.
+- **Blocked on:** indexing needs a Search Console or Bing account (the Principal's). Default queued: crawlers only.
+
 ### 2026-11-30 13:46 UTC (06:46 Mountain) - scheduled run: live check, weekly outer pass, daily brief
 - **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch, `www`, status codes): `/`, `/snapshot`, `/privacy`, `/terms`, `/offer`, `/sitemap.xml`, `/api/health` all 200; health db up, email off, checkout off. Metrics (ops-data, 2026-11-30 08:10 UTC): 204 landing views all time, 1 in 24h, 25 in 7 days, waitlist 0, no `offer_view`. No `reviews/verdicts/`. A `site:` web search returns nothing from the site.
 - **Did:** Monday outer pass (logged in `learnings.md`, no rule change). Wrote the daily brief. No app change: nothing buildable moves discovery without the Principal's Search Console account.
