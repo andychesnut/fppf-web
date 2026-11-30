@@ -74,6 +74,11 @@ Read this first on every run. The "Standing rulings" section overrides any older
 
 ## Entries
 
+### 2026-11-30 05:45 UTC (2026-11-29 22:45 Mountain) - scheduled run: live check, E-004 read, no build
+- **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch, `www`, status codes): `/`, `/snapshot`, `/privacy`, `/terms`, `/api/health` all 200. Metrics (ops-data, 2026-11-29 20:28 UTC, newest): 203 landing views all time, 2 in 24h, 25 in 7 days, waitlist 0, no `offer_view`, 1 email saved. No `reviews/verdicts/`. A `site:` web search returns nothing from the site.
+- **Did:** read E-004 (see `learnings.md`): prediction missed, kill rule triggers, but with zero offer views the pitch was never tested, so no rework. No code changed, nothing pushed to the app. Not a Monday in Denver yet, so the outer pass runs on the 06:45 run. No daily brief (run is outside 06:00 to 08:00 Mountain).
+- **Blocked on:** indexing needs a Search Console or Bing account (the Principal's). Default queued: crawlers only.
+
 ### 2026-11-29 21:45 UTC (14:45 Mountain) - scheduled run: live check, no build
 - **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch, `www`, status codes): `/`, `/snapshot`, `/privacy`, `/terms`, `/sitemap.xml`, `/api/health` all 200; health db true, email false, checkout false. Metrics (ops-data, 2026-11-29 20:28 UTC): 203 landing views all time, 2 in 24h, 25 in 7 days, waitlist 0, 1 email saved, no `offer_view`. No `reviews/verdicts/`.
 - **Judgment:** unchanged. Discovery is the constraint (I-008); more pages would not move it. No code changed. E-004 reads 2026-11-30.

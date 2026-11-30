@@ -139,3 +139,8 @@ Landing views per 24h: 71 before the filter, 48, 20, then 10 (feed 2026-11-21 07
 
 ## 2026-11-26 - E-004 read, day 4 of 7
 - `offer_view` still zero; landing views 6 in 24h. `/offer` was only linked from guides; the footer now links it from every page. Prediction and kill rule unchanged (read 2026-11-30). Search for `site:firstprinciplesmoney.com` still shows nothing indexed, so the constraint is discovery, not the pitch.
+
+## 2026-11-30 - E-004 read, day 7
+- Result (ops-data feed, 2026-11-29 20:28 UTC, newest available): `offer_view` none, waitlist 0, landing views 203 all time, 25 in 7 days. Prediction (50 views, 10 starts, 5 sign-ups) missed. Kill rule (fewer than 2 sign-ups) triggers.
+- Reading: with zero offer views, the pitch was never tested. The channel is the problem, as the 2026-11-23 caveat said. Reworking the pitch now would be guessing. Decision: keep `/offer` as is, do not rebuild it, and re-read E-004 only once there are at least 50 offer views. Public `site:firstprinciplesmoney.com` search still returns nothing from the site (checked 2026-11-30).
+- Next: the 2026-12-24 `site:` check stands. Distribution beyond crawlers needs an account the Principal controls (Search Console).
