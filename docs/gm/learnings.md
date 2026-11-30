@@ -144,3 +144,6 @@ Landing views per 24h: 71 before the filter, 48, 20, then 10 (feed 2026-11-21 07
 - Result (ops-data feed, 2026-11-29 20:28 UTC, newest available): `offer_view` none, waitlist 0, landing views 203 all time, 25 in 7 days. Prediction (50 views, 10 starts, 5 sign-ups) missed. Kill rule (fewer than 2 sign-ups) triggers.
 - Reading: with zero offer views, the pitch was never tested. The channel is the problem, as the 2026-11-23 caveat said. Reworking the pitch now would be guessing. Decision: keep `/offer` as is, do not rebuild it, and re-read E-004 only once there are at least 50 offer views. Public `site:firstprinciplesmoney.com` search still returns nothing from the site (checked 2026-11-30).
 - Next: the 2026-12-24 `site:` check stands. Distribution beyond crawlers needs an account the Principal controls (Search Console).
+
+## 2026-11-30 - weekly outer pass
+- Calibration: predictions due this week were E-004 (missed, untested because no offer views) and the crawler filter (held earlier). Process failures: none. No rule change. Reach, not the product, is the constraint; more guides did not move it in 12 days. The 2026-12-24 `site:` check stands.
