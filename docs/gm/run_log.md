@@ -74,6 +74,11 @@ Read this first on every run. The "Standing rulings" section overrides any older
 
 ## Entries
 
+### 2026-12-01 21:45 UTC (14:45 Mountain) - scheduled run: live check, no build
+- **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch, `www`, status codes): `/`, `/snapshot`, `/privacy`, `/terms`, `/offer`, `/api/health` all 200; health db true, email false, checkout false. Metrics (ops-data, 2026-12-01 01:55 UTC, still the newest feed): 204 landing views all time, 1 in 24h, 23 in 7 days, waitlist 0. No `reviews/verdicts/`.
+- **Judgment:** unchanged. Discovery is the constraint (I-008); nothing in the unattended lane adds reach. No code changed, so no test or build run. No daily brief (outside 06:00 to 08:00 Mountain).
+- **Blocked on:** indexing needs a Search Console or Bing account (the Principal's). Default queued: crawlers only.
+
 ### 2026-12-01 13:45 UTC (06:45 Mountain) - scheduled run: live check, daily brief, no build
 - **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch, `www`, status codes): `/`, `/snapshot`, `/privacy`, `/terms`, `/offer`, `/api/health` all 200; health db true, email false, checkout false. Metrics (ops-data, 2026-12-01 01:55 UTC, newest feed): 204 landing views all time, 1 in 24h, 23 in 7 days, waitlist 0. No `reviews/verdicts/`. Did not run the `site:` search.
 - **Judgment:** unchanged. Discovery is the constraint (I-008); nothing in the unattended lane adds reach. No code changed, so no test or build run.
