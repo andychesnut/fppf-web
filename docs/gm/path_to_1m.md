@@ -7,6 +7,9 @@ Target date: 2027-11-17. Honest odds: under 5 percent for the full target (GM ju
 - Professional route: $99 a month means about 840 paying coaches or planners. Or about 170 credit unions or employers at $6,000 a year.
 - Subscriptions are the only route that makes ARR. The $49 one-time offer stays as a bridge and a demand test.
 
+## Rulings applied 2026-12-02
+Route B is deferred until consumer traction. No outreach. The stranger test is replaced by the live landing-to-start rate. Phase 0 gate now reads: landing-to-start rate measured, and the pitch rewritten if under 10 percent of landing viewers start (baseline unmeasured). Reinvestment at 30 percent of trailing revenue is approved.
+
 ## Two routes, run together
 **Route A, consumer subscription.** Free tools stay free. The paid plan is the monthly return: saved scenarios, what-if on real spending, a monthly "what moved" reading, reminders. Price test: $79 a year against $9 a month.
 **Route B, professional license.** Coaches, planners and credit unions give the tool to their clients. It fits the floor because the tool educates and assesses and the professional gives any advice. Inbound only until the Principal changes the outreach rule. Price test: $99 a month.
