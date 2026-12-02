@@ -161,3 +161,6 @@ Landing views per 24h: 71 before the filter, 48, 20, then 10 (feed 2026-11-21 07
 ## 2026-12-02 (06:46 Mountain run)
 
 No experiment reached a read. E-006 (CSV import) has no `spending_*` events in the 2026-12-02 02:14 UTC feed; too early to judge. Learning: when a feature moves data handling, update the privacy page in the same ship, not the next run.
+
+## 2026-12-02: Spending to What if
+- Shipped f8004f1. Prediction: of people who read a CSV, at least 30 percent press "Use it". Kill or rework if `spending_used` / `spending_read` is under 10 percent after 20 reads. Currently zero reads, so unmeasured.

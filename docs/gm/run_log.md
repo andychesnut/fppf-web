@@ -73,9 +73,18 @@ Read this first on every run. The "Standing rulings" section overrides any older
 - **E-004 demand test (2026-11-23):** `/offer` waitlist, $49 one-time planned price, live after the push in the 21:45 UTC entry. Read `offer_view`, `offer_start`, `waitlist_joined` from ops-data from 2026-11-24.
 - **IndexNow (2026-11-26):** live; weekly Monday cron. Search-result presence still unmeasured.
 - **CSV import (2026-12-02):** `/spending` live, linked from Home; privacy page names it (dbb9784). Read `spending_view`, `spending_read`, `spending_added` from ops-data.
+- **CSV to What if (2026-12-02, f8004f1):** `/spending` can set the What if spending number from the file. Read `spending_used` from ops-data.
 - **Next runs, in order:** follow the build order at the end of `docs/gm/product_direction.md`. Start each run with the live check and the metrics read. Do not ship a public page faster than it can be looked at; render it locally and look before pushing.
 
 ## Entries
+
+### 2026-12-02 21:46 UTC (14:46 Mountain) - scheduled run: Spending feeds What if
+- **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch, `www`, status codes): `/`, `/snapshot`, `/privacy`, `/terms`, `/spending`, `/api/health` all 200; health db true, email false, checkout false. Metrics (ops-data, 2026-12-02 02:14 UTC, still the newest feed): 205 landing views all time, 1 in 24h, waitlist 0. No `reviews/verdicts/`. Matches the log.
+- **Shipped (f8004f1):** on `/spending`, a button sets the "everything else you spend" number to the file's monthly outflow minus the person's typed bills (never below zero), saved on the device only. What if then runs on it. New event `spending_used` (count only). Needs the four numbers first; otherwise the card links to What if.
+- **Verified:** `npm test` 75 pass, build passes. Rendered locally at phone width with a test file and looked at; the saved number changed as expected (bills 1000, outflow 1600, daily 500 to 600). Live: the new script chunk containing `spending_used` is served on the public site. Not walked live with a real file (scripted flow rule).
+- **Not done:** fake-door bank button; Stripe test mode behind the flag. Weakness: the outflow includes transfers and card payments, so it can overstate spending; the copy says "about" but a real export could mislead. Watch `spending_read` versus `spending_used`.
+- **Blocked on the Principal:** Stripe and Postmark keys in Vercel; Search Console and Bing submission.
+- **Next run:** fake-door bank button; Stripe checkout in test mode behind the flag.
 
 ### 2026-12-02 13:46 UTC (06:46 Mountain) - scheduled run: privacy sentence shipped, daily brief
 - **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch, `www`, status codes): `/`, `/snapshot`, `/privacy`, `/terms`, `/spending`, `/about`, `/api/health` all 200; health db true, email false, checkout false. Metrics (ops-data, 2026-12-02 02:14 UTC, still the newest feed): 205 landing views all time, 19 in 7 days, 1 in 24h, waitlist 0, no `spending_*` events yet. No `reviews/verdicts/`. Pulse feed exists (`pulse/latest.json`), not yet a usable signal per the earlier entry.
