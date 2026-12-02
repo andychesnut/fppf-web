@@ -1,0 +1,36 @@
+name: Social pulse
+# Daily: read public posts about personal finance pain points and commit a themed tally to ops-data (pulse/).
+# Public sources only. No logins, no outreach, no authors stored.
+on:
+  schedule:
+    - cron: '41 12 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ops-data
+  cancel-in-progress: false
+jobs:
+  pulse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Collect
+        run: node scripts/pulse.mjs > /tmp/pulse-summary.json
+      - name: Commit to ops-data
+        run: |
+          cp -r pulse /tmp/pulse-out
+          git config user.name "fppf-ops"
+          git config user.email "ops@users.noreply.github.com"
+          git checkout ops-data
+          mkdir -p pulse/history
+          cp /tmp/pulse-out/latest.json pulse/latest.json
+          cp /tmp/pulse-out/latest.json "pulse/history/$(date -u +%Y-%m-%d).json"
+          git add pulse
+          git commit -m "pulse: $(date -u +%Y-%m-%d)" || exit 0
+          git push origin ops-data
