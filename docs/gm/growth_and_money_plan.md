@@ -19,7 +19,7 @@ Current: 23 landing views in 7 days, mostly unknown. Tactics, in order, none of 
 - **Kill rule:** if weekly landing views are under 60 on 2026-12-30, stop guides and spend the effort on 2 only.
 
 ## 3. Product: one change per run until real users appear
-Next three, in order:
+Direction decided 2026-12-02 (see `product_direction.md`): CSV import and a real spending reading first. Then, in order:
 1. Share card on `/keep` (above).
 2. A 2-minute path to the first reading from the landing page. Today it is 15 questions. Test a 5-question first pass (new experiment E-005, recorded in `learnings.md` before shipping).
 3. Return hook: the "Since <date>" card already exists. Add a copyable link that restores nothing private (no accounts), plus the email reminder only once email is on.

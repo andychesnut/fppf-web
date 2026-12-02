@@ -2,6 +2,26 @@
 
 Read this after the run log. It records what the Principal and the GM settled in the long working session of 2026-11-18 to 2026-11-19. **The live site does not match it yet.** Mock-ups are in `docs/design/`.
 
+## DECISION 2026-12-02 (supersedes the "four jobs" list below where they conflict)
+
+**Product:** the tool that shows whether you can afford the life you say you want, from your real spending, and lets you test a decision before you make it. Not a category budgeting app. The headline stays the Principal's (D-014).
+
+**Why:** competitor reviews show the incumbents (Monarch, YNAB, Rocket Money) fail on effort, broken bank sync, confusing method and billing, not on math. None of them starts from what you want, and none lets you test a decision first. The Principal's own D-014 says "what you want against what you have and how you spend". The live app has never touched real spending, so it cannot do the third part.
+
+**The loop:**
+1. Say what you want, in your words (built: `/start`).
+2. See how you actually spend. NEW: import a bank or card CSV export in the browser. It is read on the device and never sent or stored on our server. No bank login, no aggregator, no credentials held.
+3. Test a decision first (built: `/what-if`), now against real spending.
+4. Come back monthly: what moved and why (the "Since" card, extended).
+
+**Bank connection (Plaid or similar):** NOT now. It needs the floor changed (protected core, the Principal), counsel, and an aggregator account only the Principal can create. Gate: build it only if CSV import shows people want it. Test: a clearly labelled "connect your bank, not available yet" button that counts clicks (fake door), with an honest message after the click.
+
+**What we will not do:** category-by-category budgets, investment picks, advice.
+
+**Pitch to test (E-005):** "Can I afford this change?" in the first screen below the headline, with the CSV step as the first thing you do after answering what you want.
+
+**Order of work:** (1) CSV import and a spending reading, in the browser, with tests. (2) What-if on real spending. (3) Fake-door bank button. (4) Share card. (5) Monthly return.
+
 ## The story (source)
 
 The Principal's own words are in `docs/gospel/03-vision-strategy-culture.md` and they are the source. In short: everyone reaches a moment when they know the world is changing under them and cannot get off the path they are on. The bills have to be paid, so the days go to money in and money out. Once stuck, a person can be pushed into things they would not otherwise do.

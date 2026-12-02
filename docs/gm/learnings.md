@@ -147,3 +147,8 @@ Landing views per 24h: 71 before the filter, 48, 20, then 10 (feed 2026-11-21 07
 
 ## 2026-11-30 - weekly outer pass
 - Calibration: predictions due this week were E-004 (missed, untested because no offer views) and the crawler filter (held earlier). Process failures: none. No rule change. Reach, not the product, is the constraint; more guides did not move it in 12 days. The 2026-12-24 `site:` check stands.
+
+## 2026-12-02 - E-005, "Can I afford this change?" with real spending
+- Prediction: when a person can import their own spending in the browser and test a what-if against it, a larger share finish a reading and come back than with typed ranges only. Target after 100 real visitors: 20 percent import a file, 30 percent of importers use what-if.
+- Kill rule: if fewer than 5 percent of visitors who finish `/start` import a file by 2026-01-15, or the fake-door bank button gets under 10 clicks per 100 reading-finishers, drop connected accounts and CSV, and return to the quiz plus guides.
+- Basis: reviews show effort and sync failure are the incumbents' main losses. Unverified: whether our audience will export a CSV at all. That is exactly what this tests.

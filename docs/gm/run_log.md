@@ -4,6 +4,7 @@ Read this first on every run. The "Standing rulings" section overrides any older
 
 ## Standing rulings (latest first)
 
+- **2026-12-02. Product direction.** The product shows whether a person can afford the life they say they want, from their real spending, and lets them test a decision first. Not a category budgeting app. Real spending comes in by in-browser CSV import (nothing sent or stored server-side). Bank connection is gated on CSV demand, a fake-door test, and the Principal changing the floor and counsel signing off. Full text at the top of `docs/gm/product_direction.md`. Reason: competitor reviews and the Principal's own "how you spend" wording. The default if the Principal does not reply: floor unchanged.
 - **2026-11-23. How the GM asks the Principal for input.** Every ask is written as: "If you have time, [question]. Otherwise, by [absolute date], I'm going to [decision]." The GM then makes that decision on that date without waiting. Applies to chat, notifications and the daily brief decision queue. For items in the protected core (the floor, the Never list, the spend envelope), the default must be the safe status quo (keep it off, spend nothing), because only the Principal can change those.
 - **2026-11-23. "Blocked on the Principal" is not a valid run outcome.** Five runs (2026-11-21 evening to 2026-11-23 morning) built nothing while distribution and data work were unblocked; the Principal asked on 2026-11-23 whether there had been progress on product, users and money, and there had been almost none. From now on, a run blocked on the Principal works on distribution (pages written around the job to be done, the waitlist and price-intent test) or on data quality, and ships something. The traffic hold is treated as met unless the Principal says otherwise: he has tested and given feedback since 2026-11-19. The "Sleep on it" hold still stands. Product decision (GM): Variant 2 (the monthly review) is the input and Variant 1 (the monthly mirror) is the home, unless the Principal picks otherwise.
 - **2026-11-23. Demand test before more product.** A one-page offer for the money-against-mind score with a waitlist and a labelled launch price (nothing charged, rule R5), reached through the guides and new pages. Prediction within 7 days: 50 real visitors, 10 starts, 5 waitlist sign-ups. Kill rule: fewer than 2 sign-ups means rework the pitch before building more. Record it in `docs/gm/learnings.md` before shipping.
@@ -73,6 +74,11 @@ Read this first on every run. The "Standing rulings" section overrides any older
 - **Next runs, in order:** follow the build order at the end of `docs/gm/product_direction.md`. Start each run with the live check and the metrics read. Do not ship a public page faster than it can be looked at; render it locally and look before pushing.
 
 ## Entries
+
+### 2026-12-02 01:30 UTC - interactive: product direction decided
+- Decided the direction above after the Principal challenged three points (floor, audience, worldview). I conceded all three: my "no bank login" selling point was never checked against demand. Competitors reviewed: Monarch, YNAB, Rocket Money (public blog and aggregator reviews only, no counts).
+- Own failure: the 2026-11-23 standing ruling already said "blocked on the Principal" is not a valid outcome, and about eight runs from 2026-11-26 to 2026-12-01 logged exactly that. A week with no shipped change now triggers a push notification.
+- Next run ships CSV import and a spending reading, built and looked at locally before pushing.
 
 ### 2026-12-02 00:45 UTC (2026-12-01 17:45 Mountain) - interactive correction from the Principal
 - **Principal's finding:** nothing shipped since 2026-11-26; no product change, no social listening, no traffic plan, no monetization plan. Confirmed against the repo: true.
