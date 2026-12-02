@@ -1,0 +1,55 @@
+{
+  "collected_at": "2026-12-02T00:45:55.177Z",
+  "window_days": 14,
+  "status": {
+    "hn": {
+      "ok": true,
+      "n": 92
+    },
+    "stackexchange": {
+      "ok": true,
+      "n": 11
+    },
+    "reddit": {
+      "ok": false,
+      "error": "404"
+    },
+    "bluesky": {
+      "ok": false,
+      "error": "403"
+    }
+  },
+  "total_items": 102,
+  "themes": {
+    "hard to stick with": 0,
+    "too manual or complex": 0,
+    "guilt and shame": 0,
+    "paycheck to paycheck": 0,
+    "where did it go": 0,
+    "values vs spending": 1,
+    "privacy and trust": 1,
+    "app shutdown or price": 0
+  },
+  "top": [
+    {
+      "source": "hn",
+      "text": "Goals don't work. Rely on your values",
+      "url": "https://news.ycombinator.com/item?id=50719073",
+      "score": 0,
+      "at": "2026-12-01T18:37:49Z",
+      "themes": [
+        "values vs spending"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "FCC approves 1M SpaceX data centers in space. Astronomers are dismayed",
+      "url": "https://news.ycombinator.com/item?id=50679577",
+      "score": 0,
+      "at": "2026-11-28T16:58:18Z",
+      "themes": [
+        "privacy and trust"
+      ]
+    }
+  ]
+}
