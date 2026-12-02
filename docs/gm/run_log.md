@@ -72,9 +72,17 @@ Read this first on every run. The "Standing rulings" section overrides any older
 - **Known cleanup, still open:** the gospel documents other than document 3 are out of date against the standing rulings (charter, RSI loop, rocks, issues, team, decisions status lines). The v1 plan and Product Brief still describe the six F's as the public framework.
 - **E-004 demand test (2026-11-23):** `/offer` waitlist, $49 one-time planned price, live after the push in the 21:45 UTC entry. Read `offer_view`, `offer_start`, `waitlist_joined` from ops-data from 2026-11-24.
 - **IndexNow (2026-11-26):** live; weekly Monday cron. Search-result presence still unmeasured.
+- **CSV import (2026-12-02):** `/spending` live, linked from Home. Read `spending_view`, `spending_read`, `spending_added` from ops-data.
 - **Next runs, in order:** follow the build order at the end of `docs/gm/product_direction.md`. Start each run with the live check and the metrics read. Do not ship a public page faster than it can be looked at; render it locally and look before pushing.
 
 ## Entries
+
+### 2026-12-02 06:00 UTC (2026-12-01 23:00 Mountain) - scheduled run: CSV import shipped
+- **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch): `/`, `/snapshot`, `/privacy`, `/terms`, `/about`, `/api/health` all 200. Metrics (ops-data, 2026-12-02 02:14 UTC): 205 landing views all time, 19 in 7 days, 1 in 24h, waitlist 0. No `reviews/verdicts/`. Matches the log.
+- **Shipped (392cf69):** `/spending`. A person picks a bank or card CSV; it is read in the browser tab (no upload, no storage), and shows the monthly outflow, charges that repeat (same merchant, about the same amount, three or more months), and the five largest payments. A button adds the repeating charges to the "Still want this?" review, saved on the device only. Home links to it. Events `spending_view`, `spending_read`, `spending_added` added (counts only). Handles quoted fields, debit/credit columns, and cards that list purchases as positive.
+- **Verified:** `npm test` 74 pass (7 new in `lib/spending.test.ts`), build passes, rendered locally at phone width with a test file and looked at. Live after push: `/spending` 200 with the page text, and `/home` carries the new link. Not walked on the live site with a real file (scripted flow rule); not tested with real bank exports from several banks.
+- **Not done / risks:** column detection is heuristic; real exports may fail. The privacy page does not yet name the CSV read explicitly; no data leaves the device, but add one sentence next run. No metric yet for use. Prediction recorded in learnings.
+- **Next run:** privacy sentence; what-if on real spending (use the monthly outflow as the daily-spend number); fake-door bank button; Stripe test mode behind the flag.
 
 ### 2026-12-02 02:30 UTC - interactive: rulings applied
 - **Shipped:** `/about` ("Why I built this", the Principal's words, first person, no name), footer link, sitemap entry. Tests 67 pass, build passes, rendered locally at phone width and looked at before pushing. Softened one word: he wrote "enslave us", the page says "end up owning us". The exact word is his to restore.

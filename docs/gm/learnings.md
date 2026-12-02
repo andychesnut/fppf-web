@@ -152,3 +152,8 @@ Landing views per 24h: 71 before the filter, 48, 20, then 10 (feed 2026-11-21 07
 - Prediction: when a person can import their own spending in the browser and test a what-if against it, a larger share finish a reading and come back than with typed ranges only. Target after 100 real visitors: 20 percent import a file, 30 percent of importers use what-if.
 - Kill rule: if fewer than 5 percent of visitors who finish `/start` import a file by 2026-01-15, or the fake-door bank button gets under 10 clicks per 100 reading-finishers, drop connected accounts and CSV, and return to the quiz plus guides.
 - Basis: reviews show effort and sync failure are the incumbents' main losses. Unverified: whether our audience will export a CSV at all. That is exactly what this tests.
+
+## 2026-12-02 - E-006: CSV import (`/spending`)
+- **Prediction:** of visitors who open `/spending`, at least 30 percent read a file within the same visit; of those, at least 40 percent add charges to the review. Read from `spending_view`, `spending_read`, `spending_added` in ops-data after 7 days with at least 10 real views.
+- **Kill rule:** under 10 percent reading a file means the export step is too hard for most people; rework (sample file, bank-by-bank instructions) before building bank connection. Bank connection stays gated on this result.
+- **Caveat:** real traffic is about 3 landing views a day, so the sample may take weeks to fill.
