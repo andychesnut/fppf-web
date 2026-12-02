@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-01T0155Z",
+  "collected_at": "2026-12-02T0214Z",
   "site": "https://www.firstprinciplesmoney.com",
   "home_status": "200",
   "health": {
@@ -10,7 +10,7 @@
   },
   "metrics": {
     "ok": true,
-    "generated_at": "2026-12-01T01:55:39.080Z",
+    "generated_at": "2026-12-02T02:14:15.596Z",
     "db": true,
     "waitlist": {
       "total": 0,
@@ -26,8 +26,8 @@
       },
       {
         "name": "landing_view",
-        "all_time": 204,
-        "last_7d": 23,
+        "all_time": 205,
+        "last_7d": 19,
         "last_24h": 1,
         "visitors_all_time": 197
       },
@@ -61,16 +61,16 @@
       },
       {
         "name": "start_step",
-        "all_time": 5,
-        "last_7d": 0,
-        "last_24h": 0,
+        "all_time": 6,
+        "last_7d": 1,
+        "last_24h": 1,
         "visitors_all_time": 1
       },
       {
         "name": "start_view",
-        "all_time": 3,
-        "last_7d": 0,
-        "last_24h": 0,
+        "all_time": 4,
+        "last_7d": 1,
+        "last_24h": 1,
         "visitors_all_time": 2
       }
     ],
