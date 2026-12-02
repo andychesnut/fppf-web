@@ -74,6 +74,13 @@ Read this first on every run. The "Standing rulings" section overrides any older
 
 ## Entries
 
+### 2026-12-02 00:45 UTC (2026-12-01 17:45 Mountain) - interactive correction from the Principal
+- **Principal's finding:** nothing shipped since 2026-11-26; no product change, no social listening, no traffic plan, no monetization plan. Confirmed against the repo: true.
+- **Did:** wrote `docs/gm/growth_and_money_plan.md` (pulse, traffic, product, money, with kill rules and dates). Built `scripts/pulse.mjs` and `.github/workflows/pulse.yml` (daily 12:41 UTC, writes `pulse/latest.json` to `ops-data`).
+- **Verified:** workflow dispatched twice. First run failed because my local test file was committed to main (my error; fixed, `pulse/` now ignored). Second run succeeded. Sources: Hacker News 92 items and Stack Exchange 11 items worked; Reddit RSS returned 404 and Bluesky 403. Theme counts are near zero and the top hits are noise (the regex matched "data"), so the pulse is not yet a usable signal.
+- **Not done:** no product change shipped this session. Next run ships the `/keep` share card per the plan.
+- **Next:** replace Reddit and Bluesky with sources that load from GitHub runners, tighten theme matching, and read `pulse/latest.json` at the start of each run.
+
 ### 2026-12-01 21:45 UTC (14:45 Mountain) - scheduled run: live check, no build
 - **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch, `www`, status codes): `/`, `/snapshot`, `/privacy`, `/terms`, `/offer`, `/api/health` all 200; health db true, email false, checkout false. Metrics (ops-data, 2026-12-01 01:55 UTC, still the newest feed): 204 landing views all time, 1 in 24h, 23 in 7 days, waitlist 0. No `reviews/verdicts/`.
 - **Judgment:** unchanged. Discovery is the constraint (I-008); nothing in the unattended lane adds reach. No code changed, so no test or build run. No daily brief (outside 06:00 to 08:00 Mountain).
