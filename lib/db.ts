@@ -45,6 +45,19 @@ export async function ready(): Promise<NeonQueryFunction<false, false> | null> {
         price int,
         unsubscribed boolean not null default false
       )`;
+      // A payment record. Stripe holds the card; we keep ids, email, amount and status.
+      await q`create table if not exists purchases (
+        id bigserial primary key,
+        ts timestamptz not null default now(),
+        stripe_session_id text not null unique,
+        stripe_payment_intent text,
+        stripe_customer_id text,
+        email text,
+        amount_total int,
+        currency text,
+        livemode boolean not null default false,
+        status text not null default 'paid'
+      )`;
     })().catch((e) => {
       schemaReady = null;
       throw e;

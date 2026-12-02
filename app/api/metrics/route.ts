@@ -26,7 +26,9 @@ export async function GET(req: Request) {
     const saves = await q`select count(*)::int as total, count(*) filter (where notify_full)::int as notify_full,
         count(*) filter (where ts > now() - interval '7 days')::int as last_7d from saves`;
     const waitlist = await q`select count(*)::int as total, count(*) filter (where ts > now() - interval '7 days')::int as last_7d from waitlist`;
-    return Response.json({ ok: true, generated_at: new Date().toISOString(), db: true, waitlist: waitlist[0], events, dropoff, price, stages, saves: saves[0] });
+    const purchases = await q`select count(*) filter (where livemode and status = 'paid')::int as paid, count(*) filter (where livemode and status = 'refunded')::int as refunded,
+        coalesce(sum(amount_total) filter (where livemode and status = 'paid'), 0)::int as paid_cents, count(*) filter (where not livemode)::int as test from purchases`;
+    return Response.json({ ok: true, generated_at: new Date().toISOString(), db: true, waitlist: waitlist[0], purchases: purchases[0], events, dropoff, price, stages, saves: saves[0] });
   } catch {
     return Response.json({ ok: false }, { status: 500 });
   }

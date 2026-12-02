@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Footer } from '@/components/Footer.tsx';
 import { Offer } from './Offer.tsx';
+import { checkoutOpen } from '@/lib/stripe.ts';
 
 export const metadata: Metadata = {
   title: 'The monthly money and mind review',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
+  const checkoutOn = checkoutOpen(process.env).ok;
   return (
     <>
       <main className="prose">
@@ -21,8 +23,10 @@ export default function Page() {
           <li>The few big costs that pull away from what you care about, in your own words.</li>
           <li>What is already right, so the good part gets said out loud.</li>
         </ul>
-        <p>The free version is live now. <Link href="/start">Try it first</Link>. The monthly review is not built yet, and this page is how we find out whether it is worth building.</p>
-        <Offer />
+        {checkoutOn
+          ? <p>The free version is live now. <Link href="/start">Try it first</Link>.</p>
+          : <p>The free version is live now. <Link href="/start">Try it first</Link>. The monthly review is not built yet, and this page is how we find out whether it is worth building.</p>}
+        <Offer checkoutOn={checkoutOn} />
         <p className="muted small">Education and self-assessment only. Not investment, tax, or legal advice. For adults 18 and older. No outcome is promised.</p>
       </main>
       <Footer />

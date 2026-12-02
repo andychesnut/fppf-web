@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { track } from '@/lib/client.ts';
 import { OFFER_PRICE } from '@/lib/waitlist.ts';
 
-export function Offer() {
+export function Offer({ checkoutOn = false }: { checkoutOn?: boolean }) {
   const [email, setEmail] = useState('');
   const [adult, setAdult] = useState(false);
   const [state, setState] = useState<'idle' | 'busy' | 'done'>('idle');
@@ -23,6 +23,33 @@ export function Offer() {
     } catch { setErr('Could not reach the server. Please try again.'); }
     setState('idle');
   }
+
+  async function pay(e: React.FormEvent) {
+    e.preventDefault();
+    setErr('');
+    setState('busy');
+    track('checkout_start', { price: OFFER_PRICE });
+    try {
+      const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ adult }) });
+      const j = await r.json().catch(() => ({ ok: false, error: 'Something went wrong.' }));
+      if (j.ok && j.url) { window.location.assign(j.url); return; }
+      setErr(j.error || 'Something went wrong. Nothing was charged.');
+    } catch { setErr('Could not reach the server. Nothing was charged.'); }
+    setState('idle');
+  }
+
+  if (checkoutOn) return (
+    <section>
+      <h2>${OFFER_PRICE}, one time</h2>
+      <p>One payment. It does not renew. <strong>Full refund within 14 days, no questions asked.</strong> You pay on Stripe&apos;s page, so we never see your card.</p>
+      <form onSubmit={pay} className="a-form">
+        <p><label><input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} /> I am 18 or older.</label></p>
+        <p className="small">By paying you agree to the <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy Policy</Link>. We store your email and a record of the payment.</p>
+        {err ? <p role="alert">{err}</p> : null}
+        <button type="submit" className="a-btn" disabled={state === 'busy' || !adult}>Pay ${OFFER_PRICE}</button>
+      </form>
+    </section>
+  );
 
   if (state === 'done') return <section><h2>You are on the list.</h2><p>We will write once, when the review opens. Nothing was charged.</p></section>;
   return (
