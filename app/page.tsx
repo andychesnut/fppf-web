@@ -1,12 +1,10 @@
 import Link from 'next/link';
 import { Footer } from '@/components/Footer.tsx';
 import { Track } from '@/components/Track.tsx';
-import { StartButton } from '@/components/StartButton.tsx';
-import { Maze } from '@/components/Maze.tsx';
-import { AppPreview, Proof } from '@/components/AppPreview.tsx';
+import { LandingTry } from '@/components/LandingTry.tsx';
 import { BRAND, TAGLINE } from '@/lib/site.ts';
 
-// The headline is the Principal's. The picture shows the idea. One button.
+// The headline is the Principal's. Next to it, the product itself: change a number and watch what moves.
 export default function Home() {
   return (
     <>
@@ -15,18 +13,10 @@ export default function Home() {
       <main className="wrap p-hero">
         <div className="p-copy">
           <h1>{TAGLINE}</h1>
-          <p className="p-lede"><strong>A free app that shows where your money and your mind don&apos;t line up.</strong> You say what matters most to you and where your money goes, and it shows you the gap.</p>
-          <ul className="p-gets">
-            <li>What matters most to you, next to where your money actually goes</li>
-            <li>Where the two don&apos;t line up</li>
-            <li>How long you could go without a paycheck, and what a new payment would do</li>
-          </ul>
-          <div className="p-cta"><StartButton /><span>Free. 15 questions, about ten minutes. No email, no account.</span></div>
+          <p className="p-lede">See what a decision does to your month before you make it. Try it with the numbers here, then with your own.</p>
         </div>
-        <Maze />
+        <LandingTry />
       </main>
-      <AppPreview />
-      <Proof />
       <Footer />
     </>
   );

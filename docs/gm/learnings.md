@@ -164,3 +164,9 @@ No experiment reached a read. E-006 (CSV import) has no `spending_*` events in t
 
 ## 2026-12-02: Spending to What if
 - Shipped f8004f1. Prediction: of people who read a CSV, at least 30 percent press "Use it". Kill or rework if `spending_used` / `spending_read` is under 10 percent after 20 reads. Currently zero reads, so unmeasured.
+
+## 2026-12-02 - E-007, landing page shows the product (working "what if" in the hero)
+- Change: the landing page lost the three bullets, the maze, the phone mock-up and the trust grid. Next to the Principal's headline there is now a working calculator on labelled example numbers. Asked for by the Principal: simplify, and show the value instead of telling it.
+- Prediction: at least 25 percent of landing viewers change a number (`landing_edit` over `landing_view`), and `start_view` over `landing_view` beats the old page (3 of 205, mostly the owner's own visits, so the old baseline is weak).
+- Kill rule: read after 100 new landing views or on 2026-12-23, whichever is first. Under 10 percent touching the calculator means the page still does not explain itself: restore the old page (`git revert` of this commit) and try a different first screen.
+- Revert word: "maze".

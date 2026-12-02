@@ -249,3 +249,14 @@ body:has(.a-screen) { background: var(--a-ground); }
 .a-row.a-stack .a-three { width: 100%; margin-top: 8px; } .a-row.a-stack > strong { display: flex; justify-content: space-between; width: 100%; }
 .s0 { background: #d5d8dd; }
 .p-mini { margin: 0; font-size: 14px; line-height: 1.4; color: var(--a-body); }
+
+/* Landing: the working "what if" card next to the headline. */
+.p-try { flex: 1 1 400px; max-width: 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px; background: var(--a-ground); border: 1px solid var(--a-line); border-radius: 22px; padding: 18px; font-family: var(--text); color: var(--a-ink); }
+.p-try-ask { display: flex; flex-direction: column; gap: 10px; } .p-try-ask > label { font-size: 19px; font-weight: 700; }
+.p-try-pay { display: flex; align-items: center; gap: 12px; } .p-try-pay .a-money { flex: 0 1 180px; min-width: 0; } .p-try-pay .a-money input { width: 100%; min-width: 0; box-sizing: border-box; min-height: 56px; padding: 10px 14px; background: #fff; border: 1px solid var(--a-line2); border-radius: 12px; font: 700 26px/1.2 var(--text); color: var(--a-ink); font-variant-numeric: tabular-nums; } .p-try-pay > span { flex: 0 0 auto; white-space: nowrap; font-size: 19px; font-weight: 700; }
+.p-try-range { width: 100%; height: 32px; margin: 0; accent-color: var(--a-live); }
+.p-try-big { display: flex; flex-direction: column; gap: 2px; margin: 0; } .p-try-big span { font-size: 15px; color: #d9dce1; } .p-try-big strong { font-size: 40px; line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; } .p-try-big strong.p-try-warn { color: #ff9a8f; }
+.p-try-rows { display: flex; flex-direction: column; margin-top: 6px; } .p-try-rows p { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin: 0; padding: 10px 0; border-top: 1px solid #3a3e45; font-size: 15px; } .p-try-rows span { color: #d9dce1; } .p-try-rows strong { text-align: right; font-weight: 700; white-space: nowrap; }
+.p-try-nums { display: flex; flex-direction: column; gap: 10px; } .p-try-note { font-size: 14px; line-height: 1.45; color: var(--a-quiet); margin: 0; }
+.p-try-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; align-items: end; } .p-try-grid .a-money { min-width: 0; } .p-try-grid .a-money input { min-width: 0; } .p-try-grid .a-field label { font-size: 14px; } .p-try-grid .a-money input { font-size: 17px; }
+@media (max-width: 700px) { .p-try { max-width: none; padding: 14px; border-radius: 18px; } .p-try-big strong { font-size: 34px; } .p-try-rows p { flex-direction: column; gap: 2px; } .p-try-rows strong { text-align: left; white-space: normal; } }

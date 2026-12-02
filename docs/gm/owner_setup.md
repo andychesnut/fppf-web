@@ -27,3 +27,12 @@ Stripe settings that matter for this product: enable the customer portal so peop
 
 ## Never
 Do not paste a key into chat or a file in the repo.
+
+## Status 2026-12-02 (after checkout shipped)
+- **Built and live, closed:** `/api/checkout` (answers 503 until the flag is on), `/api/stripe/webhook`, `/checkout/success`, `/checkout/cancel`. One-time payment only.
+- **Webhook address for Stripe:** `https://www.firstprinciplesmoney.com/api/stripe/webhook`. Use `www`. The bare domain redirects and Stripe does not follow redirects.
+- **Events to send:** `checkout.session.completed`, `charge.refunded`.
+- **Found on the live health check:** the Stripe key in Vercel is a LIVE key (`"stripe":"live"`), and a webhook secret is already set. Swap the key for a test-mode one before any test, or a test purchase charges a real card.
+- **Optional variables:** `STRIPE_PRICE_ID` (without it the checkout creates a $49 price on the fly), `STRIPE_PORTAL_URL` (the customer portal login link, shown on the thank-you page).
+- **Not verified:** a real Stripe session has never been created. The GM's sandbox cannot reach Stripe and holds no key. If the restricted key cannot create a price on the fly, the checkout answers "Could not start checkout" and charges nothing; then set `STRIPE_PRICE_ID`.
+- **Before the flag goes on:** counsel's answer, the paid review actually built (today a buyer would get nothing but a thank-you page), and a test-mode purchase and refund walked end to end.

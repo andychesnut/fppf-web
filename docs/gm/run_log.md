@@ -78,6 +78,16 @@ Read this first on every run. The "Standing rulings" section overrides any older
 
 ## Entries
 
+### 2026-12-02 23:30 UTC (16:30 Mountain) - interactive: Stripe checkout built, landing page rebuilt
+- **Shipped, checkout (d3597a7):** one-time Stripe checkout behind `PAID_CHECKOUT_ENABLED`, signed webhook, `purchases` table, thank-you and cancel pages, terms and privacy wording, health now reports the Stripe key kind and whether a webhook secret is set. No SDK added.
+- **Verified, checkout:** 79 tests pass, build passes. Locally: flag off answers 503; flag on with a made-up key answers 502 and charges nothing; webhook refuses a missing, altered or stale signature and accepts a correctly signed one. Live (public fetch): `/api/checkout` 503, webhook 400 on an unsigned call, `/checkout/cancel` 200, `/offer` still shows the waitlist. **Not verified:** a real Stripe session, a real webhook delivery, a refund.
+- **Found:** live health shows `"email": true` (Postmark variables are in) and `"stripe": "live"`. The Principal was asked for a test-mode key; the one in Vercel is live. Nothing can be charged while the flag is off.
+- **Shipped, landing (E-007):** the page is now the Principal's headline, one sentence, and a working "what if" calculator on labelled example numbers. Removed: bullets, maze, phone mock-up, trust grid. Revert word: "maze".
+- **Verified, landing:** rendered at 1280 and 390 wide and looked at; no sideways scroll; scripted locally: the result moves with the payment and each number, an empty box does not break it, the example numbers are never saved as the person's, changed numbers carry into `/start`.
+- **Gap, said plainly:** nothing exists to deliver after a payment. The monthly review is still a waitlist page.
+- **Blocked on the Principal:** swap the live Stripe key for a test one and add the webhook endpoint; Search Console and Bing.
+- **Next run:** the paid monthly review itself; a test-mode purchase and refund once the key is swapped; read E-007.
+
 ### 2026-12-02 21:46 UTC (14:46 Mountain) - scheduled run: Spending feeds What if
 - **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch, `www`, status codes): `/`, `/snapshot`, `/privacy`, `/terms`, `/spending`, `/api/health` all 200; health db true, email false, checkout false. Metrics (ops-data, 2026-12-02 02:14 UTC, still the newest feed): 205 landing views all time, 1 in 24h, waitlist 0. No `reviews/verdicts/`. Matches the log.
 - **Shipped (f8004f1):** on `/spending`, a button sets the "everything else you spend" number to the file's monthly outflow minus the person's typed bills (never below zero), saved on the device only. What if then runs on it. New event `spending_used` (count only). Needs the four numbers first; otherwise the card links to What if.
