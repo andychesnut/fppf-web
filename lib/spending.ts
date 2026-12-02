@@ -98,3 +98,8 @@ export function read(text: string): Reading {
   const biggest = [...spend].sort((a, b) => Math.abs(b.cents) - Math.abs(a.cents)).slice(0, 5).map((t) => ({ name: t.name, amount: Math.round(Math.abs(t.cents) / 100) }));
   return { ok: true, count: spend.length, months: span, monthlyOut: Math.round(total / span), recurring: recurring.slice(0, 10), biggest, recurringMonthly: recurring.reduce((s, r) => s + r.monthly, 0) };
 }
+
+// Real monthly outflow replaces the typed "everything else" number. Bills stay as the person typed them, so the outflow minus bills is what is left. Never below zero.
+export function dailyFromOutflow(monthlyOut: number, bills: number): number {
+  return Math.max(0, Math.round(monthlyOut) - Math.round(bills));
+}

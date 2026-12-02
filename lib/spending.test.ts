@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseCsv, cleanName, read } from './spending.ts';
+import { parseCsv, cleanName, read, dailyFromOutflow } from './spending.ts';
 
 const mk = (rows: string[]) => 'Date,Description,Amount\n' + rows.join('\n');
 test('parses quotes, commas in quotes and CRLF', () => {
@@ -38,4 +38,9 @@ test('bad files fail with a plain reason', () => {
 test('reading text never advises', () => {
   const r = read(mk(['2026-01-05,A,-5.00']));
   assert.doesNotMatch(JSON.stringify(r), /should|cancel|must|guarantee|—/i);
+});
+
+test('dailyFromOutflow subtracts bills and never goes below zero', () => {
+  assert.equal(dailyFromOutflow(3200.4, 1500), 1700);
+  assert.equal(dailyFromOutflow(900, 1500), 0);
 });

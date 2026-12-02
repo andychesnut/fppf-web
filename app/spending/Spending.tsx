@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { track } from '@/lib/client.ts';
 import { loadMe, saveMe } from '@/lib/me-store.ts';
 import { MAX_ITEMS } from '@/lib/review.ts';
-import { MAX_BYTES, read, type Reading } from '@/lib/spending.ts';
+import { MAX_BYTES, dailyFromOutflow, read, type Reading } from '@/lib/spending.ts';
 
 const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
 
@@ -12,10 +12,12 @@ const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
 export function Spending() {
   const [r, setR] = useState<Reading | null>(null);
   const [added, setAdded] = useState(0);
+  const [used, setUsed] = useState(false);
   useEffect(() => { track('spending_view'); }, []);
 
   async function onFile(f: File | undefined) {
     setAdded(0);
+    setUsed(false);
     if (!f) return;
     if (f.size > MAX_BYTES) { setR({ ok: false, reason: 'That file is larger than 5 MB. Try a single account for a few months.' }); return; }
     const out = read(await f.text());
@@ -32,6 +34,16 @@ export function Spending() {
     setAdded(items.length - me.review.items.length);
     track('spending_added');
   }
+
+  function useInWhatIf() {
+    if (!r || !r.ok) return;
+    const me = loadMe();
+    if (!me.numbers) return;
+    saveMe({ ...me, numbers: { ...me.numbers, daily: dailyFromOutflow(r.monthlyOut, me.numbers.bills) } });
+    setUsed(true);
+    track('spending_used');
+  }
+  const haveNumbers = typeof window !== 'undefined' && !!loadMe().numbers;
 
   return (
     <main className="a-screen">
@@ -68,6 +80,10 @@ export function Spending() {
               {added ? <Link href="/keep" className="a-btn">Open review</Link> : <button type="button" className="a-btn" onClick={addAll}>Add to review</button>}
             </section>
           ) : null}
+          <section className="a-card a-cta">
+            <div><h2>Try a new payment on your real spending</h2><p className="a-help">{haveNumbers ? 'Use this file for "everything else you spend" (about ' + money(r.monthlyOut) + ' a month out, less your bills). Saved on this device only.' : 'Add your four numbers in What if first, then come back and use this file.'}</p></div>
+            {used ? <Link href="/what-if" className="a-btn">Open What if</Link> : haveNumbers ? <button type="button" className="a-btn" onClick={useInWhatIf}>Use it</button> : <Link href="/what-if" className="a-btn">Open What if</Link>}
+          </section>
           <p className="a-note">This describes the file you chose. It is not advice, and it is your call what to do about any of it.</p>
         </>
       ) : null}
