@@ -72,10 +72,18 @@ Read this first on every run. The "Standing rulings" section overrides any older
 - **Known cleanup, still open:** the gospel documents other than document 3 are out of date against the standing rulings (charter, RSI loop, rocks, issues, team, decisions status lines). The v1 plan and Product Brief still describe the six F's as the public framework.
 - **E-004 demand test (2026-11-23):** `/offer` waitlist, $49 one-time planned price, live after the push in the 21:45 UTC entry. Read `offer_view`, `offer_start`, `waitlist_joined` from ops-data from 2026-11-24.
 - **IndexNow (2026-11-26):** live; weekly Monday cron. Search-result presence still unmeasured.
-- **CSV import (2026-12-02):** `/spending` live, linked from Home. Read `spending_view`, `spending_read`, `spending_added` from ops-data.
+- **CSV import (2026-12-02):** `/spending` live, linked from Home; privacy page names it (dbb9784). Read `spending_view`, `spending_read`, `spending_added` from ops-data.
 - **Next runs, in order:** follow the build order at the end of `docs/gm/product_direction.md`. Start each run with the live check and the metrics read. Do not ship a public page faster than it can be looked at; render it locally and look before pushing.
 
 ## Entries
+
+### 2026-12-02 13:46 UTC (06:46 Mountain) - scheduled run: privacy sentence shipped, daily brief
+- **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch, `www`, status codes): `/`, `/snapshot`, `/privacy`, `/terms`, `/spending`, `/about`, `/api/health` all 200; health db true, email false, checkout false. Metrics (ops-data, 2026-12-02 02:14 UTC, still the newest feed): 205 landing views all time, 19 in 7 days, 1 in 24h, waitlist 0, no `spending_*` events yet. No `reviews/verdicts/`. Pulse feed exists (`pulse/latest.json`), not yet a usable signal per the earlier entry.
+- **Shipped (dbb9784):** `/privacy` now names the CSV read at Spending (read in the tab, never uploaded or stored, only chosen repeating charges saved on the device). Last-updated date set to 2026-12-02.
+- **Verified:** `npm test` 74 pass, `npm run build` passes, live `/privacy` contains the new text within a minute of the push.
+- **Not done:** what-if on real spending, fake-door bank button, Stripe test mode. One small ship this run; the rest stays queued.
+- **Blocked on the Principal:** Stripe and Postmark keys in Vercel (email still off). Search Console and Bing submission (he ruled go; account is his).
+- **Next run:** what-if using the monthly outflow from Spending; fake-door bank button; Stripe checkout in test mode behind the flag.
 
 ### 2026-12-02 06:00 UTC (2026-12-01 23:00 Mountain) - scheduled run: CSV import shipped
 - **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch): `/`, `/snapshot`, `/privacy`, `/terms`, `/about`, `/api/health` all 200. Metrics (ops-data, 2026-12-02 02:14 UTC): 205 landing views all time, 19 in 7 days, 1 in 24h, waitlist 0. No `reviews/verdicts/`. Matches the log.

@@ -157,3 +157,7 @@ Landing views per 24h: 71 before the filter, 48, 20, then 10 (feed 2026-11-21 07
 - **Prediction:** of visitors who open `/spending`, at least 30 percent read a file within the same visit; of those, at least 40 percent add charges to the review. Read from `spending_view`, `spending_read`, `spending_added` in ops-data after 7 days with at least 10 real views.
 - **Kill rule:** under 10 percent reading a file means the export step is too hard for most people; rework (sample file, bank-by-bank instructions) before building bank connection. Bank connection stays gated on this result.
 - **Caveat:** real traffic is about 3 landing views a day, so the sample may take weeks to fill.
+
+## 2026-12-02 (06:46 Mountain run)
+
+No experiment reached a read. E-006 (CSV import) has no `spending_*` events in the 2026-12-02 02:14 UTC feed; too early to judge. Learning: when a feature moves data handling, update the privacy page in the same ship, not the next run.
