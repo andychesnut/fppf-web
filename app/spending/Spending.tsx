@@ -1,0 +1,76 @@
+'use client';
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { track } from '@/lib/client.ts';
+import { loadMe, saveMe } from '@/lib/me-store.ts';
+import { MAX_ITEMS } from '@/lib/review.ts';
+import { MAX_BYTES, read, type Reading } from '@/lib/spending.ts';
+
+const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+
+// The file is read in this browser tab. It is never sent anywhere. Only what the person adds to their review is saved, and only on this device.
+export function Spending() {
+  const [r, setR] = useState<Reading | null>(null);
+  const [added, setAdded] = useState(0);
+  useEffect(() => { track('spending_view'); }, []);
+
+  async function onFile(f: File | undefined) {
+    setAdded(0);
+    if (!f) return;
+    if (f.size > MAX_BYTES) { setR({ ok: false, reason: 'That file is larger than 5 MB. Try a single account for a few months.' }); return; }
+    const out = read(await f.text());
+    setR(out);
+    if (out.ok) track('spending_read');
+  }
+  function addAll() {
+    if (!r || !r.ok) return;
+    const me = loadMe();
+    const have = new Set(me.review.items.map((i) => i.name.trim().toLowerCase()));
+    const fresh = r.recurring.filter((x) => !have.has(x.name.toLowerCase())).map((x) => ({ name: x.name, monthly: x.monthly }));
+    const items = [...me.review.items, ...fresh].slice(0, MAX_ITEMS);
+    saveMe({ ...me, review: { ...me.review, items } });
+    setAdded(items.length - me.review.items.length);
+    track('spending_added');
+  }
+
+  return (
+    <main className="a-screen">
+      <Link href="/home" className="a-back">Home</Link>
+      <h1 className="a-h1">See where it actually goes.</h1>
+      <p className="a-help">Choose a CSV export from your bank or card. It is read in this browser tab. It is not uploaded and we do not keep it. Close the tab and it is gone.</p>
+      <div className="a-card a-form">
+        <div className="a-field"><label htmlFor="csv">CSV file</label><input id="csv" type="file" accept=".csv,text/csv" onChange={(e) => onFile(e.target.files?.[0])} /></div>
+      </div>
+
+      {r && !r.ok ? <p className="a-note" role="alert">{r.reason}</p> : null}
+
+      {r && r.ok ? (
+        <>
+          <div className="a-dark">
+            <span className="a-label">Across {r.months} {r.months === 1 ? 'month' : 'months'} in the file</span>
+            <p className="a-big"><span>About this much went out each month</span><strong>{money(r.monthlyOut)}</strong></p>
+            <p className="a-sub">From {r.count.toLocaleString('en-US')} purchases and payments.</p>
+          </div>
+          {r.recurring.length ? (
+            <div className="a-card a-rows">
+              <div className="a-cardhead"><h2>Charges that repeat</h2></div>
+              {r.recurring.map((x) => <div key={x.name} className="a-row a-pair"><span>{x.name}</span><strong>{money(x.monthly)} a month</strong></div>)}
+              <div className="a-row a-pair"><span>Together</span><strong>{money(r.recurringMonthly)} a month</strong></div>
+            </div>
+          ) : <p className="a-help">No charge showed up in three or more months at about the same amount.</p>}
+          <div className="a-card a-rows">
+            <div className="a-cardhead"><h2>Largest single payments</h2></div>
+            {r.biggest.map((x, i) => <div key={i} className="a-row a-pair"><span>{x.name}</span><strong>{money(x.amount)}</strong></div>)}
+          </div>
+          {r.recurring.length ? (
+            <section className="a-card a-cta">
+              <div><h2>Would you choose them again today?</h2><p className="a-help">Add the repeating charges to your review and answer for each one.</p></div>
+              {added ? <Link href="/keep" className="a-btn">Open review</Link> : <button type="button" className="a-btn" onClick={addAll}>Add to review</button>}
+            </section>
+          ) : null}
+          <p className="a-note">This describes the file you chose. It is not advice, and it is your call what to do about any of it.</p>
+        </>
+      ) : null}
+    </main>
+  );
+}

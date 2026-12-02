@@ -1,0 +1,100 @@
+// Reads a bank or card CSV export on the device. Nothing here touches the network or storage.
+// The reading describes what the file shows. It never says what to do.
+export type Tx = { date: string; name: string; cents: number };
+export type Recurring = { name: string; monthly: number; months: number };
+export type Reading = { ok: true; count: number; months: number; monthlyOut: number; recurring: Recurring[]; biggest: { name: string; amount: number }[]; recurringMonthly: number } | { ok: false; reason: string };
+
+export const MAX_BYTES = 5_000_000;
+export const MAX_ROWS = 50_000;
+
+// Minimal CSV reader: quoted fields, doubled quotes, commas inside quotes, CRLF.
+export function parseCsv(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [], f = '', q = false;
+  const s = text.replace(/^﻿/, '');
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (q) {
+      if (c === '"') { if (s[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && s[i + 1] === '\n') i++; row.push(f); f = ''; if (row.some((x) => x.trim())) rows.push(row); row = []; if (rows.length > MAX_ROWS) break; }
+    else f += c;
+  }
+  row.push(f); if (row.some((x) => x.trim())) rows.push(row);
+  return rows;
+}
+
+const toIso = (v: string): string | null => {
+  const s = v.trim();
+  let m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s);
+  if (m) return fmt(+m[1], +m[2], +m[3]);
+  m = /^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})/.exec(s);
+  if (m) return fmt(+m[3] < 100 ? 2000 + +m[3] : +m[3], +m[1], +m[2]);
+  return null;
+};
+const fmt = (y: number, mo: number, d: number) => (mo >= 1 && mo <= 12 && d >= 1 && d <= 31 ? y + '-' + String(mo).padStart(2, '0') + '-' + String(d).padStart(2, '0') : null);
+const toCents = (v: string): number | null => {
+  let s = v.trim(); if (!s) return null;
+  const neg = /^\(.*\)$/.test(s) || s.startsWith('-') || /-$/.test(s);
+  s = s.replace(/[^0-9.]/g, ''); if (!s || s === '.') return null;
+  const n = Math.round(parseFloat(s) * 100);
+  return Number.isFinite(n) ? (neg ? -n : n) : null;
+};
+
+// Merchant names carry dates, card digits and store numbers. Strip them so the same merchant groups together.
+export const cleanName = (raw: string): string => {
+  const t = raw.toUpperCase().replace(/\d{1,2}\/\d{1,2}(\/\d{2,4})?/g, ' ').replace(/[#*]\s*\w*\d\w*/g, ' ').replace(/\b(POS|DEBIT|PURCHASE|CARD|CHECKCARD|RECURRING|ACH|PAYMENT|SQ|TST|PP)\b/g, ' ').replace(/[^A-Z&' ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const words = t.split(' ').filter(Boolean).slice(0, 3).join(' ');
+  return words.toLowerCase().replace(/(^|\s)\S/g, (x) => x.toUpperCase()) || 'Unknown';
+};
+
+export function toTransactions(rows: string[][]): Tx[] | null {
+  if (rows.length < 2) return null;
+  const head = rows[0].map((h) => h.trim().toLowerCase());
+  const find = (...keys: string[]) => head.findIndex((h) => keys.some((k) => h.includes(k)));
+  const di = find('date'), ni = find('description', 'merchant', 'payee', 'name', 'memo', 'details');
+  let ai = head.findIndex((h) => h === 'amount' || h.includes('amount'));
+  const dbi = find('debit', 'withdrawal'), cri = find('credit', 'deposit');
+  if (di < 0 || ni < 0 || (ai < 0 && dbi < 0)) return null;
+  const out: Tx[] = [];
+  for (const r of rows.slice(1)) {
+    const date = toIso(r[di] ?? ''); if (!date) continue;
+    let c: number | null;
+    if (ai >= 0) c = toCents(r[ai] ?? ''); else { const d = toCents(r[dbi] ?? ''); const cr = cri >= 0 ? toCents(r[cri] ?? '') : null; c = d !== null ? -Math.abs(d) : cr !== null ? Math.abs(cr) : null; }
+    if (c === null || c === 0) continue;
+    out.push({ date, name: cleanName(r[ni] ?? ''), cents: c });
+  }
+  return out.length ? out : null;
+}
+
+// Card exports differ on sign: many list purchases as positive. If most rows are positive, treat positive as spending.
+const spendSign = (tx: Tx[]) => (tx.filter((t) => t.cents < 0).length >= tx.length / 2 ? -1 : 1);
+
+export function read(text: string): Reading {
+  if (text.length > MAX_BYTES) return { ok: false, reason: 'That file is larger than 5 MB. Try a single account for a few months.' };
+  const tx = toTransactions(parseCsv(text));
+  if (!tx) return { ok: false, reason: 'We could not find a date, a description and an amount in that file. A bank or card export with those columns works.' };
+  const sign = spendSign(tx);
+  const spend = tx.filter((t) => t.cents * sign > 0);
+  if (!spend.length) return { ok: false, reason: 'No spending rows found in that file.' };
+  const monthsSet = new Set(spend.map((t) => t.date.slice(0, 7)));
+  const keys = [...monthsSet].sort();
+  // Use whole calendar months between first and last date, so a short file is not overstated.
+  const span = Math.max(1, (+keys[keys.length - 1].slice(0, 4) - +keys[0].slice(0, 4)) * 12 + +keys[keys.length - 1].slice(5) - +keys[0].slice(5) + 1);
+  const total = spend.reduce((s, t) => s + Math.abs(t.cents), 0) / 100;
+  const by = new Map<string, Tx[]>();
+  for (const t of spend) by.set(t.name, [...(by.get(t.name) ?? []), t]);
+  const recurring: Recurring[] = [];
+  for (const [name, list] of by) {
+    const ms = new Set(list.map((t) => t.date.slice(0, 7)));
+    if (ms.size < 3) continue;
+    const amts = list.map((t) => Math.abs(t.cents)).sort((a, b) => a - b), mid = amts[Math.floor(amts.length / 2)];
+    // Same merchant, about the same amount, in at least three different months.
+    const steady = amts.filter((a) => Math.abs(a - mid) <= mid * 0.15).length >= Math.ceil(list.length * 0.6);
+    if (steady && mid >= 500) recurring.push({ name, monthly: Math.round(mid / 100), months: ms.size });
+  }
+  recurring.sort((a, b) => b.monthly - a.monthly);
+  const biggest = [...spend].sort((a, b) => Math.abs(b.cents) - Math.abs(a.cents)).slice(0, 5).map((t) => ({ name: t.name, amount: Math.round(Math.abs(t.cents) / 100) }));
+  return { ok: true, count: spend.length, months: span, monthlyOut: Math.round(total / span), recurring: recurring.slice(0, 10), biggest, recurringMonthly: recurring.reduce((s, r) => s + r.monthly, 0) };
+}

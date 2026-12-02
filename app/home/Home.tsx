@@ -109,6 +109,11 @@ export function Home() {
         <Link href="/what-if" className="a-btn">What if?</Link>
       </section>
 
+      <section className="a-card a-cta">
+        <div><h2>See where it actually goes.</h2><p className="a-help">Read a bank or card file on this device. Nothing is uploaded.</p></div>
+        <Link href="/spending" className="a-btn">Read a file</Link>
+      </section>
+
       {me.wont.trim() || me.first.trim() ? (
         <section className="a-card a-rows">
           {me.wont.trim() ? <div className="a-row a-stack"><span>You won&apos;t go along with</span><strong>{me.wont}</strong></div> : null}
