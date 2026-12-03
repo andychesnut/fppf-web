@@ -170,3 +170,7 @@ No experiment reached a read. E-006 (CSV import) has no `spending_*` events in t
 - Prediction: at least 25 percent of landing viewers change a number (`landing_edit` over `landing_view`), and `start_view` over `landing_view` beats the old page (3 of 205, mostly the owner's own visits, so the old baseline is weak).
 - Kill rule: read after 100 new landing views or on 2026-12-23, whichever is first. Under 10 percent touching the calculator means the page still does not explain itself: restore the old page (`git revert` of this commit) and try a different first screen.
 - Revert word: "maze".
+
+## E-008 bank fake-door (2026-12-03)
+- **Prediction:** at least 10 percent of people who view `/spending` tap "I would use this" (`bank_interest_click` over `bank_interest_view`).
+- **Kill rule:** after 100 views, under 3 percent means drop bank connection from the plan; 10 percent or more brings it to the Principal as a floor-change decision. Fewer than 100 views by 2027-01-15: unmeasured, keep the button.

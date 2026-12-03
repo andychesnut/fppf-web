@@ -78,6 +78,13 @@ Read this first on every run. The "Standing rulings" section overrides any older
 
 ## Entries
 
+### 2026-12-03 05:50 UTC (2026-12-02 22:50 Mountain) - scheduled run: bank fake-door shipped
+- **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch, `www`, status codes): `/`, `/snapshot`, `/privacy`, `/terms`, `/spending`, `/offer`, `/checkout/cancel`, `/api/health` all 200; health db true, email true, checkout false, stripe live, webhook set. Metrics (ops-data) still the 2026-12-02 02:14 UTC feed, now about 27 hours old: 205 landing views all time. No `reviews/verdicts/`. Feed freshness not investigated this run.
+- **Shipped:** fake-door on `/spending`: "Connect your bank", labelled not available yet, button "I would use this" counts a tap and shows an honest message. Events `bank_interest_view`, `bank_interest_click` (counts only). Gate for any bank connection stays as in product_direction.
+- **Verified:** `npm test` 79 pass, build passes. Rendered locally at phone width, clicked, message shows, no sideways scroll. Live check after push below.
+- **Next run:** investigate the stale metrics feed; the paid monthly review; read E-007 and the bank-interest rate against `spending_view`.
+- **Blocked on the Principal:** swap live Stripe key for a test one; Search Console and Bing.
+
 ### 2026-12-02 23:30 UTC (16:30 Mountain) - interactive: Stripe checkout built, landing page rebuilt
 - **Shipped, checkout (d3597a7):** one-time Stripe checkout behind `PAID_CHECKOUT_ENABLED`, signed webhook, `purchases` table, thank-you and cancel pages, terms and privacy wording, health now reports the Stripe key kind and whether a webhook secret is set. No SDK added.
 - **Verified, checkout:** 79 tests pass, build passes. Locally: flag off answers 503; flag on with a made-up key answers 502 and charges nothing; webhook refuses a missing, altered or stale signature and accepts a correctly signed one. Live (public fetch): `/api/checkout` 503, webhook 400 on an unsigned call, `/checkout/cancel` 200, `/offer` still shows the waitlist. **Not verified:** a real Stripe session, a real webhook delivery, a refund.

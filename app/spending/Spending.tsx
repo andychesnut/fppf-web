@@ -13,7 +13,8 @@ export function Spending() {
   const [r, setR] = useState<Reading | null>(null);
   const [added, setAdded] = useState(0);
   const [used, setUsed] = useState(false);
-  useEffect(() => { track('spending_view'); }, []);
+  const [bankAsked, setBankAsked] = useState(false);
+  useEffect(() => { track('spending_view'); track('bank_interest_view'); }, []);
 
   async function onFile(f: File | undefined) {
     setAdded(0);
@@ -53,6 +54,14 @@ export function Spending() {
       <div className="a-card a-form">
         <div className="a-field"><label htmlFor="csv">CSV file</label><input id="csv" type="file" accept=".csv,text/csv" onChange={(e) => onFile(e.target.files?.[0])} /></div>
       </div>
+
+      <section className="a-card a-cta">
+        <div>
+          <h2>Connect your bank</h2>
+          <p className="a-help">{bankAsked ? 'Not available yet, and we have not built it. Your tap was counted, nothing else: no name, no account, no details. Until then, a CSV file works and never leaves this tab.' : 'Not available yet. Tap to tell us you would want it. We count the tap and nothing else.'}</p>
+        </div>
+        {bankAsked ? null : <button type="button" className="a-btn" onClick={() => { setBankAsked(true); track('bank_interest_click'); }}>I would use this</button>}
+      </section>
 
       {r && !r.ok ? <p className="a-note" role="alert">{r.reason}</p> : null}
 
