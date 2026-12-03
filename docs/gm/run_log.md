@@ -78,6 +78,14 @@ Read this first on every run. The "Standing rulings" section overrides any older
 
 ## Entries
 
+### 2026-12-03 13:50 UTC (06:50 Mountain) - scheduled run: verification and read, no ship
+- **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch, `www`, status codes): `/`, `/snapshot`, `/privacy`, `/terms`, `/spending`, `/about` all 200. Health: db true, email true, checkout false, stripe live, webhook set. Landing shows the E-007 calculator. `/spending` serves the bank fake-door section.
+- **Metrics (ops-data, 2026-12-03 07:07 UTC):** the feed is current again (about 7 hours old, gap since the prior 2026-12-02 02:14 UTC feed was 29 hours; cause not investigated, matches I-009). Landing views 209 all time, 16 in 7 days, 4 in 24 hours. `start_view` 4 all time, 1 in 7 days. No `spending_*`, `offer_*`, or `bank_interest_*` events recorded. Waitlist 0, paid 0. No `reviews/verdicts/`.
+- **Read of E-007 and E-008:** no sample. At about 4 landing views a day, neither can be called. The kill rules cannot fire. Not a product signal; the constraint is discovery (I-008).
+- **Shipped:** nothing. The next build that matters (paid monthly review) cannot be tested end to end until the Principal swaps the live Stripe key for a test key, and no change to the landing or Spending page can be read at this traffic. A ship without a reader would add risk for no information.
+- **Decision:** hold code changes until traffic exists or the Stripe test key is in. Keep the run to verification.
+- **Blocked on the Principal:** Stripe test key swap and webhook endpoint; Search Console and Bing; launch posts from `docs/gm/launch_drafts.md`.
+
 ### 2026-12-03 05:50 UTC (2026-12-02 22:50 Mountain) - scheduled run: bank fake-door shipped
 - **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch, `www`, status codes): `/`, `/snapshot`, `/privacy`, `/terms`, `/spending`, `/offer`, `/checkout/cancel`, `/api/health` all 200; health db true, email true, checkout false, stripe live, webhook set. Metrics (ops-data) still the 2026-12-02 02:14 UTC feed, now about 27 hours old: 205 landing views all time. No `reviews/verdicts/`. Feed freshness not investigated this run.
 - **Shipped:** fake-door on `/spending`: "Connect your bank", labelled not available yet, button "I would use this" counts a tap and shows an honest message. Events `bank_interest_view`, `bank_interest_click` (counts only). Gate for any bank connection stays as in product_direction.
