@@ -81,7 +81,7 @@ Read this first on every run. The "Standing rulings" section overrides any older
 ### 2026-12-03 05:50 UTC (2026-12-02 22:50 Mountain) - scheduled run: bank fake-door shipped
 - **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch, `www`, status codes): `/`, `/snapshot`, `/privacy`, `/terms`, `/spending`, `/offer`, `/checkout/cancel`, `/api/health` all 200; health db true, email true, checkout false, stripe live, webhook set. Metrics (ops-data) still the 2026-12-02 02:14 UTC feed, now about 27 hours old: 205 landing views all time. No `reviews/verdicts/`. Feed freshness not investigated this run.
 - **Shipped:** fake-door on `/spending`: "Connect your bank", labelled not available yet, button "I would use this" counts a tap and shows an honest message. Events `bank_interest_view`, `bank_interest_click` (counts only). Gate for any bank connection stays as in product_direction.
-- **Verified:** `npm test` 79 pass, build passes. Rendered locally at phone width, clicked, message shows, no sideways scroll. Live check after push below.
+- **Verified:** `npm test` 79 pass, build passes. Rendered locally at phone width, clicked, message shows, no sideways scroll. Live (public fetch of `/spending`, about 6 minutes after push): the new "Connect your bank" section is in the served page. Vercel status for the commit: project `fppf-web` success; a second Vercel project `fppf_web` reports failure on this and the prior commit (cause unknown, production unaffected; the Principal may want to delete it).
 - **Next run:** investigate the stale metrics feed; the paid monthly review; read E-007 and the bank-interest rate against `spending_view`.
 - **Blocked on the Principal:** swap live Stripe key for a test one; Search Console and Bing.
 
