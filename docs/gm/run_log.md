@@ -78,6 +78,12 @@ Read this first on every run. The "Standing rulings" section overrides any older
 
 ## Entries
 
+### 2026-12-03 21:45 UTC (14:45 Mountain) - scheduled run: verification, no ship
+- **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch, `www`, status codes): `/`, `/snapshot`, `/privacy`, `/terms`, `/spending`, `/api/health` all 200. Health: db true, email true, checkout false, stripe test, webhook set. Matches the 12:30 Mountain entry.
+- **Metrics:** newest metrics feed is still 2026-12-03 07:07 UTC (209 landing views all time, 4 in 24h, waitlist 0, paid 0). A pulse commit landed 15:17 UTC. No `reviews/verdicts/`. No new sample, so E-007 and E-008 cannot be called and no kill rule fires.
+- **Shipped:** nothing. No change can be read at this traffic, and the checkout test needs the flag, which stays off by default.
+- **Blocked on the Principal:** Search Console and Bing accounts; launch posts from `docs/gm/launch_drafts.md`.
+
 ### 2026-12-03 19:30 UTC (12:30 Mountain) - scheduled run: verification, no ship
 - **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch, `www`, status codes): `/`, `/snapshot`, `/privacy`, `/terms`, `/spending`, `/api/health` all 200. Health: db true, email true, checkout false, **stripe now "test"** (was "live" in the 2026-12-03 07:07 UTC feed), webhook set. So the Principal has swapped the Stripe key to test mode (inferred from health, not confirmed with him).
 - **Metrics:** latest ops-data feed is still 2026-12-03 07:07 UTC (about 12 hours old): 209 landing views all time, 4 in 24h, waitlist 0, paid 0. No `reviews/verdicts/`. No new sample, so E-007 and E-008 still cannot be called.
