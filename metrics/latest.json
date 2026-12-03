@@ -1,20 +1,28 @@
 {
-  "collected_at": "2026-12-02T0214Z",
+  "collected_at": "2026-12-03T0707Z",
   "site": "https://www.firstprinciplesmoney.com",
   "home_status": "200",
   "health": {
     "ok": true,
     "db": true,
-    "email": false,
-    "checkout": false
+    "email": true,
+    "checkout": false,
+    "stripe": "live",
+    "stripe_webhook": true
   },
   "metrics": {
     "ok": true,
-    "generated_at": "2026-12-02T02:14:15.596Z",
+    "generated_at": "2026-12-03T07:07:13.471Z",
     "db": true,
     "waitlist": {
       "total": 0,
       "last_7d": 0
+    },
+    "purchases": {
+      "paid": 0,
+      "refunded": 0,
+      "paid_cents": 0,
+      "test": 0
     },
     "events": [
       {
@@ -26,10 +34,10 @@
       },
       {
         "name": "landing_view",
-        "all_time": 205,
-        "last_7d": 19,
-        "last_24h": 1,
-        "visitors_all_time": 197
+        "all_time": 209,
+        "last_7d": 16,
+        "last_24h": 4,
+        "visitors_all_time": 198
       },
       {
         "name": "price_intent_view",
@@ -63,14 +71,14 @@
         "name": "start_step",
         "all_time": 6,
         "last_7d": 1,
-        "last_24h": 1,
+        "last_24h": 0,
         "visitors_all_time": 1
       },
       {
         "name": "start_view",
         "all_time": 4,
         "last_7d": 1,
-        "last_24h": 1,
+        "last_24h": 0,
         "visitors_all_time": 2
       }
     ],
