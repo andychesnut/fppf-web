@@ -1,39 +1,65 @@
-# Growth and money plan (written 2026-12-02)
+# Growth and money plan (rewritten 2026-12-03)
 
-Why this exists: from 2026-11-26 to 2026-12-01 the GM shipped nothing and logged "no build" in about eight runs. The Principal called it. This plan replaces "wait for Search Console". Every run now ships one item from the list below or logs why it could not.
+**The point:** people come for a free, private picture of where their money goes (the flow chart and cash flow from a bank CSV). They stay for the part no other app has: their money checked against what they stand for, and decisions tested before they make them. They pay for the monthly loop that needs saved history.
+
+The Principal approved this rewrite on 2026-12-03 along with the new product direction (`product_direction.md`, decision of 2026-12-03). The 2026-12-02 plan is in the changelog at the end.
 
 Floor still applies: education and self-assessment only, no advice, no outcome claims, no unsolicited outreach, no paid checkout until the flag is set.
 
-## 1. Pulse (listening)
-- **Built 2026-12-02:** `scripts/pulse.mjs` and `.github/workflows/pulse.yml`. Daily 12:41 UTC. Reads Hacker News, money.stackexchange, Reddit RSS, Bluesky search. Writes a themed tally and top 40 posts to `ops-data` under `pulse/latest.json`. No authors stored.
-- **Unverified:** no feed was reachable from the GM sandbox, so none of the four sources is confirmed. First proof is the first Action run. Reddit RSS is the likeliest to be blocked from GitHub runners.
-- **Use:** the top-theme counts decide what guides and tools get built next. Read `pulse/latest.json` at the start of every run.
-- **Kill rule:** if by 2026-12-09 fewer than two sources return data, replace the failing ones (RSS of niche forums, Product Hunt discussions) or drop the pulse and say so.
+## Where we are (ops-data, 2026-12-03 07:07 UTC)
+- 209 landing views all time, 16 in the last 7 days. Waitlist 0. Paid 0.
+- Pulse: Hacker News and Stack Exchange work. Reddit (404) and Bluesky (403) do not. The loudest theme in 14 days is "privacy and trust" (5 of 99 items). That's a small sample, but it points the same way as the product: nothing leaves your browser.
+- The bottleneck is discovery, not conversion. Nobody can judge the product yet because nobody has seen it.
 
-## 2. Traffic: 100 real visitors a week by 2026-12-30
-Current: 23 landing views in 7 days, mostly unknown. Tactics, in order, none of which need outreach:
-1. **Guides from pulse themes.** The 4 or 5 loudest complaints each get a guide and a tool link ("I quit every budget app", "paycheck to paycheck", "where did my money go"). Answer the question in the first 100 words.
-2. **A result people share.** `/keep` produces an alignment score. Add a share card (image plus a link) with a label that says what it measures. This is the only built-in loop. Target: 1 share per 10 completions.
-3. **One launch post per channel, our own post, once:** Show HN, Product Hunt, Indie Hackers. Draft copy lives in `docs/gm/launch_drafts.md` (to be written next run). Posting needs the owner's account, so it goes in the decision queue with a default date.
-4. **Search Console and Bing:** owner's accounts, still queued.
-- **Kill rule:** if weekly landing views are under 60 on 2026-12-30, stop guides and spend the effort on 2 only.
+## 1. What a visitor is offered
 
-## 3. Product: one change per run until real users appear
-Direction decided 2026-12-02 (see `product_direction.md`): CSV import and a real spending reading first. Then, in order:
-1. Share card on `/keep` (above).
-2. A 2-minute path to the first reading from the landing page. Today it is 15 questions. Test a 5-question first pass (new experiment E-005, recorded in `learnings.md` before shipping).
-3. Return hook: the "Since <date>" card already exists. Add a copyable link that restores nothing private (no accounts), plus the email reminder only once email is on.
+| Free, always | Paid plan (stage 2, not before) |
+| --- | --- |
+| Flow chart of where your money went, from a CSV, in the browser | Saved history across devices, encrypted |
+| Cash flow: income, spending, net income or net burn | 12-month cash flow and net worth over time |
+| What you stand for: values, lines, goals, rules | Flags checked every month, the monthly check-in |
+| Flags on the months you imported | Unlimited saved scenarios, re-run with each month's numbers |
+| One scenario with very well and very poorly cases | Reminders |
+
+**Price to test:** $9 a month or $79 a year. It replaces the $49 one-time Full Assessment (E-004), because nobody comes back each month for a one-time report. The waitlist on `/offer` is rewritten to describe the paid plan and shows both prices, labelled not available yet with nothing charged (R7).
+
+## 2. Traffic: four levers, no outreach, about $0
+
+1. **The flow chart is the front door.** A free page, "See where your money went", takes a bank CSV and draws the flow chart in the browser. Posts of personal income-to-spending flow charts are already a familiar genre on personal finance forums (GM observation, unmeasured), but making one by hand is tedious. Ours takes one file and never uploads it. It ends with "Now check it against what you want", which leads into `/start`.
+   - **Share image:** shows shares of income, never amounts, plus the site name. This is the built-in loop. Target: 1 share for every 10 charts made.
+2. **Pages that answer one question and end in a tool,** picked by the pulse: "Can I afford to quit my job?", "How long would my savings last?", "What's my net burn?", "Where did my money go this year?" Each one answers in the first 100 words, then opens the matching tool (scenario, cash flow, flow chart).
+3. **One launch post per channel, once,** rewritten around the flow chart and the values check: Show HN, Product Hunt, Indie Hackers. The GM drafts them in `launch_drafts.md` after the flow chart ships, and the Principal posts them from his own account.
+4. **Free directories and newsletters that list tools,** plus Search Console and Bing (the Principal's accounts, still queued).
+
+**Targets and kill rules:**
+- Flow chart page live by 2026-12-10.
+- Launch posts drafted by 2026-12-12. Posted when the Principal chooses.
+- 100 real visitors a week by 2026-12-30. If weekly landing views are under 60 on 2026-12-30, stop writing question pages and put all effort into the flow chart and its share image.
+- Flow chart: if fewer than 15 of every 100 visitors to the page make a chart in the first 300 visits, the pitch or the import is wrong. Fix that before anything else.
+
+## 3. Build order (from `product_direction.md`, stage 1)
+1. Cash flow from the CSV, with transfers and card payments split out.
+2. Flow chart and share image (the growth lever above).
+3. Rules tied to values.
+4. Flags on imported months.
+5. Scenario layers and cases.
+6. Net worth from typed balances.
+
+Each one records its prediction and kill rule in `learnings.md` before it ships.
 
 ## 4. Money
-- **Principle:** charge for the thing a person comes back for, never for the assessment.
-- **Free, always:** snapshot, `/keep` reading, guides.
-- **Plan:** (a) $49 one-time Full Assessment, already the E-004 hypothesis at `/offer`. (b) $5 a month monthly review, tested by the waitlist next to it. (c) Later, only after counsel: connected accounts.
-- **Test:** E-004 stays the gate. It was parked until 50 offer views. New rule: parked tests restart when traffic work in section 2 ships, and the read date is 2026-12-30.
-- **Targets (modeled, unmeasured):** 1,000 visitors a month, 3 percent to waitlist, 10 percent of waitlist to pay equals about 3 sales a month, about $150. That is the honest scale until traffic exists. Reaching $1M ARR needs roughly 20,000 paying customers; no channel is proven.
-- **Blocked on the owner:** outside counsel ($1,500 to $4,000) and `PAID_CHECKOUT_ENABLED=true`. Default: checkout stays off.
-- **Spend:** about $36 of $100 estimated, unverified. No new spend in this plan.
+- **Principle:** charge for the thing a person comes back for, never for the first picture.
+- **Gate to charging:** (1) stage 1 passes the Principal's 4-week use; (2) stage 2 storage is built; (3) the Principal has reviewed `docs/gm/legal/`; (4) he sets `PAID_CHECKOUT_ENABLED=true`. Default: checkout stays off.
+- **Billing:** the GM's draft (`docs/gm/legal/`) recommends annual-first with renewal built to the California and Colorado rules. The fallback is a 12-month term with no renewal.
+- **Modeled, unmeasured:** 1,000 visitors a month, 20% make a chart, 10% of those join the waitlist, 10% of the waitlist pay, so about 2 paying a month at launch. That's the honest scale. $1M ARR needs about 12,700 yearly subscribers (`path_to_1m.md`); no channel is proven.
+- **Spend:** no new spend in this plan. Counsel, if the Principal sends the package, is a one-time exception that is his call.
 
-## 5. Run rules from now
+## 5. Run rules
 - Each run starts with `pulse/latest.json` and `metrics/latest.json`.
-- Each run ships one item above or logs the blocker by name.
-- A week with no shipped change triggers a push notification to the owner.
+- Each run ships one item from section 3, or a section 2 page, or logs the blocker by name.
+- A week with no shipped change triggers a push notification to the Principal.
+- Fix the pulse: replace Reddit RSS and Bluesky with sources that answer from GitHub runners, or drop them and say so (kill rule from 2026-12-02, due 2026-12-09).
+
+## Changelog
+- **2026-12-03:** rewritten for the all-in-one platform. Front door moves from the alignment score to the flow chart. Paid offer moves from a $49 one-time assessment to a $9 a month or $79 a year plan that needs saved history. Revert word: "assessment" (restore the 2026-12-02 text from git at commit 1d5f1c9).
+- **2026-12-02:** first version (pulse, guides, share card on `/keep`, launch posts, $49 one-time plus $5 a month waitlist).

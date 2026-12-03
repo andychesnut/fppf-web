@@ -1,4 +1,6 @@
-# Outside counsel package (draft for the Principal's review, 2026-12-02)
+# Outside counsel package (draft for the Principal's review, 2026-12-02, revised 2026-12-03)
+
+**Revised 2026-12-03 for the approved platform direction.** The product now stores encrypted balances and transactions (stage 2), flags spending against the person's own rules, models scenarios in layers, and later may connect bank and brokerage accounts and flag investments (stage 3). The questions in section 3 are replaced by the list in `legal/01_assessment.md` section 8. Send that pack (`legal/`) along with what is listed in section 4.
 
 Nothing here has been sent. The Principal reviews it first, then decides whether to send and to whom.
 

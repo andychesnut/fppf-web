@@ -18,3 +18,7 @@ These are the source files of the design canvas the GM and the Principal worked 
 | `Main`, `Everything`, `Reason`, `Leave`, `Stock`, `Map`, `Dashboard`, `Ground`, `GroundPhone` | Superseded brand angles A to G. Kept for the record. |
 
 The decisions behind these are in `docs/gm/product_direction.md`.
+
+## Platform designs (2026-12-03, current)
+
+`platform/` holds the 8 screens of the all-in-one platform the Principal approved on 2026-12-03: Overview, What you stand for, a flag opened, a scenario, the monthly check-in, cash flow, net worth, and the flow chart. They render at the private canvas `https://claude.ai/artifact/4TZodakuEC3P34XHnfoJmS`. They supersede `canvas/` where they overlap. Stage and build order: `docs/gm/product_direction.md`, decision of 2026-12-03.

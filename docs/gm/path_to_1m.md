@@ -11,7 +11,7 @@ Target date: 2027-11-17. Honest odds: under 5 percent for the full target (GM ju
 Route B is deferred until consumer traction. No outreach. The stranger test is replaced by the live landing-to-start rate. Phase 0 gate now reads: landing-to-start rate measured, and the pitch rewritten if under 10 percent of landing viewers start (baseline unmeasured). Reinvestment at 30 percent of trailing revenue is approved.
 
 ## Two routes, run together
-**Route A, consumer subscription.** Free tools stay free. The paid plan is the monthly return: saved scenarios, what-if on real spending, a monthly "what moved" reading, reminders. Price test: $79 a year against $9 a month.
+**Route A, consumer subscription.** Free tools stay free (flow chart, cash flow, values, flags on imported months, one scenario). The paid plan is the platform's monthly loop on saved, encrypted history: 12-month cash flow, net worth over time, flags every month, the check-in, unlimited scenarios. Price test: $79 a year against $9 a month. (Updated 2026-12-03 for the approved platform direction; see `growth_and_money_plan.md`.)
 **Route B, professional license.** Coaches, planners and credit unions give the tool to their clients. It fits the floor because the tool educates and assesses and the professional gives any advice. Inbound only until the Principal changes the outreach rule. Price test: $99 a month.
 
 ## Growth levers that fit about $100 a month
@@ -26,7 +26,7 @@ Rejected: paid ads now (fintech cost per customer far above the budget), selling
 ## Phases and gates
 | Phase | Dates | Ships | Gate (kill or pivot if missed) |
 | --- | --- | --- | --- |
-| 0 | to 2026-12-16 | CSV import and spending reading, share card, `/for-coaches` page with waitlist, launch drafts, pulse fixed, 5 strangers see the landing page cold | Pitch understood by at least 3 of 5 strangers, else rewrite before any launch |
+| 0 | to 2026-12-16 | Cash flow and flow chart from the CSV with a share image (stage 1 items 1 and 2), launch drafts rewritten, pulse fixed. (Updated 2026-12-03: was CSV import, share card on `/keep`, `/for-coaches`.) | Pitch understood by at least 3 of 5 strangers, else rewrite before any launch |
 | 1 | 2026-12-17 to 2027-01-31 | Three launches, pulse-driven pages, price fake-doors | 1,000 visitors a month, 100 waitlist emails, 10 professional inquiries, else reposition |
 | 2 | 2027-02-01 to 2027-04-30 | Email on, checkout on (after counsel and flag), 50 paying consumers, 10 paying professionals | $1,000 ARR by 2027-03-31, $5,000 by 2027-04-30 |
 | 3 | 2027-05-01 to 2027-08-31 | Double down on the one working route, reinvest | $10,000 ARR by 2027-06-30, $100,000 by 2027-09-30 |

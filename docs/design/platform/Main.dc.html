@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+body{margin:0}
+a{color:#15171a}a:hover{color:#000000}
+</style>
+</helmet>
+<div style="min-height: 1180px; box-sizing: border-box; background: #f3f4f6; color: #15171a; font-family: 'Source Sans 3', system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<nav aria-label="Main" style="flex: 1 0 232px; max-width: 100%; box-sizing: border-box; background: #ffffff; border-right: 1px solid #e1e3e7; padding: 24px 16px; display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 19px; padding: 0 10px 20px">First Principles Money</div>
+<a href="Main.dc.html" aria-current="page" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; background: #15171a; color: #ffffff; font-weight: 600; text-decoration: none">Overview</a>
+<a href="Values.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">What you stand for</a>
+<a href="CashFlow.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">Cash flow</a>
+<a href="NetWorth.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">Net worth</a>
+<a href="Flag.dc.html" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">Flags<span style="font-size: 13px; font-weight: 700; color: #ffffff; background: #c2410c; border-radius: 999px; padding: 1px 8px">3</span></a>
+<a href="Scenario.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">Scenarios</a>
+<a href="Monthly.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">Monthly check-in</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px 40px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div style="display: flex; flex-direction: column">
+<span style="font-size: 15px; color: #555a61">Wednesday, December 3</span>
+<h1 style="margin: 0; font-size: 30px; font-weight: 700; line-height: 1.15">Overview</h1>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #c9ccd1; background: #ffffff; font: 600 15px 'Source Sans 3', sans-serif; color: #15171a">Import a statement</button>
+<a href="Scenario.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 10px; background: {{accent}}; color: #ffffff; font-weight: 600; font-size: 15px; text-decoration: none">Try a decision</a>
+</div>
+</div>
+
+<section style="background: #15171a; color: #ffffff; border-radius: 18px; padding: 24px 26px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #b9bdc4">You said you want</div>
+<div style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.2">"To work for myself by June 2029, and be home for dinner most nights."</div>
+<a href="Values.dc.html" style="color: #d9dce1; font-size: 15px">See everything you said</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 44px; font-weight: 700; line-height: 1">4 of 8</span><span style="font-size: 17px; color: #d9dce1">of your rules on track</span></div>
+<div style="display: flex; gap: 4px; height: 10px"><span style="flex: 4 1 0; background: {{accent}}; border-radius: 3px"></span><span style="flex: 3 1 0; background: #f08a5d; border-radius: 3px"></span><span style="flex: 1 1 0; background: #3a3e45; border-radius: 3px"></span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: #d9dce1"><span>4 on track</span><span>3 off</span><span>1 can't check yet</span></div>
+<div style="font-size: 16px; color: #ffffff; border-top: 1px solid #3a3e45; padding-top: 10px">Independence fund: $18,600 of $49,200. About 31 months to go at this pace.</div>
+</div>
+</section>
+
+<section id="money" aria-label="Your money" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<div style="background: #ffffff; border: 1px solid #e1e3e7; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #555a61">Money in, November</span><span style="font-size: 28px; font-weight: 700">$8,400</span><span style="font-size: 14px; color: #555a61">Your pay $5,400 · Partner $1,800 · Travel work $1,200</span><a href="CashFlow.dc.html" style="font-size: 14px; font-weight: 600">See cash flow</a></div>
+<div style="background: #ffffff; border: 1px solid #e1e3e7; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #555a61">Money out</span><span style="font-size: 28px; font-weight: 700">$6,150</span><span style="font-size: 14px; color: #555a61">Bills you can't skip $4,100</span></div>
+<div style="background: #ffffff; border: 1px solid #e1e3e7; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #555a61">Kept</span><span style="font-size: 28px; font-weight: 700; color: {{accent}}">$2,250</span><span style="font-size: 14px; color: #555a61">27% of money in</span></div>
+<div style="background: #ffffff; border: 1px solid #e1e3e7; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #555a61">What you own, minus what you owe</span><span style="font-size: 28px; font-weight: 700">$153,700</span><span style="font-size: 14px; color: #555a61">Cash $22,900 · Investments $142,000 · Car loan −$11,200</span><a href="NetWorth.dc.html" style="font-size: 14px; font-weight: 600">See net worth</a></div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<section aria-label="Flags" style="flex: 3 1 480px; min-width: 0; background: #ffffff; border: 1px solid #e1e3e7; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 style="margin: 0; font-size: 20px">Where your money and your words disagree</h2><span style="font-size: 14px; color: #555a61">3 open</span></div>
+
+<a href="Flag.dc.html" style="display: flex; gap: 14px; padding: 14px; border-radius: 12px; border: 1px solid #f3c7b1; background: #fdf3ee; text-decoration: none; color: #15171a">
+<span aria-hidden="true" style="flex: 0 0 10px; align-self: stretch; border-radius: 5px; background: #c2410c"></span>
+<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><strong style="font-size: 17px">Travel work is growing</strong><span style="font-size: 12px; font-weight: 600; color: #9a3412; border: 1px solid #e9a684; border-radius: 999px; padding: 1px 8px">Income · 3 months running</span></span>
+<span style="font-size: 15px; color: #2b2e33">Money from out-of-town work went from $400 to $1,200 a month since August. You said being home for dinner comes first.</span>
+</span>
+</a>
+
+<div style="display: flex; gap: 14px; padding: 14px; border-radius: 12px; border: 1px solid #e1e3e7">
+<span aria-hidden="true" style="flex: 0 0 10px; align-self: stretch; border-radius: 5px; background: #c2410c"></span>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><strong style="font-size: 17px">Giving is under your rule</strong><span style="font-size: 12px; font-weight: 600; color: #555a61; border: 1px solid #c9ccd1; border-radius: 999px; padding: 1px 8px">Spending</span></div>
+<div style="font-size: 15px; color: #2b2e33">You set 5% of pay, about $420 a month. The last three months averaged $90.</div>
+</div>
+</div>
+
+<div style="display: flex; gap: 14px; padding: 14px; border-radius: 12px; border: 1px dashed #c9ccd1">
+<span aria-hidden="true" style="flex: 0 0 10px; align-self: stretch; border-radius: 5px; background: #c9ccd1"></span>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><strong style="font-size: 17px">A fund may cross one of your lines</strong><span style="font-size: 12px; font-weight: 600; color: #555a61; border: 1px solid #c9ccd1; border-radius: 999px; padding: 1px 8px">Investments · later</span></div>
+<div style="font-size: 15px; color: #2b2e33">You said no money in weapons makers. A fund on your brokerage statement lists defense companies among what it holds.</div>
+</div>
+</div>
+</section>
+
+<div style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section aria-label="Your rules" style="background: #ffffff; border: 1px solid #e1e3e7; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 20px">Your rules</h2>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px; padding: 6px 0; border-bottom: 1px solid #eef0f2"><span>Bills under half of pay</span><strong style="color: {{accent}}">49%</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px; padding: 6px 0; border-bottom: 1px solid #eef0f2"><span>Six months of bills in cash</span><strong style="color: #c2410c">4.5 months</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px; padding: 6px 0; border-bottom: 1px solid #eef0f2"><span>Give 5% of pay</span><strong style="color: #c2410c">1.1%</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px; padding: 6px 0; border-bottom: 1px solid #eef0f2"><span>Away no more than 4 nights a month</span><strong style="color: #c2410c">6 nights</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px; padding: 6px 0; border-bottom: 1px solid #eef0f2"><span>No debt but the car</span><strong style="color: {{accent}}">On track</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px; padding: 6px 0; border-bottom: 1px solid #eef0f2"><span>Eating out under $400</span><strong style="color: {{accent}}">$380</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px; padding: 6px 0; border-bottom: 1px solid #eef0f2"><span>Independence fund grows every month</span><strong style="color: {{accent}}">+$1,000</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px; padding: 6px 0"><span>No money in weapons makers</span><strong style="color: #555a61">Can't check yet</strong></div>
+</section>
+
+<section aria-label="Scenarios" style="background: #ffffff; border: 1px solid #e1e3e7; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 20px">Decisions you're testing</h2>
+<a href="Scenario.dc.html" style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid #e1e3e7; text-decoration: none; color: #15171a; font-size: 15px"><span style="font-weight: 600">Go independent in June 2027</span><span style="color: #555a61">Lowest cash $7,400</span></a>
+<div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid #e1e3e7; font-size: 15px"><span style="font-weight: 600">Wait 9 months, then go</span><span style="color: #555a61">Lowest cash $21,000</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid #e1e3e7; font-size: 15px"><span style="font-weight: 600">Sell the second car</span><span style="color: #555a61">+$540 a month</span></div>
+</section>
+</div>
+
+</div>
+
+<p style="margin: 0; font-size: 13px; color: #555a61">Education and self-assessment only. This shows your own numbers against your own words. It doesn't tell you what to do.</p>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1d4ed8","options":["#1d4ed8","#15803d","#15171a"]},"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#1d4ed8' };
+  }
+}
+</script>
+</body>
+</html>

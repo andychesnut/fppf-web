@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Monthly check-in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+body{margin:0}
+a{color:#15171a}a:hover{color:#000000}
+</style>
+</helmet>
+<div style="min-height: 1080px; box-sizing: border-box; background: #f3f4f6; color: #15171a; font-family: 'Source Sans 3', system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<nav aria-label="Main" style="flex: 1 0 232px; max-width: 100%; box-sizing: border-box; background: #ffffff; border-right: 1px solid #e1e3e7; padding: 24px 16px; display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 19px; padding: 0 10px 20px">First Principles Money</div>
+<a href="Main.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">Overview</a>
+<a href="Values.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">What you stand for</a>
+<a href="CashFlow.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">Cash flow</a>
+<a href="NetWorth.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">Net worth</a>
+<a href="Flag.dc.html" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">Flags<span style="font-size: 13px; font-weight: 700; color: #ffffff; background: #c2410c; border-radius: 999px; padding: 1px 8px">3</span></a>
+<a href="Scenario.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">Scenarios</a>
+<a href="Monthly.dc.html" aria-current="page" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; background: #15171a; color: #ffffff; font-weight: 600; text-decoration: none">Monthly check-in</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px 40px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 15px; color: #555a61">December 1 · about 3 minutes</span>
+<h1 style="margin: 0; font-size: 30px; font-weight: 700; line-height: 1.15">Your November check-in</h1>
+</div>
+
+<section style="background: #15171a; color: #ffffff; border-radius: 18px; padding: 24px 26px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #b9bdc4">Kept</span><span style="font-size: 40px; font-weight: 700; line-height: 1">$2,250</span><span style="font-size: 15px; color: #d9dce1">$310 more than October</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #b9bdc4">Working for yourself</span><span style="font-size: 40px; font-weight: 700; line-height: 1">June 2029</span><span style="font-size: 15px; color: #d9dce1">One month sooner than last check-in</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #b9bdc4">Your rules</span><span style="font-size: 40px; font-weight: 700; line-height: 1">4 of 8</span><span style="font-size: 15px; color: #d9dce1">Same as October. One closed, one opened.</span></div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<section aria-label="What moved" style="flex: 3 1 480px; min-width: 0; background: #ffffff; border: 1px solid #e1e3e7; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0 0 8px; font-size: 20px">What moved, and why</h2>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #eef0f2"><div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Eating out</strong><span style="font-size: 15px; color: #555a61">Fewer weekday lunches out: 9 instead of 17.</span></div><strong style="font-size: 18px; color: {{accent}}; white-space: nowrap">−$240</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #eef0f2"><div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Travel work</strong><span style="font-size: 15px; color: #555a61">Two more trips than October, 6 nights away in all.</span></div><strong style="font-size: 18px; color: #c2410c; white-space: nowrap">+$250 in, +1 night</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #eef0f2"><div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Giving</strong><span style="font-size: 15px; color: #555a61">One gift of $60. Your rule is about $420.</span></div><strong style="font-size: 18px; color: #c2410c; white-space: nowrap">−$30</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0"><div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Car loan</strong><span style="font-size: 15px; color: #555a61">Regular payment. Paid off March 2028.</span></div><strong style="font-size: 18px; white-space: nowrap">$11,200 left</strong></div>
+</section>
+
+<div style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+<section aria-label="Flags this month" style="background: #ffffff; border: 1px solid #e1e3e7; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 20px">Flags this month</h2>
+<div style="display: flex; gap: 10px; align-items: baseline; font-size: 15px"><span style="flex: 0 0 auto; font-size: 12px; font-weight: 700; color: #ffffff; background: {{accent}}; border-radius: 999px; padding: 2px 8px">Closed</span><span>Eating out is back under $400</span></div>
+<div style="display: flex; gap: 10px; align-items: baseline; font-size: 15px"><span style="flex: 0 0 auto; font-size: 12px; font-weight: 700; color: #ffffff; background: #c2410c; border-radius: 999px; padding: 2px 8px">New</span><span>Giving is under your rule</span></div>
+<a href="Flag.dc.html" style="display: flex; gap: 10px; align-items: baseline; font-size: 15px; color: #15171a"><span style="flex: 0 0 auto; font-size: 12px; font-weight: 700; color: #15171a; border: 1px solid #c9ccd1; border-radius: 999px; padding: 1px 8px">Still open</span><span>Travel work is growing, month 3</span></a>
+</section>
+
+<section aria-label="Still want this" style="background: #ffffff; border: 1px solid #e1e3e7; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 20px">Still want this?</h2>
+<p style="margin: 0; font-size: 16px">"Work for myself" has been second on your list for 4 months, and travel work keeps growing. Is the order still right?</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #15171a; font: 600 15px 'Source Sans 3', sans-serif; color: #ffffff">Yes, still right</button>
+<a href="Values.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 10px; border: 1px solid #c9ccd1; background: #ffffff; font-weight: 600; font-size: 15px; text-decoration: none">Change the order</a>
+</div>
+</section>
+
+</div>
+</div>
+
+<section aria-label="Next" style="background: #ffffff; border: 1px solid #e1e3e7; border-radius: 16px; padding: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><strong style="font-size: 17px">Your saved scenario changed with November's numbers</strong><span style="font-size: 15px; color: #555a61">"Go independent in June 2027": lowest cash moves from $7,100 to $7,400.</span></div>
+<a href="Scenario.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 10px; background: {{accent}}; color: #ffffff; font-weight: 600; font-size: 16px; text-decoration: none">Open the scenario</a>
+</section>
+
+<p style="margin: 0; font-size: 13px; color: #555a61">Next check-in: January 1, after you import December's statement. Education and self-assessment only.</p>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1d4ed8","options":["#1d4ed8","#15803d","#15171a"]},"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#1d4ed8' };
+  }
+}
+</script>
+</body>
+</html>

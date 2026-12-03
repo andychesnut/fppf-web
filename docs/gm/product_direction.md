@@ -2,6 +2,41 @@
 
 Read this after the run log. It records what the Principal and the GM settled in the long working session of 2026-11-18 to 2026-11-19. **The live site does not match it yet.** Mock-ups are in `docs/design/`.
 
+## DECISION 2026-12-03, approved by the Principal (supersedes everything below where they conflict)
+
+**Product:** an all-in-one personal finance platform that holds what you stand for (values, lines you won't cross, goals, rules you set yourself) and checks your real money against it. It has the fundamentals every good finance app has, plus the two things none of them do: it flags income, spending and investment patterns that are out of line with your own values, and it lets you model a decision in layers (impact, risks, very well, very poorly) before you make it.
+
+**Why:** the Principal's own brief, 2026-12-03: "I want an all-in-one personal finance management platform, and I want that platform to have in context my values and principles and goals, and therefore flag anything in my income, spending, and investment patterns which may be misaligned with my values." On seeing the designs: "Now THIS is becoming a cool product." The 2026-12-02 decision (affordability from real spending, test a decision first) is kept as the core loop. What changes is scope: the fundamentals are in, because a person needs a reason to open the app every week, and the values layer alone is a novelty.
+
+**Designs:** `docs/design/platform/` (8 screens, one consistent made-up household). Rendered at the Principal's private canvas `https://claude.ai/artifact/4TZodakuEC3P34XHnfoJmS`, which a scheduled run cannot open; read the files.
+
+| # | Screen | File | What it does |
+| --- | --- | --- | --- |
+| 1 | Overview | `Main.dc.html` | Your top goal, money in and out, net worth, open flags, your rules |
+| 2 | What you stand for | `Values.dc.html` | Ranked values, lines you won't cross, goals, rules tied to values |
+| 3 | A flag, opened | `Flag.dc.html` | Why it's flagged, the trade-off in dates, three choices, the person decides |
+| 4 | Scenario | `Scenario.dc.html` | Editable assumptions, very well / expected / very poorly, layers of impact, risks to test, side by side |
+| 5 | Monthly check-in | `Monthly.dc.html` | What moved and why, flags closed and opened, "still want this?" |
+| 6 | Cash flow | `CashFlow.dc.html` | Income and spending, net income or net burn, 12 months, "if your pay stopped" |
+| 7 | Net worth | `NetWorth.dc.html` | Net worth over time, what moved it, under or over against the person's own targets |
+| 8 | Flow chart | `Flow.dc.html` | Sankey: sources, money in, groups, categories; flagged flows in orange |
+
+**Stages.**
+1. **Stage 1, browser only, no new floor needed.** Build on what is live (`/start`, `/spending`, `/what-if`, `/keep`). In order:
+   1. Cash flow from the imported CSV: income as well as spending, net income or burn, by month for as many months as the file covers (screen 6). Split out transfers and card payments so they are not counted as spending (known weakness from 2026-12-02).
+   2. The flow chart from the same file (screen 8), with a share image that shows shares of income, not amounts. This is also the main growth lever (see `growth_and_money_plan.md`).
+   3. Rules tied to values: the person writes a rule ("giving is about 5% of pay", "no more than 4 nights a month away") and ties it to a value or goal (screen 2, extends `/start` and `/keep`).
+   4. Flags: rules checked against the imported months, each flag opens to the trade-off in dates and the person's choice (screens 1 and 3). The person is the judge; no invented thresholds (standing ruling 2026-11-19).
+   5. Scenario engine: the existing `/what-if` grows layers (cash, goal date, debt, time, people affected), three cases with assumptions the person can edit, and risk tests (screen 4). Projections follow rule R1: visible editable assumptions, a range, a hypothetical label.
+   6. Net worth from balances the person types (screen 7), kept on the device until stage 2.
+   - **Gate to stage 2:** customer zero (the Principal) uses stage 1 on his own statements for 4 weeks and says it is worth paying for. Until he says so, keep improving stage 1.
+2. **Stage 2, saved history (floor changed 2026-12-03, see run log).** Sign-in, encrypted storage of balances, transactions and history so 12-month cash flow, 24-month net worth and the monthly check-in (screen 5) work across devices. Then the paid plan. Ships only after the Principal has reviewed `docs/gm/legal/` (security program, privacy and terms update, billing).
+3. **Stage 3, needs counsel.** Bank and brokerage connection through an aggregator, and any flag on investments. Until then investment numbers come from statements or typing, shown as totals only, never by holding.
+
+**What we still will not do:** recommend or name a security, fund, or adviser; tell a person what to do; invent thresholds; category budgets as the main screen.
+
+**Still on hold:** "Sleep on it" and a browser extension (ruling 2026-11-19).
+
 ## DECISION 2026-12-02 (supersedes the "four jobs" list below where they conflict)
 
 **Product:** the tool that shows whether you can afford the life you say you want, from your real spending, and lets you test a decision before you make it. Not a category budgeting app. The headline stays the Principal's (D-014).

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scenario: go independent</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+body{margin:0}
+a{color:#15171a}a:hover{color:#000000}
+</style>
+</helmet>
+<div style="min-height: 1640px; box-sizing: border-box; background: #f3f4f6; color: #15171a; font-family: 'Source Sans 3', system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<nav aria-label="Main" style="flex: 1 0 232px; max-width: 100%; box-sizing: border-box; background: #ffffff; border-right: 1px solid #e1e3e7; padding: 24px 16px; display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 19px; padding: 0 10px 20px">First Principles Money</div>
+<a href="Main.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">Overview</a>
+<a href="Values.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">What you stand for</a>
+<a href="CashFlow.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">Cash flow</a>
+<a href="NetWorth.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">Net worth</a>
+<a href="Flag.dc.html" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">Flags<span style="font-size: 13px; font-weight: 700; color: #ffffff; background: #c2410c; border-radius: 999px; padding: 1px 8px">3</span></a>
+<a href="Scenario.dc.html" aria-current="page" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; background: #15171a; color: #ffffff; font-weight: 600; text-decoration: none">Scenarios</a>
+<a href="Monthly.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">Monthly check-in</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px 40px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 15px; color: #555a61">Scenario, compared with staying where you are</span>
+<h1 style="margin: 0; font-size: 30px; font-weight: 700; line-height: 1.15">If you go independent in June 2027</h1>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #c9ccd1; background: #ffffff; font: 600 15px 'Source Sans 3', sans-serif; color: #15171a">Compare with another plan</button>
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: {{accent}}; font: 600 15px 'Source Sans 3', sans-serif; color: #ffffff">Save scenario</button>
+</div>
+</div>
+
+<section aria-label="Your assumptions" style="background: #ffffff; border: 1px solid #e1e3e7; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline"><h2 style="margin: 0; font-size: 18px">Your assumptions</h2><span style="font-size: 14px; color: #555a61">Change any number and everything below updates</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #555a61">Pay stops<input type="text" value="June 2027" style="min-height: 44px; box-sizing: border-box; border: 1px solid #c9ccd1; border-radius: 8px; padding: 0 10px; font: 600 16px 'Source Sans 3', sans-serif; color: #15171a"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #555a61">First paying client<input type="text" value="After 2 months" style="min-height: 44px; box-sizing: border-box; border: 1px solid #c9ccd1; border-radius: 8px; padding: 0 10px; font: 600 16px 'Source Sans 3', sans-serif; color: #15171a"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #555a61">Client pay by month 12<input type="text" value="$6,800 a month" style="min-height: 44px; box-sizing: border-box; border: 1px solid #c9ccd1; border-radius: 8px; padding: 0 10px; font: 600 16px 'Source Sans 3', sans-serif; color: #15171a"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #555a61">Health cover<input type="text" value="$1,100 a month" style="min-height: 44px; box-sizing: border-box; border: 1px solid #c9ccd1; border-radius: 8px; padding: 0 10px; font: 600 16px 'Source Sans 3', sans-serif; color: #15171a"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #555a61">Set aside for taxes<input type="text" value="30%" style="min-height: 44px; box-sizing: border-box; border: 1px solid #c9ccd1; border-radius: 8px; padding: 0 10px; font: 600 16px 'Source Sans 3', sans-serif; color: #15171a"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #555a61">Partner's pay<input type="text" value="$1,800, no change" style="min-height: 44px; box-sizing: border-box; border: 1px solid #c9ccd1; border-radius: 8px; padding: 0 10px; font: 600 16px 'Source Sans 3', sans-serif; color: #15171a"></label>
+</div>
+</section>
+
+<section aria-label="Three ways it could go" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px">
+<div style="background: #ffffff; border: 2px solid #c2410c; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 style="margin: 0; font-size: 18px; color: #9a3412">If it goes very badly</h2><svg aria-hidden="true" width="40" height="10" viewBox="0 0 40 10"><line x1="0" y1="5" x2="40" y2="5" stroke="#c2410c" stroke-width="3" stroke-dasharray="6 4"></line></svg></div>
+<div style="font-size: 24px; font-weight: 700; line-height: 1.2">Savings run out in month 6, December 2027</div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #555a61">First client</span><strong>Month 6</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #555a61">Client pay at month 12</span><strong>$2,500</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #555a61">Back to today's pay</span><strong>Not within 2 years</strong></div>
+</div>
+<div style="font-size: 14px; color: #2b2e33; border-top: 1px solid #eef0f2; padding-top: 8px">What breaks first: cash. By month 6 you'd be choosing between borrowing and taking a job, and borrowing crosses "Don't owe anyone."</div>
+</div>
+<div style="background: #ffffff; border: 2px solid #15171a; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 style="margin: 0; font-size: 18px">If it goes as you expect</h2><svg aria-hidden="true" width="40" height="10" viewBox="0 0 40 10"><line x1="0" y1="5" x2="40" y2="5" stroke="#15171a" stroke-width="3"></line></svg></div>
+<div style="font-size: 24px; font-weight: 700; line-height: 1.2">Cash bottoms out at $7,400 in month 5</div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #555a61">First client</span><strong>Month 2</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #555a61">Client pay at month 12</span><strong>$6,800</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #555a61">Back to today's pay</span><strong>Month 14, August 2028</strong></div>
+</div>
+<div style="font-size: 14px; color: #2b2e33; border-top: 1px solid #eef0f2; padding-top: 8px">At the low point you could cover 1.4 months if everything stopped. Your rule is 6.</div>
+</div>
+<div style="background: #ffffff; border: 2px solid {{accent}}; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 style="margin: 0; font-size: 18px; color: {{accent}}">If it goes very well</h2><svg aria-hidden="true" width="40" height="10" viewBox="0 0 40 10"><line x1="0" y1="5" x2="40" y2="5" stroke="{{accent}}" stroke-width="3" stroke-dasharray="1 4" stroke-linecap="round"></line></svg></div>
+<div style="font-size: 24px; font-weight: 700; line-height: 1.2">Back to today's pay by month 5</div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #555a61">First client</span><strong>Before you leave</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #555a61">Client pay at month 12</span><strong>$11,000</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #555a61">Lowest cash</span><strong>$15,900, month 4</strong></div>
+</div>
+<div style="font-size: 14px; color: #2b2e33; border-top: 1px solid #eef0f2; padding-top: 8px">The new question becomes too much work, not too little. Watch the travel line: busy months pull you back on the road.</div>
+</div>
+</section>
+
+<section aria-label="Cash over 24 months" style="background: #ffffff; border: 1px solid #e1e3e7; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 18px">Cash over the first 24 months</h2>
+<svg role="img" aria-label="Cash over 24 months. Very badly: from 24,600 dollars down to zero in month 6. As expected: down to 7,400 in month 5, back to 27,000 by month 24. Very well: lowest 15,900 in month 4, 40,000 by month 24. Your six-month rule is 31,200." viewBox="0 0 720 230" style="width: 100%; height: auto; display: block">
+<line x1="20" y1="200" x2="700" y2="200" stroke="#c9ccd1" stroke-width="1"></line>
+<line x1="20" y1="51.8" x2="700" y2="51.8" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4 4"></line>
+<text x="24" y="44" font-size="12" fill="#555a61" font-family="Source Sans 3, sans-serif">Your rule: 6 months of bills, $31,200</text>
+<polyline fill="none" stroke="{{accent}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 6" points="20,83.1 48,95.5 76,106 104,112.1 132,124.5 160,122.6 188,116.9 244,105 356,76.5 524,43.3 692,10"></polyline>
+<polyline fill="none" stroke="#15171a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="20,83.1 48,109.8 76,136.4 104,151.6 132,160.6 160,164.9 188,162.5 244,154.9 356,134.5 524,102.6 692,71.8"></polyline>
+<polyline fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" points="20,83.1 48,109.8 76,136.4 104,162 132,178.6 160,191.5 188,200"></polyline>
+<circle cx="188" cy="200" r="5" fill="#c2410c"></circle>
+<circle cx="160" cy="164.9" r="5" fill="#15171a"></circle>
+<text x="20" y="220" font-size="12" fill="#555a61" font-family="Source Sans 3, sans-serif">Jun 2027</text>
+<text x="338" y="220" font-size="12" fill="#555a61" font-family="Source Sans 3, sans-serif">Jun 2028</text>
+<text x="652" y="220" font-size="12" fill="#555a61" font-family="Source Sans 3, sans-serif">Jun 2029</text>
+</svg>
+</section>
+
+<section aria-label="Layers of impact" style="background: #ffffff; border: 1px solid #e1e3e7; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding-bottom: 8px"><h2 style="margin: 0; font-size: 18px">What it touches, layer by layer</h2><span style="font-size: 14px; color: #555a61">As expected case</span></div>
+<div style="display: grid; grid-template-columns: minmax(150px, 1fr) minmax(130px, 1fr) minmax(220px, 2fr); gap: 4px 16px; font-size: 13px; color: #555a61; padding: 0 0 6px; border-bottom: 1px solid #e1e3e7"><span>Layer</span><span>Today</span><span>In this scenario</span></div>
+<div style="display: grid; grid-template-columns: minmax(150px, 1fr) minmax(130px, 1fr) minmax(220px, 2fr); gap: 4px 16px; font-size: 15px; padding: 10px 0; border-bottom: 1px solid #eef0f2"><strong>1. Your month</strong><span>Keep $2,250</span><span>Short $3,400 a month for 5 months, then keep about $600</span></div>
+<div style="display: grid; grid-template-columns: minmax(150px, 1fr) minmax(130px, 1fr) minmax(220px, 2fr); gap: 4px 16px; font-size: 15px; padding: 10px 0; border-bottom: 1px solid #eef0f2"><strong>2. If pay stopped</strong><span>4.5 months covered</span><span>1.4 at the low point, 2.7 by month 12</span></div>
+<div style="display: grid; grid-template-columns: minmax(150px, 1fr) minmax(130px, 1fr) minmax(220px, 2fr); gap: 4px 16px; font-size: 15px; padding: 10px 0; border-bottom: 1px solid #eef0f2"><strong>3. What you owe</strong><span>Car, $11,200</span><span>Still paid off March 2028 if you keep the $750 payment. It's part of the monthly gap.</span></div>
+<div style="display: grid; grid-template-columns: minmax(150px, 1fr) minmax(130px, 1fr) minmax(220px, 2fr); gap: 4px 16px; font-size: 15px; padding: 10px 0; border-bottom: 1px solid #eef0f2"><strong>4. Your goals</strong><span>3 goals on the way</span><span>Independence: reached, and the fund becomes your cushion. Family trip moves from August 2027 to 2028.</span></div>
+<div style="display: grid; grid-template-columns: minmax(150px, 1fr) minmax(130px, 1fr) minmax(220px, 2fr); gap: 4px 16px; font-size: 15px; padding: 10px 0; border-bottom: 1px solid #eef0f2"><strong>5. What you stand for</strong><span>4 of 8 rules on track</span><span>Home for dinner: nights away drop from 6 to about 2. Giving pauses about 12 months. Don't owe anyone: holds unless it goes very badly.</span></div>
+<div style="display: grid; grid-template-columns: minmax(150px, 1fr) minmax(130px, 1fr) minmax(220px, 2fr); gap: 4px 16px; font-size: 15px; padding: 10px 0"><strong>6. People it affects</strong><span>Two steady paychecks</span><span>For 2 months your partner's $1,800 is the only steady pay. The $300 you send your parent each month continues.</span></div>
+</section>
+
+<section aria-label="Risks" style="background: #ffffff; border: 1px solid #e1e3e7; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 18px">What could go wrong, and what each one costs</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px">
+<div style="border: 1px solid #e1e3e7; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 16px">The first client takes longer</strong><span style="font-size: 15px; color: #2b2e33">Each extra month costs about $5,200 of cash. Four extra months is the very bad case.</span><button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid #c9ccd1; background: #ffffff; font: 600 14px 'Source Sans 3', sans-serif; color: #15171a">Try 5 months</button></div>
+<div style="border: 1px solid #e1e3e7; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 16px">One client pays most of the bills</strong><span style="font-size: 15px; color: #2b2e33">If your biggest client is 60% of your pay and leaves, you're back on the very bad line from that month.</span><button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid #c9ccd1; background: #ffffff; font: 600 14px 'Source Sans 3', sans-serif; color: #15171a">Lose the biggest client in month 9</button></div>
+<div style="border: 1px solid #e1e3e7; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 16px">Health cover costs more</strong><span style="font-size: 15px; color: #2b2e33">Every $200 a month over your guess is $2,400 a year, about 2 weeks less cushion.</span><button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid #c9ccd1; background: #ffffff; font: 600 14px 'Source Sans 3', sans-serif; color: #15171a">Try $1,500</button></div>
+<div style="border: 1px solid #e1e3e7; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 16px">Not enough set aside for taxes</strong><span style="font-size: 15px; color: #2b2e33">At 20% instead of 30%, things look fine until April, then a bill of about $6,800 lands at your low point.</span><button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid #c9ccd1; background: #ffffff; font: 600 14px 'Source Sans 3', sans-serif; color: #15171a">Try 20%</button></div>
+</div>
+</section>
+
+<section aria-label="Compared with other plans" style="background: #ffffff; border: 1px solid #e1e3e7; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0 0 8px; font-size: 18px">Side by side</h2>
+<div style="display: grid; grid-template-columns: minmax(140px, 1.3fr) repeat(3, minmax(110px, 1fr)); gap: 4px 16px; font-size: 13px; color: #555a61; padding-bottom: 6px; border-bottom: 1px solid #e1e3e7"><span></span><span>Stay where you are</span><span style="color: #15171a; font-weight: 700">Go in June 2027</span><span>Wait 9 months, then go</span></div>
+<div style="display: grid; grid-template-columns: minmax(140px, 1.3fr) repeat(3, minmax(110px, 1fr)); gap: 4px 16px; font-size: 15px; padding: 10px 0; border-bottom: 1px solid #eef0f2"><span>Lowest cash</span><span>$18,600</span><strong>$7,400</strong><span>$21,000</span></div>
+<div style="display: grid; grid-template-columns: minmax(140px, 1.3fr) repeat(3, minmax(110px, 1fr)); gap: 4px 16px; font-size: 15px; padding: 10px 0; border-bottom: 1px solid #eef0f2"><span>Working for yourself</span><span>June 2029</span><strong>June 2027</strong><span>March 2028</span></div>
+<div style="display: grid; grid-template-columns: minmax(140px, 1.3fr) repeat(3, minmax(110px, 1fr)); gap: 4px 16px; font-size: 15px; padding: 10px 0; border-bottom: 1px solid #eef0f2"><span>Nights away a month</span><span>6</span><strong>About 2</strong><span>6, then about 2</span></div>
+<div style="display: grid; grid-template-columns: minmax(140px, 1.3fr) repeat(3, minmax(110px, 1fr)); gap: 4px 16px; font-size: 15px; padding: 10px 0"><span>If it goes very badly</span><span>Not tested</span><strong>Out of cash, month 6</strong><span>Out of cash, month 10</span></div>
+</section>
+
+<p style="margin: 0; font-size: 13px; color: #555a61">This runs your own assumptions forward. It isn't a forecast and it isn't advice. The three cases are yours to set, and the choice is yours to make.</p>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1d4ed8","options":["#1d4ed8","#15803d","#15171a"]},"$preview":{"width":1440,"height":1640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#1d4ed8' };
+  }
+}
+</script>
+</body>
+</html>

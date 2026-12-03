@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Net worth</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+body{margin:0}
+a{color:#15171a}a:hover{color:#000000}
+</style>
+</helmet>
+<div style="min-height: 1500px; box-sizing: border-box; background: #f3f4f6; color: #15171a; font-family: 'Source Sans 3', system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<nav aria-label="Main" style="flex: 1 0 232px; max-width: 100%; box-sizing: border-box; background: #ffffff; border-right: 1px solid #e1e3e7; padding: 24px 16px; display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 19px; padding: 0 10px 20px">First Principles Money</div>
+<a href="Main.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">Overview</a>
+<a href="Values.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">What you stand for</a>
+<a href="CashFlow.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">Cash flow</a>
+<a href="NetWorth.dc.html" aria-current="page" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; background: #15171a; color: #ffffff; font-weight: 600; text-decoration: none">Net worth</a>
+<a href="Flag.dc.html" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">Flags<span style="font-size: 13px; font-weight: 700; color: #ffffff; background: #c2410c; border-radius: 999px; padding: 1px 8px">3</span></a>
+<a href="Scenario.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">Scenarios</a>
+<a href="Monthly.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #2b2e33">Monthly check-in</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px 40px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 30px; font-weight: 700; line-height: 1.15">Net worth</h1>
+<span style="font-size: 15px; color: #555a61">What you own minus what you owe. From 5 accounts, last updated December 1.</span>
+</div>
+<div role="group" aria-label="Period" style="display: flex; border: 1px solid #c9ccd1; border-radius: 10px; overflow: hidden; background: #ffffff">
+<button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 16px; border: 0; background: #ffffff; font: 600 15px 'Source Sans 3', sans-serif; color: #15171a">1 year</button>
+<button type="button" aria-pressed="true" style="min-height: 44px; padding: 0 16px; border: 0; background: #15171a; font: 600 15px 'Source Sans 3', sans-serif; color: #ffffff">2 years</button>
+<button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 16px; border: 0; background: #ffffff; font: 600 15px 'Source Sans 3', sans-serif; color: #15171a">All</button>
+</div>
+</div>
+
+<section aria-label="Net worth over time" style="background: #ffffff; border: 1px solid #e1e3e7; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 40px; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; color: #555a61">Net worth today</span><span style="font-size: 44px; font-weight: 700; line-height: 1">$153,700</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; color: #555a61">Last 12 months</span><span style="font-size: 24px; font-weight: 700; color: {{accent}}">+$21,800 (+17%)</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; color: #555a61">You own</span><span style="font-size: 24px; font-weight: 700">$164,900</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; color: #555a61">You owe</span><span style="font-size: 24px; font-weight: 700">$11,200</span></div>
+</div>
+<svg role="img" aria-label="Net worth from December 2024 to November 2026. It rises from 118,000 to 153,700 dollars, with dips in April 2025 and April 2026." viewBox="0 0 720 240" style="width: 100%; height: auto; display: block">
+<g stroke="#eef0f2" stroke-width="1"><line x1="30" y1="140" x2="700" y2="140"></line><line x1="30" y1="80" x2="700" y2="80"></line><line x1="30" y1="20" x2="700" y2="20"></line></g>
+<g font-family="Source Sans 3, sans-serif" font-size="12" fill="#555a61"><text x="0" y="144">120k</text><text x="0" y="84">140k</text><text x="0" y="24">160k</text></g>
+<polygon fill="{{accent}}" fill-opacity="0.1" points="30,200 30,146 59.1,141.8 88.3,137 117.4,139.7 146.5,149.3 175.7,137.6 204.8,131 233.9,126.2 263,122.3 292.2,117.8 321.3,111.2 350.4,104.3 379.6,101 408.7,95.3 437.8,88.4 467,90.8 496.1,98.6 525.2,86.3 554.3,78.2 583.5,74 612.6,71.3 641.7,61.7 670.9,50.6 700,38.9 700,200"></polygon>
+<polyline fill="none" stroke="{{accent}}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="30,146 59.1,141.8 88.3,137 117.4,139.7 146.5,149.3 175.7,137.6 204.8,131 233.9,126.2 263,122.3 292.2,117.8 321.3,111.2 350.4,104.3 379.6,101 408.7,95.3 437.8,88.4 467,90.8 496.1,98.6 525.2,86.3 554.3,78.2 583.5,74 612.6,71.3 641.7,61.7 670.9,50.6 700,38.9"></polyline>
+<circle cx="700" cy="38.9" r="5" fill="{{accent}}"></circle>
+<circle cx="496.1" cy="98.6" r="4" fill="#c2410c"></circle>
+<text x="470" y="122" font-family="Source Sans 3, sans-serif" font-size="12" fill="#9a3412">April tax bill</text>
+<g font-family="Source Sans 3, sans-serif" font-size="12" fill="#555a61"><text x="30" y="226">Dec 2024</text><text x="350" y="226">Dec 2025</text><text x="650" y="226">Nov 2026</text></g>
+</svg>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<section aria-label="What moved it" style="flex: 1 1 340px; min-width: 0; background: #ffffff; border: 1px solid #e1e3e7; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0 0 8px; font-size: 18px">What moved it this year</h2>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px; padding: 8px 0; border-bottom: 1px solid #eef0f2"><span>Cash you kept</span><strong>+$6,240</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px; padding: 8px 0; border-bottom: 1px solid #eef0f2"><span>Car loan paid down</span><strong>+$7,300</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px; padding: 8px 0; border-bottom: 1px solid #eef0f2"><span>Retirement money taken from pay</span><strong>+$6,000</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px; padding: 8px 0; border-bottom: 1px solid #e1e3e7"><span>Change in investment value</span><strong>+$2,260</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 16px; padding: 10px 0 0; font-weight: 700"><span>Total</span><span style="color: {{accent}}">+$21,800</span></div>
+<p style="margin: 8px 0 0; font-size: 14px; color: #555a61">Most of this year's growth came from what you did with pay, not from markets. The first two lines add up to your $13,540 net income.</p>
+</section>
+
+<section aria-label="What you own and owe" style="flex: 1 1 340px; min-width: 0; background: #ffffff; border: 1px solid #e1e3e7; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 18px">What you own and owe</h2>
+<div style="display: flex; height: 14px; border-radius: 7px; overflow: hidden"><span style="flex: 0 0 14%; background: {{accent}}"></span><span style="flex: 0 0 72%; background: #15171a"></span><span style="flex: 0 0 14%; background: #9ca3af"></span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: #2b2e33"><span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{accent}}"></span>Cash 14%</span><span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #15171a"></span>Retirement accounts 72%</span><span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #9ca3af"></span>Brokerage 14%</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px; padding: 6px 0; border-bottom: 1px solid #eef0f2"><span>Joint checking</span><span>$3,400</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px; padding: 6px 0; border-bottom: 1px solid #eef0f2"><span>Independence fund</span><span>$18,600</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px; padding: 6px 0; border-bottom: 1px solid #eef0f2"><span>Trip fund</span><span>$900</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px; padding: 6px 0; border-bottom: 1px solid #eef0f2"><span>Retirement accounts, both of you</span><span>$118,000</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px; padding: 6px 0; border-bottom: 1px solid #e1e3e7"><span>Brokerage</span><span>$24,000</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px; padding: 6px 0; color: #9a3412"><span>Car loan</span><span>−$11,200</span></div>
+</section>
+
+</div>
+
+<section aria-label="Where you lean" style="background: #ffffff; border: 1px solid #e1e3e7; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: baseline; padding-bottom: 10px"><h2 style="margin: 0; font-size: 20px">Where you're under or over, against what you want</h2><span style="font-size: 14px; color: #555a61">The line on each bar is a target you set</span></div>
+
+<div style="display: grid; grid-template-columns: minmax(200px, 1.4fr) minmax(200px, 2fr) minmax(110px, 0.8fr); gap: 8px 20px; align-items: center; padding: 14px 0; border-top: 1px solid #eef0f2">
+<div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Cushion for hard times</strong><span style="font-size: 14px; color: #555a61">You said: 6 months of bills, $24,600. You have $18,600.</span></div>
+<div style="position: relative; height: 14px; border-radius: 7px; background: #eef0f2"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 56%; border-radius: 7px; background: #c2410c"></span><span style="position: absolute; left: 75%; top: -5px; bottom: -5px; width: 3px; background: #15171a"></span></div>
+<span style="justify-self: start; font-size: 13px; font-weight: 700; color: #9a3412; border: 1px solid #e9a684; background: #fdf3ee; border-radius: 999px; padding: 3px 10px">Under by $6,000</span>
+</div>
+
+<div style="display: grid; grid-template-columns: minmax(200px, 1.4fr) minmax(200px, 2fr) minmax(110px, 0.8fr); gap: 8px 20px; align-items: center; padding: 14px 0; border-top: 1px solid #eef0f2">
+<div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Money you can reach before retirement</strong><span style="font-size: 14px; color: #555a61">Your top goal is 2½ years out. 72% of what you own is locked in retirement accounts.</span></div>
+<div style="position: relative; height: 14px; border-radius: 7px; background: #eef0f2"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 28%; border-radius: 7px; background: #c2410c"></span><span style="position: absolute; left: 30%; top: -5px; bottom: -5px; width: 3px; background: #15171a"></span></div>
+<span style="justify-self: start; font-size: 13px; font-weight: 700; color: #9a3412; border: 1px solid #e9a684; background: #fdf3ee; border-radius: 999px; padding: 3px 10px">Short $2,300 of your goal</span>
+</div>
+
+<div style="display: grid; grid-template-columns: minmax(200px, 1.4fr) minmax(200px, 2fr) minmax(110px, 0.8fr); gap: 8px 20px; align-items: center; padding: 14px 0; border-top: 1px solid #eef0f2">
+<div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Leaning on one paycheck</strong><span style="font-size: 14px; color: #555a61">You said: no source over 60% of what comes in. Your pay is 64%.</span></div>
+<div style="position: relative; height: 14px; border-radius: 7px; background: #eef0f2"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 64%; border-radius: 7px; background: #c2410c"></span><span style="position: absolute; left: 60%; top: -5px; bottom: -5px; width: 3px; background: #15171a"></span></div>
+<span style="justify-self: start; font-size: 13px; font-weight: 700; color: #9a3412; border: 1px solid #e9a684; background: #fdf3ee; border-radius: 999px; padding: 3px 10px">Over by 4 points</span>
+</div>
+
+<div style="display: grid; grid-template-columns: minmax(200px, 1.4fr) minmax(200px, 2fr) minmax(110px, 0.8fr); gap: 8px 20px; align-items: center; padding: 14px 0; border-top: 1px solid #eef0f2">
+<div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Debt</strong><span style="font-size: 14px; color: #555a61">You said: nothing but the car. You owe $11,200 on the car and $0 anywhere else.</span></div>
+<div style="position: relative; height: 14px; border-radius: 7px; background: #eef0f2"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 7px; background: {{accent}}"></span></div>
+<span style="justify-self: start; font-size: 13px; font-weight: 700; color: #ffffff; background: {{accent}}; border-radius: 999px; padding: 3px 10px">On target</span>
+</div>
+
+<div style="display: grid; grid-template-columns: minmax(200px, 1.4fr) minmax(200px, 2fr) minmax(110px, 0.8fr); gap: 8px 20px; align-items: center; padding: 14px 0; border-top: 1px solid #eef0f2">
+<div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Bills you can't skip</strong><span style="font-size: 14px; color: #555a61">You said: under half of pay. They're 49%.</span></div>
+<div style="position: relative; height: 14px; border-radius: 7px; background: #eef0f2"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 49%; border-radius: 7px; background: {{accent}}"></span><span style="position: absolute; left: 50%; top: -5px; bottom: -5px; width: 3px; background: #15171a"></span></div>
+<span style="justify-self: start; font-size: 13px; font-weight: 700; color: #ffffff; background: {{accent}}; border-radius: 999px; padding: 3px 10px">On target, just</span>
+</div>
+
+<div style="display: grid; grid-template-columns: minmax(200px, 1.4fr) minmax(200px, 2fr) minmax(110px, 0.8fr); gap: 8px 20px; align-items: center; padding: 14px 0; border-top: 1px dashed #c9ccd1; opacity: 0.85">
+<div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Investment mix against the mix you set</strong><span style="font-size: 14px; color: #555a61">You set 70% in stocks. Your statements show 88%.</span></div>
+<div style="position: relative; height: 14px; border-radius: 7px; background: #eef0f2"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 88%; border-radius: 7px; background: #9ca3af"></span><span style="position: absolute; left: 70%; top: -5px; bottom: -5px; width: 3px; background: #15171a"></span></div>
+<span style="justify-self: start; font-size: 13px; font-weight: 700; color: #555a61; border: 1px dashed #9ca3af; border-radius: 999px; padding: 3px 10px">Later, after counsel</span>
+</div>
+
+<div style="display: grid; grid-template-columns: minmax(200px, 1.4fr) minmax(200px, 2fr) minmax(110px, 0.8fr); gap: 8px 20px; align-items: center; padding: 14px 0; border-top: 1px dashed #c9ccd1; opacity: 0.85">
+<div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Your lines, in what you hold</strong><span style="font-size: 14px; color: #555a61">You said: no money in weapons makers.</span></div>
+<div style="height: 14px; border-radius: 7px; background: repeating-linear-gradient(90deg, #eef0f2 0 8px, #ffffff 8px 12px)"></div>
+<span style="justify-self: start; font-size: 13px; font-weight: 700; color: #555a61; border: 1px dashed #9ca3af; border-radius: 999px; padding: 3px 10px">Can't check yet</span>
+</div>
+
+<p style="margin: 8px 0 0; font-size: 14px; color: #555a61">Every target here is one you set. We show the gap, not what to buy, sell or move.</p>
+</section>
+
+<p style="margin: 0; font-size: 13px; color: #555a61">Education and self-assessment only. Balances come from statements you import. Retirement balances are counted at full value, before any tax when you take them out.</p>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1d4ed8","options":["#1d4ed8","#15803d","#15171a"]},"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#1d4ed8' };
+  }
+}
+</script>
+</body>
+</html>
