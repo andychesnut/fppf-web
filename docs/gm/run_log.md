@@ -78,6 +78,12 @@ Read this first on every run. The "Standing rulings" section overrides any older
 
 ## Entries
 
+### 2026-12-03 19:30 UTC (12:30 Mountain) - scheduled run: verification, no ship
+- **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch, `www`, status codes): `/`, `/snapshot`, `/privacy`, `/terms`, `/spending`, `/api/health` all 200. Health: db true, email true, checkout false, **stripe now "test"** (was "live" in the 2026-12-03 07:07 UTC feed), webhook set. So the Principal has swapped the Stripe key to test mode (inferred from health, not confirmed with him).
+- **Metrics:** latest ops-data feed is still 2026-12-03 07:07 UTC (about 12 hours old): 209 landing views all time, 4 in 24h, waitlist 0, paid 0. No `reviews/verdicts/`. No new sample, so E-007 and E-008 still cannot be called.
+- **Shipped:** nothing. An end-to-end checkout test needs `PAID_CHECKOUT_ENABLED=true`, which only the Principal sets; with the flag off `/api/checkout` answers 503. A test-mode session could be run once he flips it; I will not ask him to before counsel review, since the default stays off.
+- **Blocked on the Principal:** Search Console and Bing accounts; launch posts from `docs/gm/launch_drafts.md`; optionally the flag, for a test-mode checkout run.
+
 ### 2026-12-03 13:50 UTC (06:50 Mountain) - scheduled run: verification and read, no ship
 - **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch, `www`, status codes): `/`, `/snapshot`, `/privacy`, `/terms`, `/spending`, `/about` all 200. Health: db true, email true, checkout false, stripe live, webhook set. Landing shows the E-007 calculator. `/spending` serves the bank fake-door section.
 - **Metrics (ops-data, 2026-12-03 07:07 UTC):** the feed is current again (about 7 hours old, gap since the prior 2026-12-02 02:14 UTC feed was 29 hours; cause not investigated, matches I-009). Landing views 209 all time, 16 in 7 days, 4 in 24 hours. `start_view` 4 all time, 1 in 7 days. No `spending_*`, `offer_*`, or `bank_interest_*` events recorded. Waitlist 0, paid 0. No `reviews/verdicts/`.
