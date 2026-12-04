@@ -8,8 +8,9 @@ test('tab icon file matches the mark source', () => {
   assert.equal(file, markSvg({ plate: true }));
 });
 
-test('mark has four layers, the top one in the accent colour', () => {
-  assert.equal(MARK_LAYERS.length, 4);
+test('mark has three layers, foundation to growth, the top one in the accent colour', () => {
+  assert.equal(MARK_LAYERS.length, 3);
+  assert.equal(MARK_LAYERS[2].opacity, 1);
   assert.equal(MARK_LAYERS[0].fill, 'accent');
   const svg = markSvg({ accent: '#123456' });
   assert.ok(svg.includes('#123456'));

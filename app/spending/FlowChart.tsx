@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { track } from '@/lib/client.ts';
 import type { FlowChart as Chart } from '@/lib/spending.ts';
-import { MARK_CIRCLE, MARK_LAYERS } from '@/lib/brand.ts';
+import { MARK_GAP, MARK_LAYERS, MARK_SHAPE } from '@/lib/brand.ts';
 
 const pct = (x: number) => Math.round(x * 100) + '%';
 const COLORS = ['#1D4ED8', '#0F766E', '#7C3AED', '#B45309', '#BE185D', '#475569', '#94A3B8'];
@@ -99,18 +99,15 @@ export function FlowChart({ chart }: { chart: Chart }) {
   );
 }
 
-// The strata mark on the dark share picture: white ink, a lighter blue so it shows on navy.
+// The mountain mark on the dark share picture: white ink, a lighter blue so it shows on navy.
 function drawMark(g: CanvasRenderingContext2D, x: number, y: number, size: number, bg: string) {
   const k = size / 64;
   g.save(); g.translate(x, y); g.scale(k, k);
-  g.save(); g.beginPath(); g.arc(MARK_CIRCLE.cx, MARK_CIRCLE.cy, MARK_CIRCLE.r, 0, Math.PI * 2); g.clip();
+  g.clip(new Path2D(MARK_SHAPE));
   for (const l of MARK_LAYERS) {
     const p = new Path2D(l.d);
     g.globalAlpha = l.opacity; g.fillStyle = l.fill === 'accent' ? '#7c9cff' : '#ffffff'; g.fill(p);
-    g.globalAlpha = 1; g.strokeStyle = bg; g.lineWidth = 3; g.stroke(p);
+    g.globalAlpha = 1; g.strokeStyle = bg; g.lineWidth = MARK_GAP; g.lineJoin = 'round'; g.stroke(p);
   }
-  g.restore();
-  g.beginPath(); g.arc(MARK_CIRCLE.cx, MARK_CIRCLE.cy, MARK_CIRCLE.ring, 0, Math.PI * 2);
-  g.strokeStyle = '#ffffff'; g.lineWidth = MARK_CIRCLE.ringWidth; g.stroke();
   g.restore();
 }

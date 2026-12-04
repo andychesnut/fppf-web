@@ -24,6 +24,7 @@ Read this first on every run. The "Standing rulings" section overrides any older
 
 ## GM decisions
 
+- **2026-12-04 (later). Logo changed to rising layers (S3),** chosen by the Principal after rounds 3 to 6 on the canvas: a minimal mountain, foundation in ink, stacking in grey, growth in blue. Same places as before (tab icon, app header, share picture). Notes in `docs/brand/README.md`. Revert word: "rising".
 - **2026-12-04. Logo: the strata mark,** chosen by the Principal from two rounds on the design canvas ("F is good"). Shipped as the tab icon, next to the name in the app header, and in the footer of the flow chart share picture. Source and rules in `docs/brand/README.md`. Trademark search on the shape not done; it is in counsel question 6. Revert word: "strata".
 - **2026-11-18 (06:45 run). Every run starts with a public fetch of the live site** (`firstprinciplesmoney.com`: landing, `/snapshot`, `/privacy`, `/terms`). Reason: the run log said "not deployed" while the site was live. Live state beats this log.
 - **2026-11-18 (06:45 run). Keep the brand and domain** despite the Principal Financial Services finding (see `claude/legal_memo_addenda.md`). One dismissed opposition against a different applicant is not enough to rename.
