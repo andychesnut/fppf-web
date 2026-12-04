@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Logo options, round 5</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+body{margin:0}
+.lg-card{background:#ffffff;border:1px solid #e1e3e7;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.lg-hero{height:200px;border-radius:12px;background:#f3f4f6;--bg:#f3f4f6;display:flex;align-items:center;justify-content:center;color:#15171a;--acc:{{accent}}}
+.lg-row{display:flex;gap:10px;flex-wrap:wrap}
+.lg-dark{flex:0 0 96px;height:96px;border-radius:12px;background:#15171a;--bg:#15171a;color:#ffffff;--acc:#7c9cff;display:flex;align-items:center;justify-content:center}
+.lg-tab{flex:1 1 180px;min-width:0;height:96px;border-radius:12px;background:#e9ebee;display:flex;flex-direction:column;justify-content:flex-end;padding:0 10px;box-sizing:border-box}
+.lg-tab-in{--bg:#ffffff;background:#ffffff;border-radius:8px 8px 0 0;height:34px;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:13px;color:#2b2e33;color:#15171a;--acc:{{accent}};white-space:nowrap;overflow:hidden}
+.lg-tab-in span{color:#2b2e33}
+.lg-small{flex:0 0 96px;height:96px;border-radius:12px;background:#f3f4f6;--bg:#f3f4f6;display:flex;align-items:center;justify-content:center;gap:10px;color:#15171a;--acc:{{accent}}}
+.lg-lockup{--bg:#ffffff;display:flex;align-items:center;gap:12px;color:#15171a;--acc:{{accent}};padding:6px 0}
+.lg-word{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:22px;line-height:1}
+.lg-name{margin:0;font-size:19px}
+.lg-note{margin:0;font-size:15px;color:#555a61;line-height:1.45}
+.lg-tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;align-self:flex-start}
+</style>
+</helmet>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="n-snow-solid" viewBox="0 0 64 64"><clipPath id="cs-snow"><path d="M6 56 C16 41 25 14 32 12 C39 14 48 41 58 56 Z"/></clipPath>
+<g clip-path="url(#cs-snow)"><rect width="64" height="64" fill="currentColor"/><path d="M0 30 L14 32 L20 27 L27 33 L33 27 L39 33 L45 27 L52 32 L64 30 L64 0 L0 0 Z" fill="var(--acc)"/><path d="M0 30 L14 32 L20 27 L27 33 L33 27 L39 33 L45 27 L52 32 L64 30" fill="none" stroke="var(--bg)" stroke-width="3"/></g></symbol>
+<symbol id="n-snow-line" viewBox="0 0 64 64"><clipPath id="cl-snow"><path d="M6 56 C16 41 25 14 32 12 C39 14 48 41 58 56 Z"/></clipPath>
+<path d="M0 30 L14 32 L20 27 L27 33 L33 27 L39 33 L45 27 L52 32 L64 30" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linejoin="round" clip-path="url(#cl-snow)"/>
+<path d="M6 56 C16 41 25 14 32 12 C39 14 48 41 58 56 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></symbol>
+<symbol id="n-ridge-solid" viewBox="0 0 64 64"><clipPath id="cs-ridge"><path d="M4 56 L20 32 L27 38 L41 10 L60 56 Z"/></clipPath>
+<g clip-path="url(#cs-ridge)"><rect width="64" height="64" fill="currentColor"/><path d="M0 27 L64 30 L64 0 L0 0 Z" fill="var(--acc)"/><path d="M0 27 L64 30" fill="none" stroke="var(--bg)" stroke-width="3"/></g></symbol>
+<symbol id="n-ridge-line" viewBox="0 0 64 64"><clipPath id="cl-ridge"><path d="M4 56 L20 32 L27 38 L41 10 L60 56 Z"/></clipPath>
+<path d="M0 27 L64 30 L64 0 L0 0 Z" fill="var(--acc)" clip-path="url(#cl-ridge)"/>
+<path d="M4 56 L20 32 L27 38 L41 10 L60 56 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></symbol>
+<symbol id="n-two-solid" viewBox="0 0 64 64"><clipPath id="cs-two"><path d="M3 56 L18 28 L28 42 L44 10 L61 56 Z"/></clipPath>
+<g clip-path="url(#cs-two)"><rect width="64" height="64" fill="currentColor"/><path d="M0 26 L64 27 L64 0 L0 0 Z" fill="var(--acc)"/><path d="M0 26 L64 27" fill="none" stroke="var(--bg)" stroke-width="3"/></g></symbol>
+<symbol id="n-two-line" viewBox="0 0 64 64"><clipPath id="cl-two"><path d="M3 56 L18 28 L28 42 L44 10 L61 56 Z"/></clipPath>
+<path d="M0 26 L64 27 L64 0 L0 0 Z" fill="var(--acc)" clip-path="url(#cl-two)"/>
+<path d="M3 56 L18 28 L28 42 L44 10 L61 56 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></symbol>
+<symbol id="n-open-solid" viewBox="0 0 64 64"><clipPath id="cs-open"><path d="M2 56 L21 26 L29 34 L41 12 L62 56 Z"/></clipPath>
+<g clip-path="url(#cs-open)"><rect width="64" height="64" fill="currentColor"/><path d="M0 21 L64 23 L64 0 L0 0 Z" fill="var(--acc)"/><path d="M0 21 L64 23" fill="none" stroke="var(--bg)" stroke-width="3"/><path d="M0 42 L64 40" fill="none" stroke="var(--bg)" stroke-width="3"/></g><path d="M0 61 H64" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="n-open-line" viewBox="0 0 64 64"><g fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 56 L21 26 L29 34" stroke="currentColor"/><path d="M29 34 L41 12" stroke="var(--acc)"/><path d="M41 12 L61 56" stroke="currentColor"/></g>
+<path d="M3 61 H61" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-opacity="0.5"/></symbol>
+</defs>
+</svg>
+
+<div style="min-height: 2400px; box-sizing: border-box; background: #f3f4f6; color: #15171a; font-family: 'Source Sans 3', system-ui, sans-serif; padding: 36px 40px 48px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 860px">
+<span style="font-size: 15px; color: #555a61">Brand · fifth pass: minimal mountains · December 4, 2026</span>
+<h1 style="margin: 0; font-size: 32px; line-height: 1.15">Four mountains, minimal</h1>
+<p style="margin: 0; font-size: 17px; color: #2b2e33; line-height: 1.45">M1, M2, M3 and M5 with the stripes taken out: one dark shape and one blue summit, each drawn two ways, as a solid shape and as a single line. Each is shown big, on dark, at 16 and 32 pixels, and next to the name.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px">
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#n-snow-solid"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#n-snow-solid"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#n-snow-solid"/></svg><span>First Principles Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#n-snow-solid"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#n-snow-solid"/></svg><span class="lg-word">First Principles Money</span></div>
+<h2 class="lg-name">M1 solid. Snowcap</h2>
+<p class="lg-note">One dark rounded peak with a blue snowcap. The ragged snow line is the only detail left.</p>
+</article>
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#n-snow-line"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#n-snow-line"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#n-snow-line"/></svg><span>First Principles Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#n-snow-line"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#n-snow-line"/></svg><span class="lg-word">First Principles Money</span></div>
+<h2 class="lg-name">M1 line. Snowcap</h2>
+<p class="lg-note">The same peak drawn in one line, with the snow line in blue. Light and friendly. At 16 pixels the zigzag blurs into a plain stripe.</p>
+</article>
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#n-ridge-solid"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#n-ridge-solid"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#n-ridge-solid"/></svg><span>First Principles Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#n-ridge-solid"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#n-ridge-solid"/></svg><span class="lg-word">First Principles Money</span></div>
+<h2 class="lg-name">M2 solid. Ridge</h2>
+<p class="lg-note">The off-centre ridge as one dark shape, with blue only at the top. Unmistakably a mountain, not a prism. Holds at every size.</p>
+</article>
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#n-ridge-line"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#n-ridge-line"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#n-ridge-line"/></svg><span>First Principles Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#n-ridge-line"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#n-ridge-line"/></svg><span class="lg-word">First Principles Money</span></div>
+<h2 class="lg-name">M2 line. Ridge</h2>
+<p class="lg-note">The ridge in one line, with the blue cap filled in. A good partner to the solid version for large, light uses.</p>
+</article>
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#n-two-solid"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#n-two-solid"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#n-two-solid"/></svg><span>First Principles Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#n-two-solid"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#n-two-solid"/></svg><span class="lg-word">First Principles Money</span></div>
+<span class="lg-tag" style="color: #ffffff; background: {{accent}}">GM's pick</span>
+<h2 class="lg-name">M3 solid. Two peaks</h2>
+<p class="lg-note">Where you are and where you want to be, as one dark shape. Only the higher peak is blue. Without the stripes, the story survives at 16 pixels.</p>
+</article>
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#n-two-line"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#n-two-line"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#n-two-line"/></svg><span>First Principles Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#n-two-line"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#n-two-line"/></svg><span class="lg-word">First Principles Money</span></div>
+<h2 class="lg-name">M3 line. Two peaks</h2>
+<p class="lg-note">The two peaks in one line, with blue on the higher one. The clearest drawing of the idea. Thinner at small sizes.</p>
+</article>
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#n-open-solid"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#n-open-solid"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#n-open-solid"/></svg><span>First Principles Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#n-open-solid"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#n-open-solid"/></svg><span class="lg-word">First Principles Money</span></div>
+<h2 class="lg-name">M5 solid. Open base</h2>
+<p class="lg-note">A dark silhouette on a horizon line, with one thin gap for the rock layers and a blue cap. The only one that keeps a hint of strata.</p>
+</article>
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#n-open-line"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#n-open-line"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#n-open-line"/></svg><span>First Principles Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#n-open-line"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#n-open-line"/></svg><span class="lg-word">First Principles Money</span></div>
+<h2 class="lg-name">M5 line. Open base</h2>
+<p class="lg-note">The whole mark is one line: the ridge drawn left to right, with the last climb to the summit in blue. The most minimal of the set. At 16 pixels it's a thin squiggle, so it needs the solid version as its icon.</p>
+</article>
+</div>
+
+<section aria-label="On the share image" style="background: #ffffff; border: 1px solid #e1e3e7; border-radius: 16px; padding: 24px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 22px">How M3 solid looks on the share image</h2>
+<p class="lg-note">The image people post from the flow chart. It shows shares of income, never amounts or a name. The mark and the address sit in the footer, so anyone who sees it knows where to make their own.</p>
+<p class="lg-note">Size: 1200 by 630, the size most sites use for link previews. Shown here at half size.</p>
+</div>
+<div style="flex: 0 0 600px; max-width: 100%; aspect-ratio: 1200 / 630; box-sizing: border-box; background: #ffffff; border: 1px solid #e1e3e7; border-radius: 14px; box-shadow: 0 6px 24px rgba(21,23,26,0.08); padding: 22px 26px 16px; display: flex; flex-direction: column; gap: 8px; --acc: {{accent}}">
+<div style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 20px">Where my money went in November</div>
+<svg viewBox="0 0 540 190" style="width: 100%; flex: 1; min-height: 0" role="img" aria-label="Flow chart: pay 64%, partner 21%, travel work 14% into money in, then bills 49%, day to day 18%, everything else 6%, kept 27%">
+<g fill="{{accent}}" fill-opacity="0.28">
+<path d="M70 10 C150 10 150 10 230 10 L230 90 C150 90 150 90 70 90 Z"/>
+<path d="M70 96 C150 96 150 92 230 92 L230 119 C150 119 150 123 70 123 Z"/>
+<path d="M70 129 C150 129 150 121 230 121 L230 139 C150 139 150 147 70 147 Z" fill="#c2410c"/>
+<path d="M238 10 C320 10 320 10 400 10 L400 72 C320 72 320 72 238 72 Z"/>
+<path d="M238 72 C320 72 320 82 400 82 L400 105 C320 105 320 95 238 95 Z"/>
+<path d="M238 95 C320 95 320 115 400 115 L400 123 C320 123 320 103 238 103 Z"/>
+<path d="M238 103 C320 103 320 133 400 133 L400 168 C320 168 320 139 238 139 Z" fill-opacity="0.5"/>
+</g>
+<rect x="64" y="10" width="6" height="80" fill="#15171a"/><rect x="64" y="96" width="6" height="27" fill="#15171a"/><rect x="64" y="129" width="6" height="18" fill="#c2410c"/>
+<rect x="230" y="10" width="8" height="129" fill="#15171a"/>
+<rect x="400" y="10" width="6" height="62" fill="#15171a"/><rect x="400" y="82" width="6" height="23" fill="#15171a"/><rect x="400" y="115" width="6" height="8" fill="#15171a"/><rect x="400" y="133" width="6" height="35" fill="{{accent}}"/>
+<g font-family="Source Sans 3, sans-serif" font-size="11" fill="#2b2e33">
+<text x="58" y="53" text-anchor="end">My pay 64%</text><text x="58" y="113" text-anchor="end">Partner 21%</text><text x="58" y="141" text-anchor="end" fill="#9a3412">Travel 14%</text>
+<text x="412" y="44">Bills 49%</text><text x="412" y="97">Day to day 18%</text><text x="412" y="122">Everything else 6%</text><text x="412" y="154" font-weight="700" fill="{{accent}}">Kept 27%</text>
+</g>
+</svg>
+<div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #eef0f2; padding-top: 10px; color: #15171a">
+<span style="display: flex; align-items: center; gap: 8px"><svg width="22" height="22" style="--bg: #ffffff"><use href="#n-two-solid"/></svg><span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 15px">First Principles Money</span></span>
+<span style="font-size: 13px; color: #555a61">Make yours free at firstprinciplesmoney.com</span>
+</div>
+</div>
+</section>
+
+<p style="margin: 0; font-size: 13px; color: #555a61">Shapes drawn for this canvas, not traced from any existing mark. Colors follow the app: ink #15171a and the accent blue. Pick one and the GM uses it for the site header, the tab icon and the share image.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1d4ed8","options":["#1d4ed8","#15803d","#15171a"]},"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#1d4ed8' };
+  }
+}
+</script>
+</body>
+</html>
