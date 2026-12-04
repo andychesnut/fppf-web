@@ -70,8 +70,19 @@ export function Spending() {
           <div className="a-dark">
             <span className="a-label">Across {r.months} {r.months === 1 ? 'month' : 'months'} in the file</span>
             <p className="a-big"><span>About this much went out each month</span><strong>{money(r.monthlyOut)}</strong></p>
-            <p className="a-sub">From {r.count.toLocaleString('en-US')} purchases and payments.</p>
+            <p className="a-sub">From {r.count.toLocaleString('en-US')} purchases and payments, not counting transfers between your accounts or card payments.</p>
           </div>
+          {r.flow.ok ? (
+            <div className="a-card a-rows">
+              <div className="a-cardhead"><h2>{r.flow.hasIncome ? 'Money in and out, by month' : 'Spending by month'}</h2></div>
+              {r.flow.months.slice(-12).map((m) => (
+                <div key={m.month} className="a-row a-pair"><span>{m.month}</span><strong>{r.flow.ok && r.flow.hasIncome ? money(m.income) + ' in, ' + money(m.spending) + ' out, ' + (m.net < 0 ? 'net burn ' + money(-m.net) : 'net ' + money(m.net)) : money(m.spending) + ' out'}</strong></div>
+              ))}
+              {r.flow.hasIncome ? <div className="a-row a-pair"><span>Average month</span><strong>{money(r.flow.avgIncome)} in, {money(r.flow.avgSpending)} out, {r.flow.avgNet < 0 ? 'net burn ' + money(-r.flow.avgNet) : 'net ' + money(r.flow.avgNet)}</strong></div> : <p className="a-help">This looks like a card file, so it shows spending only. An account export also shows income.</p>}
+              {r.flow.transferCount ? <p className="a-help">Set aside as moves between your own accounts or card payments, not counted as spending or income: {r.flow.transferCount} rows, about {money(r.flow.transferTotal)}. If a row was set aside by mistake, the totals above are off by that much.</p> : null}
+              {r.flow.months.length > 12 ? <p className="a-help">Showing the latest 12 months.</p> : null}
+            </div>
+          ) : null}
           {r.recurring.length ? (
             <div className="a-card a-rows">
               <div className="a-cardhead"><h2>Charges that repeat</h2></div>

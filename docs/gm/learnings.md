@@ -174,3 +174,10 @@ No experiment reached a read. E-006 (CSV import) has no `spending_*` events in t
 ## E-008 bank fake-door (2026-12-03)
 - **Prediction:** at least 10 percent of people who view `/spending` tap "I would use this" (`bank_interest_click` over `bank_interest_view`).
 - **Kill rule:** after 100 views, under 3 percent means drop bank connection from the plan; 10 percent or more brings it to the Principal as a floor-change decision. Fewer than 100 views by 2027-01-15: unmeasured, keep the button.
+
+## 2026-12-04 - Stage 1 item 1: cash flow from the CSV (`/spending`)
+- Change: `/spending` now shows money in, money out and net (or net burn) for each calendar month in the file, with transfers and card payments set aside and counted on a visible line. The monthly "went out" figure no longer includes transfers (known weakness from 2026-12-02). Card files show spending only, since they carry no income.
+- Prediction: among people who read a file, at least 50 percent see the monthly table and the set-aside line without reporting a wrong number (measured through the Principal's own statements first; no event added). No new tracking.
+- Kill or rework rule: if the Principal's own statements show the transfer match misclassifying real spending or income in more than 2 of 20 rows set aside, replace the keyword match with a column review the person can correct.
+- Unmeasured: real-file accuracy of the transfer match. Tested on synthetic rows only.
+- Revert word: "cashflow".

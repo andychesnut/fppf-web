@@ -1,8 +1,8 @@
 // Reads a bank or card CSV export on the device. Nothing here touches the network or storage.
 // The reading describes what the file shows. It never says what to do.
-export type Tx = { date: string; name: string; cents: number };
+export type Tx = { date: string; name: string; cents: number; raw?: string };
 export type Recurring = { name: string; monthly: number; months: number };
-export type Reading = { ok: true; count: number; months: number; monthlyOut: number; recurring: Recurring[]; biggest: { name: string; amount: number }[]; recurringMonthly: number } | { ok: false; reason: string };
+export type Reading = { ok: true; flow: CashFlow; count: number; months: number; monthlyOut: number; recurring: Recurring[]; biggest: { name: string; amount: number }[]; recurringMonthly: number } | { ok: false; reason: string };
 
 export const MAX_BYTES = 5_000_000;
 export const MAX_ROWS = 50_000;
@@ -63,7 +63,7 @@ export function toTransactions(rows: string[][]): Tx[] | null {
     let c: number | null;
     if (ai >= 0) c = toCents(r[ai] ?? ''); else { const d = toCents(r[dbi] ?? ''); const cr = cri >= 0 ? toCents(r[cri] ?? '') : null; c = d !== null ? -Math.abs(d) : cr !== null ? Math.abs(cr) : null; }
     if (c === null || c === 0) continue;
-    out.push({ date, name: cleanName(r[ni] ?? ''), cents: c });
+    out.push({ date, name: cleanName(r[ni] ?? ''), cents: c, raw: r[ni] ?? '' });
   }
   return out.length ? out : null;
 }
@@ -71,12 +71,49 @@ export function toTransactions(rows: string[][]): Tx[] | null {
 // Card exports differ on sign: many list purchases as positive. If most rows are positive, treat positive as spending.
 const spendSign = (tx: Tx[]) => (tx.filter((t) => t.cents < 0).length >= tx.length / 2 ? -1 : 1);
 
+// Money moving between the person's own accounts, or paying off a card, is not spending and not income.
+// Matched on the raw description. A false match only moves a row to the "moved between accounts" line, which is shown to the person.
+const TRANSFER = /\b(transfer|xfer|trnsfr|autopay|auto pay|payment thank you|online payment|e-?payment|credit card pay|card payment|crcardpmt|epay|payment received|mobile payment|to savings|from savings|to checking|from checking)\b/i;
+export const isTransfer = (t: Tx): boolean => TRANSFER.test(t.raw ?? t.name);
+
+export type Month = { month: string; income: number; spending: number; net: number };
+export type CashFlow = { ok: true; hasIncome: boolean; months: Month[]; avgIncome: number; avgSpending: number; avgNet: number; transferCount: number; transferTotal: number } | { ok: false; reason: string };
+
+// Income and spending by calendar month, with transfers and card payments set aside.
+// Card files list purchases as positive and have no income, so income is only read from account exports.
+export function cashFlowOf(tx: Tx[]): CashFlow {
+  if (!tx.length) return { ok: false, reason: 'No rows found in that file.' };
+  const sign = spendSign(tx);
+  const hasIncome = sign === -1;
+  const by = new Map<string, { i: number; s: number }>();
+  let transferCount = 0, transferTotal = 0;
+  for (const t of tx) {
+    if (isTransfer(t)) { transferCount++; transferTotal += Math.abs(t.cents); continue; }
+    const m = t.date.slice(0, 7), cur = by.get(m) ?? { i: 0, s: 0 };
+    if (t.cents * sign > 0) cur.s += Math.abs(t.cents); else if (hasIncome) cur.i += Math.abs(t.cents);
+    by.set(m, cur);
+  }
+  if (!by.size) return { ok: false, reason: 'Every row in that file looked like a transfer or a card payment.' };
+  const keys = [...by.keys()].sort();
+  const months: Month[] = [];
+  let [y, mo] = [+keys[0].slice(0, 4), +keys[0].slice(5)];
+  const last = keys[keys.length - 1];
+  for (;;) {
+    const k = y + '-' + String(mo).padStart(2, '0'), v = by.get(k) ?? { i: 0, s: 0 };
+    months.push({ month: k, income: Math.round(v.i / 100), spending: Math.round(v.s / 100), net: Math.round((v.i - v.s) / 100) });
+    if (k === last) break;
+    mo++; if (mo > 12) { mo = 1; y++; }
+  }
+  const n = months.length, sum = (f: (m: Month) => number) => Math.round(months.reduce((a, m) => a + f(m), 0) / n);
+  return { ok: true, hasIncome, months, avgIncome: sum((m) => m.income), avgSpending: sum((m) => m.spending), avgNet: sum((m) => m.net), transferCount, transferTotal: Math.round(transferTotal / 100) };
+}
+
 export function read(text: string): Reading {
   if (text.length > MAX_BYTES) return { ok: false, reason: 'That file is larger than 5 MB. Try a single account for a few months.' };
   const tx = toTransactions(parseCsv(text));
   if (!tx) return { ok: false, reason: 'We could not find a date, a description and an amount in that file. A bank or card export with those columns works.' };
   const sign = spendSign(tx);
-  const spend = tx.filter((t) => t.cents * sign > 0);
+  const spend = tx.filter((t) => t.cents * sign > 0 && !isTransfer(t));
   if (!spend.length) return { ok: false, reason: 'No spending rows found in that file.' };
   const monthsSet = new Set(spend.map((t) => t.date.slice(0, 7)));
   const keys = [...monthsSet].sort();
@@ -96,7 +133,7 @@ export function read(text: string): Reading {
   }
   recurring.sort((a, b) => b.monthly - a.monthly);
   const biggest = [...spend].sort((a, b) => Math.abs(b.cents) - Math.abs(a.cents)).slice(0, 5).map((t) => ({ name: t.name, amount: Math.round(Math.abs(t.cents) / 100) }));
-  return { ok: true, count: spend.length, months: span, monthlyOut: Math.round(total / span), recurring: recurring.slice(0, 10), biggest, recurringMonthly: recurring.reduce((s, r) => s + r.monthly, 0) };
+  return { ok: true, flow: cashFlowOf(tx), count: spend.length, months: span, monthlyOut: Math.round(total / span), recurring: recurring.slice(0, 10), biggest, recurringMonthly: recurring.reduce((s, r) => s + r.monthly, 0) };
 }
 
 // Real monthly outflow replaces the typed "everything else" number. Bills stay as the person typed them, so the outflow minus bills is what is left. Never below zero.

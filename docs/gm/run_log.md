@@ -79,6 +79,12 @@ Read this first on every run. The "Standing rulings" section overrides any older
 
 ## Entries
 
+### 2026-12-04 05:45 UTC (Thursday, 22:45 Mountain 2026-12-03) - scheduled run: stage 1 item 1 shipped
+- **Verified at start:** origin is andychesnut/fppf-web. Live public fetch status 200 for `/`, `/spending`, `/privacy`, `/api/health`. Latest ops-data feed is still 2026-12-03 07:07 UTC (209 landing views all time, waitlist 0, paid 0); no `reviews/verdicts/` read. No experiment can be called.
+- **Built:** cash flow from the CSV: monthly in, out and net or net burn, average month, transfers and card payments set aside and shown on a line, and excluded from the monthly outflow used by What if. Code in `lib/spending.ts` (`cashFlowOf`, `isTransfer`), UI in `app/spending/Spending.tsx`. Prediction and kill rule in `learnings.md`.
+- **Verified:** `npm test` 83 pass, 0 fail (4 new tests); `npm run build` passes; rendered locally with a sample file and read the output at phone width. Transfer matching tested on synthetic rows only, not real statements.
+- **Next run:** stage 1 item 2, the flow chart page with a share image of shares of income. Rewrite `/offer` for $9 a month or $79 a year. Pulse sources fix or drop by 2026-12-09.
+
 ### 2026-12-03 evening (Mountain) - interactive: platform direction approved, floor changed, legal pack and growth plan drafted
 - **Principal's rulings:** see the standing ruling of 2026-12-03 (direction approved; encrypted storage where it clearly helps; GM drafts legal, he reviews first; growth plan rewrite approved).
 - **Written:** decision of 2026-12-03 at the top of `product_direction.md`, with stages and the stage 1 build order; designs copied to `docs/design/platform/`; floor text changed in charter section 7 item 3 and `CLAUDE.md` (old text kept for revert); `growth_and_money_plan.md` rewritten (revert word "assessment"); `path_to_1m.md` Route A and phase 0 updated; legal pack `docs/gm/legal/` (assessment with rules R12 to R18, security program with incident plan, privacy and terms changes); `counsel_package.md` points at the pack.

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseCsv, cleanName, read, dailyFromOutflow } from './spending.ts';
+import { parseCsv, cleanName, read, dailyFromOutflow, cashFlowOf, toTransactions } from './spending.ts';
 
 const mk = (rows: string[]) => 'Date,Description,Amount\n' + rows.join('\n');
 test('parses quotes, commas in quotes and CRLF', () => {
@@ -43,4 +43,29 @@ test('reading text never advises', () => {
 test('dailyFromOutflow subtracts bills and never goes below zero', () => {
   assert.equal(dailyFromOutflow(3200.4, 1500), 1700);
   assert.equal(dailyFromOutflow(900, 1500), 0);
+});
+
+test('transfers and card payments are not spending or income', () => {
+  const rows = ['2026-01-01,PAYROLL ACME,3000.00', '2026-01-03,GROCERY,-200.00', '2026-01-05,ONLINE TRANSFER TO SAVINGS,-500.00', '2026-01-06,CHASE CARD AUTOPAY,-300.00',
+    '2026-02-01,PAYROLL ACME,3000.00', '2026-02-04,GROCERY,-250.00', '2026-02-07,TRANSFER FROM SAVINGS,400.00'];
+  const r = read(mk(rows)); assert.ok(r.ok); if (!r.ok || !r.flow.ok) return;
+  assert.equal(r.monthlyOut, 225);
+  assert.equal(r.flow.hasIncome, true);
+  assert.deepEqual(r.flow.months, [{ month: '2026-01', income: 3000, spending: 200, net: 2800 }, { month: '2026-02', income: 3000, spending: 250, net: 2750 }]);
+  assert.equal(r.flow.avgNet, 2775);
+  assert.equal(r.flow.transferCount, 3); assert.equal(r.flow.transferTotal, 1200);
+});
+test('a quiet month in the middle shows as zero, and a spending month shows net burn', () => {
+  const tx = toTransactions(parseCsv(mk(['2026-01-02,PAY,1000.00', '2026-01-03,RENT,-1500.00', '2026-03-03,RENT,-100.00'])));
+  const f = cashFlowOf(tx!); assert.ok(f.ok); if (!f.ok) return;
+  assert.deepEqual(f.months.map((m) => m.net), [-500, 0, -100]);
+});
+test('card files have no income', () => {
+  const tx = toTransactions(parseCsv(mk(['2026-01-02,A STORE,20.00', '2026-01-03,B STORE,30.00', '2026-01-04,PAYMENT THANK YOU,-50.00'])));
+  const f = cashFlowOf(tx!); assert.ok(f.ok); if (!f.ok) return;
+  assert.equal(f.hasIncome, false); assert.equal(f.avgSpending, 50); assert.equal(f.transferCount, 1);
+});
+test('cash flow text never advises', () => {
+  const r = read(mk(['2026-01-05,A,-5.00', '2026-01-06,PAY,50.00']));
+  assert.doesNotMatch(JSON.stringify(r), /should|cancel|must|guarantee|—/i);
 });
