@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Topo Money logo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+body{margin:0}
+.lg-card{background:#ffffff;border:1px solid #e1e3e7;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.lg-hero{height:200px;border-radius:12px;background:#f3f4f6;--bg:#f3f4f6;display:flex;align-items:center;justify-content:center;color:#15171a;--acc:{{accent}}}
+.lg-row{display:flex;gap:10px;flex-wrap:wrap}
+.lg-dark{flex:0 0 96px;height:96px;border-radius:12px;background:#15171a;--bg:#15171a;color:#ffffff;--acc:#7c9cff;display:flex;align-items:center;justify-content:center}
+.lg-tab{flex:1 1 180px;min-width:0;height:96px;border-radius:12px;background:#e9ebee;display:flex;flex-direction:column;justify-content:flex-end;padding:0 10px;box-sizing:border-box}
+.lg-tab-in{--bg:#ffffff;background:#ffffff;border-radius:8px 8px 0 0;height:34px;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:13px;color:#2b2e33;color:#15171a;--acc:{{accent}};white-space:nowrap;overflow:hidden}
+.lg-tab-in span{color:#2b2e33}
+.lg-small{flex:0 0 96px;height:96px;border-radius:12px;background:#f3f4f6;--bg:#f3f4f6;display:flex;align-items:center;justify-content:center;gap:10px;color:#15171a;--acc:{{accent}}}
+.lg-lockup{--bg:#ffffff;display:flex;align-items:center;gap:12px;color:#15171a;--acc:{{accent}};padding:6px 0}
+.lg-word{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:22px;line-height:1}
+.lg-name{margin:0;font-size:19px}
+.lg-note{margin:0;font-size:15px;color:#555a61;line-height:1.45}
+.lg-tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;align-self:flex-start}
+</style>
+</helmet>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+
+<symbol id="t-peak" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round">
+<path d="M8 40 C6 22 20 6 38 7 C54 8 61 22 57 38 C53 54 34 60 20 55 C12 52 9 47 8 40 Z"/>
+<path d="M22 34 C21 22 31 14 41 16 C50 18 52 28 48 36 C44 44 31 46 25 42 C23 40 22 37 22 34 Z"/></g>
+<path d="M36 22 C42 21 45 25 44 30 C43 34 38 35 35 33 C32 31 32 23 36 22 Z" fill="var(--acc)"/>
+</symbol>
+<symbol id="t-col" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round">
+<path d="M5 41 C3 30 9 22 19 22 C26 22 28 15 36 9 C47 2 61 12 60 28 C59 44 48 53 37 50 C30 48 27 55 18 54 C10 53 6 48 5 41 Z"/>
+<path d="M12 39 C12 33 17 31 21 33 C25 35 26 40 23 44 C20 47 13 45 12 39 Z"/>
+<path d="M32 26 C33 17 42 13 49 17 C55 21 55 32 50 38 C45 44 35 43 33 36 C32 33 32 29 32 26 Z"/></g>
+<path d="M40 24 C41 20 46 19 48 22 C50 25 48 30 44 30 C41 30 39 27 40 24 Z" fill="var(--acc)"/>
+</symbol>
+<symbol id="t-route" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-opacity="0.55">
+<ellipse cx="37" cy="29" rx="25" ry="23"/>
+<ellipse cx="38" cy="27" rx="15" ry="14"/></g>
+<path d="M8 59 L28 52 L18 44 L34 38 L26 31 L39 26" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="39" cy="26" r="5" fill="currentColor"/>
+</symbol>
+<symbol id="t-tile" viewBox="0 0 64 64">
+<clipPath id="c-tile"><rect x="4" y="4" width="56" height="56" rx="14"/></clipPath>
+<rect x="4" y="4" width="56" height="56" rx="14" fill="currentColor"/>
+<g clip-path="url(#c-tile)" fill="none" stroke="var(--bg)" stroke-width="2.5" stroke-opacity="0.9">
+<path d="M-2 50 C14 44 22 56 36 50 C48 45 56 52 68 46"/>
+<path d="M-2 38 C10 30 22 40 34 34 C44 29 52 36 68 30"/>
+<path d="M-2 24 C10 17 20 27 31 21 C41 15 50 23 68 16"/></g>
+<circle cx="42" cy="30" r="4.5" fill="var(--acc)"/>
+</symbol>
+<symbol id="t-o" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="5"/>
+<circle cx="37" cy="28" r="12.5" fill="none" stroke="currentColor" stroke-width="5"/>
+<circle cx="40" cy="25.5" r="4.5" fill="var(--acc)"/>
+</symbol>
+<symbol id="t-ridge" viewBox="0 0 64 64"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+<path d="M3 56 L19 38 L26 44 L40 24 L61 56" stroke="currentColor"/>
+<path d="M10 56 L21 45 L27 50 L40 33 L54 56" stroke="currentColor" stroke-opacity="0.5"/>
+<path d="M28 14 L40 4 L52 14" stroke="var(--acc)"/></g>
+</symbol>
+</defs>
+</svg>
+
+<div style="min-height: 2400px; box-sizing: border-box; background: #f3f4f6; color: #15171a; font-family: 'Source Sans 3', system-ui, sans-serif; padding: 36px 40px 48px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 860px">
+<span style="font-size: 15px; color: #555a61">Brand · Topo Money · December 4, 2026</span>
+<h1 style="margin: 0; font-size: 32px; line-height: 1.15">Topo Money: marks from the map</h1>
+<p style="margin: 0; font-size: 17px; color: #2b2e33; line-height: 1.45">Six marks drawn the way a topographic map draws ground: contour lines, summits, a pass between peaks, a trail that doubles back. Ink lines and one blue summit. Each is shown big, on dark, at 16 and 32 pixels, and next to the new name.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px">
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#t-col"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#t-col"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#t-col"/></svg><span>Topo Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#t-col"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#t-col"/></svg><span class="lg-word">Topo Money</span></div>
+<span class="lg-tag" style="color: #ffffff; background: {{accent}}">GM's pick</span>
+<h2 class="lg-name">T1. The col</h2>
+<p class="lg-note">Two summits on a contour map, joined by one outer line. Between them is the col, the low pass you cross to reach the higher peak. The blue summit is where you want to be. "Sometimes you go down to go up", drawn the way a map draws it.</p>
+</article>
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#t-route"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#t-route"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#t-route"/></svg><span>Topo Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#t-route"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#t-route"/></svg><span class="lg-word">Topo Money</span></div>
+<h2 class="lg-name">T2. The route</h2>
+<p class="lg-note">Contour rings around a summit, with a blue switchback trail zigzagging up to it. It shows the path, not just the peak, and the trail doubles back on itself on the way up. The faint rings thin out at 16 pixels, leaving the blue zigzag and the dot.</p>
+</article>
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#t-peak"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#t-peak"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#t-peak"/></svg><span>Topo Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#t-peak"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#t-peak"/></svg><span class="lg-word">Topo Money</span></div>
+<h2 class="lg-name">T3. The summit</h2>
+<p class="lg-note">Contour rings closing in on one summit, which is solid blue. The plainest topographic mark, and very clear at every size. It's also the most common: plenty of outdoor brands use rings like these.</p>
+</article>
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#t-o"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#t-o"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#t-o"/></svg><span>Topo Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#t-o"/></svg></div>
+</div>
+<div class="lg-lockup"><span class="lg-word" style="display:inline-flex;align-items:center;font-size:30px;letter-spacing:0.01em">t<svg width="26" height="26" style="margin:2px 1px 0"><use href="#t-o"/></svg>p<svg width="26" height="26" style="margin:2px 1px 0"><use href="#t-o"/></svg></span><span class="lg-word" style="font-size:30px;margin-left:8px;color:#555a61">money</span></div>
+<h2 class="lg-name">T4. The o</h2>
+<p class="lg-note">The "o" in topo as a contour ring around a blue summit. It works as the icon on its own and inside the name, so the wordmark reads "t-o-p-o" with two little maps in it. Quiet and ownable.</p>
+</article>
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#t-tile"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#t-tile"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#t-tile"/></svg><span>Topo Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#t-tile"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#t-tile"/></svg><span class="lg-word">Topo Money</span></div>
+<h2 class="lg-name">T5. Map tile</h2>
+<p class="lg-note">A dark rounded tile with contour lines cut through it and a blue summit, like a square of trail map. Strong as an app icon. Less useful as a small mark next to the name.</p>
+</article>
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#t-ridge"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#t-ridge"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#t-ridge"/></svg><span>Topo Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#t-ridge"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#t-ridge"/></svg><span class="lg-word">Topo Money</span></div>
+<h2 class="lg-name">T6. Ridgelines</h2>
+<p class="lg-note">The mountain in side view, as two contour ridgelines, with a blue line hovering at the top for where you're headed. Light and modern. The floating blue line is the least obvious part to explain.</p>
+</article>
+</div>
+
+<section aria-label="On the share image" style="background: #ffffff; border: 1px solid #e1e3e7; border-radius: 16px; padding: 24px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 22px">How T1 looks on the share image</h2>
+<p class="lg-note">The image people post from the flow chart. It shows shares of income, never amounts or a name. The mark and the address sit in the footer, so anyone who sees it knows where to make their own.</p>
+<p class="lg-note">Size: 1200 by 630, the size most sites use for link previews. Shown here at half size.</p>
+</div>
+<div style="flex: 0 0 600px; max-width: 100%; aspect-ratio: 1200 / 630; box-sizing: border-box; background: #ffffff; border: 1px solid #e1e3e7; border-radius: 14px; box-shadow: 0 6px 24px rgba(21,23,26,0.08); padding: 22px 26px 16px; display: flex; flex-direction: column; gap: 8px; --acc: {{accent}}">
+<div style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 20px">Where my money went in November</div>
+<svg viewBox="0 0 540 190" style="width: 100%; flex: 1; min-height: 0" role="img" aria-label="Flow chart: pay 64%, partner 21%, travel work 14% into money in, then bills 49%, day to day 18%, everything else 6%, kept 27%">
+<g fill="{{accent}}" fill-opacity="0.28">
+<path d="M70 10 C150 10 150 10 230 10 L230 90 C150 90 150 90 70 90 Z"/>
+<path d="M70 96 C150 96 150 92 230 92 L230 119 C150 119 150 123 70 123 Z"/>
+<path d="M70 129 C150 129 150 121 230 121 L230 139 C150 139 150 147 70 147 Z" fill="#c2410c"/>
+<path d="M238 10 C320 10 320 10 400 10 L400 72 C320 72 320 72 238 72 Z"/>
+<path d="M238 72 C320 72 320 82 400 82 L400 105 C320 105 320 95 238 95 Z"/>
+<path d="M238 95 C320 95 320 115 400 115 L400 123 C320 123 320 103 238 103 Z"/>
+<path d="M238 103 C320 103 320 133 400 133 L400 168 C320 168 320 139 238 139 Z" fill-opacity="0.5"/>
+</g>
+<rect x="64" y="10" width="6" height="80" fill="#15171a"/><rect x="64" y="96" width="6" height="27" fill="#15171a"/><rect x="64" y="129" width="6" height="18" fill="#c2410c"/>
+<rect x="230" y="10" width="8" height="129" fill="#15171a"/>
+<rect x="400" y="10" width="6" height="62" fill="#15171a"/><rect x="400" y="82" width="6" height="23" fill="#15171a"/><rect x="400" y="115" width="6" height="8" fill="#15171a"/><rect x="400" y="133" width="6" height="35" fill="{{accent}}"/>
+<g font-family="Source Sans 3, sans-serif" font-size="11" fill="#2b2e33">
+<text x="58" y="53" text-anchor="end">My pay 64%</text><text x="58" y="113" text-anchor="end">Partner 21%</text><text x="58" y="141" text-anchor="end" fill="#9a3412">Travel 14%</text>
+<text x="412" y="44">Bills 49%</text><text x="412" y="97">Day to day 18%</text><text x="412" y="122">Everything else 6%</text><text x="412" y="154" font-weight="700" fill="{{accent}}">Kept 27%</text>
+</g>
+</svg>
+<div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #eef0f2; padding-top: 10px; color: #15171a">
+<span style="display: flex; align-items: center; gap: 8px"><svg width="22" height="22" style="--bg: #ffffff"><use href="#t-col"/></svg><span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 15px">Topo Money</span></span>
+<span style="font-size: 13px; color: #555a61">Make yours free at topomoney.com</span>
+</div>
+</div>
+</section>
+
+<p style="margin: 0; font-size: 13px; color: #555a61">Shapes drawn for this canvas, not traced from any existing mark. Colors follow the app: ink #15171a and the accent blue. Pick one and the GM uses it for the site header, the tab icon and the share image.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1d4ed8","options":["#1d4ed8","#15803d","#15171a"]},"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#1d4ed8' };
+  }
+}
+</script>
+</body>
+</html>
