@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Logo options, round 3</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+body{margin:0}
+.lg-card{background:#ffffff;border:1px solid #e1e3e7;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.lg-hero{height:200px;border-radius:12px;background:#f3f4f6;--bg:#f3f4f6;display:flex;align-items:center;justify-content:center;color:#15171a;--acc:{{accent}}}
+.lg-row{display:flex;gap:10px;flex-wrap:wrap}
+.lg-dark{flex:0 0 96px;height:96px;border-radius:12px;background:#15171a;--bg:#15171a;color:#ffffff;--acc:#7c9cff;display:flex;align-items:center;justify-content:center}
+.lg-tab{flex:1 1 180px;min-width:0;height:96px;border-radius:12px;background:#e9ebee;display:flex;flex-direction:column;justify-content:flex-end;padding:0 10px;box-sizing:border-box}
+.lg-tab-in{--bg:#ffffff;background:#ffffff;border-radius:8px 8px 0 0;height:34px;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:13px;color:#2b2e33;color:#15171a;--acc:{{accent}};white-space:nowrap;overflow:hidden}
+.lg-tab-in span{color:#2b2e33}
+.lg-small{flex:0 0 96px;height:96px;border-radius:12px;background:#f3f4f6;--bg:#f3f4f6;display:flex;align-items:center;justify-content:center;gap:10px;color:#15171a;--acc:{{accent}}}
+.lg-lockup{--bg:#ffffff;display:flex;align-items:center;gap:12px;color:#15171a;--acc:{{accent}};padding:6px 0}
+.lg-word{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:22px;line-height:1}
+.lg-name{margin:0;font-size:19px}
+.lg-note{margin:0;font-size:15px;color:#555a61;line-height:1.45}
+.lg-tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;align-self:flex-start}
+</style>
+</helmet>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<filter id="f-rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter>
+<filter id="f-spray" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="9" result="n"/><feGaussianBlur in="SourceGraphic" stdDeviation="2.4" result="b"/><feDisplacementMap in="b" in2="n" scale="5"/></filter>
+<symbol id="m-strata" viewBox="0 0 64 64">
+<clipPath id="cp-a"><circle cx="32" cy="32" r="26"/></clipPath>
+<g clip-path="url(#cp-a)" stroke="var(--bg)" stroke-width="3">
+<path d="M0 22 C18 18 44 26 64 21 L64 31 C42 36 20 28 0 32 Z" fill="var(--acc)"/>
+<path d="M0 32 C20 28 42 36 64 31 L64 40 C46 45 18 38 0 41 Z" fill="currentColor" fill-opacity="0.35"/>
+<path d="M0 41 C18 38 46 45 64 40 L64 49 C44 53 20 47 0 50 Z" fill="currentColor" fill-opacity="0.65"/>
+<path d="M0 50 C20 47 44 53 64 49 L64 64 L0 64 Z" fill="currentColor"/>
+</g>
+<circle cx="32" cy="32" r="27.5" fill="none" stroke="currentColor" stroke-width="3"/>
+</symbol>
+<symbol id="m-spray" viewBox="0 0 64 64">
+<circle cx="32" cy="31" r="29" fill="currentColor" fill-opacity="0.1" filter="url(#f-spray)"/>
+<g filter="url(#f-rough)">
+<clipPath id="cp-b"><circle cx="32" cy="31" r="25"/></clipPath>
+<g clip-path="url(#cp-b)" stroke="var(--bg)" stroke-width="3.5">
+<path d="M0 22 C18 18 44 26 64 21 L64 31 C42 36 20 28 0 32 Z" fill="var(--acc)"/>
+<path d="M0 32 C20 28 42 36 64 31 L64 40 C46 45 18 38 0 41 Z" fill="currentColor" fill-opacity="0.35"/>
+<path d="M0 41 C18 38 46 45 64 40 L64 49 C44 53 20 47 0 50 Z" fill="currentColor" fill-opacity="0.65"/>
+<path d="M0 50 C20 47 44 53 64 49 L64 64 L0 64 Z" fill="currentColor"/>
+</g>
+<circle cx="32" cy="31" r="26.5" fill="none" stroke="currentColor" stroke-width="3.5"/>
+<path d="M44 24 v15 a2 2 0 0 0 4 0 v-15 Z" fill="var(--acc)"/>
+<path d="M22 56 v5 a1.6 1.6 0 0 0 3.2 0 v-5 Z" fill="currentColor"/>
+<path d="M35 57 v3.5 a1.4 1.4 0 0 0 2.8 0 v-3.5 Z" fill="currentColor"/>
+</g>
+</symbol>
+<symbol id="m-break" viewBox="0 0 64 64">
+<path d="M56.2 18 A28 28 0 1 0 46 56.2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+<path d="M6 25 C20 20 40 29 61 22" fill="none" stroke="var(--acc)" stroke-width="8" stroke-linecap="round"/>
+<path d="M8 36 C22 31 42 40 58 33" fill="none" stroke="currentColor" stroke-opacity="0.38" stroke-width="8" stroke-linecap="round"/>
+<path d="M11 47 C24 43 42 51 55 44" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="7" stroke-linecap="round"/>
+</symbol>
+<symbol id="m-stencil" viewBox="0 0 64 64">
+<clipPath id="cp-c"><circle cx="32" cy="32" r="25.5"/></clipPath>
+<g clip-path="url(#cp-c)" stroke="var(--bg)" stroke-width="5">
+<path d="M0 22 C18 18 44 26 64 21 L64 31 C42 36 20 28 0 32 Z" fill="var(--acc)"/>
+<path d="M0 32 C20 28 42 36 64 31 L64 40 C46 45 18 38 0 41 Z" fill="currentColor" fill-opacity="0.35"/>
+<path d="M0 41 C18 38 46 45 64 40 L64 49 C44 53 20 47 0 50 Z" fill="currentColor" fill-opacity="0.65"/>
+<path d="M0 50 C20 47 44 53 64 49 L64 64 L0 64 Z" fill="currentColor"/>
+</g>
+<path d="M32 4 V60" stroke="var(--bg)" stroke-width="3"/>
+<circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="38.8 5.2" transform="rotate(-82 32 32)"/>
+</symbol>
+<symbol id="m-lift" viewBox="0 0 64 64">
+<clipPath id="cp-d"><circle cx="32" cy="40" r="20.5"/></clipPath>
+<g clip-path="url(#cp-d)" stroke="var(--bg)" stroke-width="3">
+<path d="M0 34 C20 30 42 38 64 33 L64 44 C46 49 18 42 0 45 Z" fill="currentColor" fill-opacity="0.35"/>
+<path d="M0 45 C18 42 46 49 64 44 L64 53 C44 57 20 51 0 54 Z" fill="currentColor" fill-opacity="0.65"/>
+<path d="M0 54 C20 51 44 57 64 53 L64 64 L0 64 Z" fill="currentColor"/>
+</g>
+<circle cx="32" cy="40" r="22" fill="none" stroke="currentColor" stroke-width="3"/>
+<path d="M12 13 C24 8 42 15 54 9 L55 17 C42 23 24 16 13 21 Z" fill="var(--acc)" transform="rotate(-4 32 15)"/>
+</symbol>
+<symbol id="m-summit" viewBox="0 0 64 64">
+<clipPath id="cp-e"><path d="M32 7 L59 57 L5 57 Z"/></clipPath>
+<g clip-path="url(#cp-e)" stroke="var(--bg)" stroke-width="3">
+<path d="M0 0 L64 0 L64 24 C44 29 18 21 0 25 Z" fill="var(--acc)"/>
+<path d="M0 25 C18 21 44 29 64 24 L64 36 C42 41 20 33 0 37 Z" fill="currentColor" fill-opacity="0.35"/>
+<path d="M0 37 C20 33 42 41 64 36 L64 47 C44 51 20 44 0 48 Z" fill="currentColor" fill-opacity="0.65"/>
+<path d="M0 48 C20 44 44 51 64 47 L64 64 L0 64 Z" fill="currentColor"/>
+</g>
+<path d="M32 5 L61 58.5 L3 58.5 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+</symbol>
+<symbol id="m-tagf" viewBox="0 0 64 64">
+<g filter="url(#f-rough)" stroke-linecap="round" fill="none">
+<path d="M17 56 C16 42 18 24 17 9" stroke="currentColor" stroke-width="9"/>
+<path d="M17 11 C28 7 42 12 55 6" stroke="var(--acc)" stroke-width="8"/>
+<path d="M18 31 C27 28 36 33 46 28" stroke="currentColor" stroke-opacity="0.6" stroke-width="7"/>
+<path d="M54 6 l3 -2" stroke="var(--acc)" stroke-width="3"/>
+</g>
+<path d="M15 55 v6 a2 2 0 0 0 4 0 v-6 Z" fill="currentColor"/>
+<path d="M44 11 v8 a1.6 1.6 0 0 0 3.2 0 v-8 Z" fill="var(--acc)"/>
+<circle cx="59" cy="12" r="1.3" fill="var(--acc)"/><circle cx="52" cy="35" r="1" fill="currentColor" fill-opacity="0.5"/>
+</symbol>
+</defs>
+</svg>
+
+<div style="min-height: 2400px; box-sizing: border-box; background: #f3f4f6; color: #15171a; font-family: 'Source Sans 3', system-ui, sans-serif; padding: 36px 40px 48px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 860px">
+<span style="font-size: 15px; color: #555a61">Brand · third pass: strata, louder · December 4, 2026</span>
+<h1 style="margin: 0; font-size: 32px; line-height: 1.15">Strata, in a graffiti and out-of-the-box style</h1>
+<p style="margin: 0; font-size: 17px; color: #2b2e33; line-height: 1.45">Six takes on the strata mark you picked, from street art to a different shape, with today\'s live version first for comparison. Each is shown big, on dark, at 16 and 32 pixels, and next to the name.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px">
+
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#m-strata"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#m-strata"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#m-strata"/></svg><span>First Principles Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#m-strata"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#m-strata"/></svg><span class="lg-word">First Principles Money</span></div>
+<span class="lg-tag" style="color: #2b2e33; border: 1px solid #c9ccd1">Live</span>
+<h2 class="lg-name">Live now: strata</h2>
+<p class="lg-note">What's on the site today, for comparison. Clean, holds at 16 pixels, and quiet.</p>
+</article>
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#m-spray"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#m-spray"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#m-spray"/></svg><span>First Principles Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#m-spray"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#m-spray"/></svg><span class="lg-word">First Principles Money</span></div>
+<h2 class="lg-name">F1. Spray</h2>
+<p class="lg-note">The same strata, sprayed on a wall: rough edges, overspray haze behind it, and paint drips, including one from the blue layer running down through the rock. The most graffiti of the set. At 16 pixels the roughness turns to fuzz, so it would need the clean version as its tab icon.</p>
+</article>
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#m-break"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#m-break"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#m-break"/></svg><span>First Principles Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#m-break"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#m-break"/></svg><span class="lg-word">First Principles Money</span></div>
+<span class="lg-tag" style="color: #ffffff; background: {{accent}}">GM's pick</span>
+<h2 class="lg-name">F2. Breakout</h2>
+<p class="lg-note">The layers are thick marker strokes that burst out through a gap in the circle. Where you're going doesn't fit inside where you are. It has the energy of a tag but stays crisp at every size, so one mark works everywhere.</p>
+</article>
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#m-stencil"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#m-stencil"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#m-stencil"/></svg><span>First Principles Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#m-stencil"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#m-stencil"/></svg><span class="lg-word">First Principles Money</span></div>
+<h2 class="lg-name">F3. Stencil</h2>
+<p class="lg-note">Cut like a street stencil: bridges break the ring and a vertical cut splits the layers. It reads as made by hand, and it's still sharp at small sizes. The cut down the middle can look like a split or a loss, which is the wrong note for money.</p>
+</article>
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#m-lift"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#m-lift"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#m-lift"/></svg><span>First Principles Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#m-lift"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#m-lift"/></svg><span class="lg-word">First Principles Money</span></div>
+<h2 class="lg-name">F4. Lift</h2>
+<p class="lg-note">The blue layer has peeled off the top and floats above the rock. The rest stays put: what you stand for is the ground, and what you want is rising. The most unusual of the six. At 16 pixels the blue bar and the circle start to separate into two things.</p>
+</article>
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#m-summit"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#m-summit"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#m-summit"/></svg><span>First Principles Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#m-summit"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#m-summit"/></svg><span class="lg-word">First Principles Money</span></div>
+<h2 class="lg-name">F5. Summit</h2>
+<p class="lg-note">Strata as a mountain cross-section, with the blue layer at the peak. Climbing from bedrock to where you want to be. Strong and simple, but mountains are common in finance logos.</p>
+</article>
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#m-tagf"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#m-tagf"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#m-tagf"/></svg><span>First Principles Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#m-tagf"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#m-tagf"/></svg><span class="lg-word">First Principles Money</span></div>
+<h2 class="lg-name">F6. Tag</h2>
+<p class="lg-note">A literal graffiti F, sprayed in three strokes: ink stem, a blue top arm, a grey middle arm, with drips and spatter. It's the letter, so it carries the name. It's also the loudest, and a lot for a money app people trust with their statements.</p>
+</article>
+</div>
+
+<section aria-label="On the share image" style="background: #ffffff; border: 1px solid #e1e3e7; border-radius: 16px; padding: 24px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 22px">How F2 looks on the share image</h2>
+<p class="lg-note">The image people post from the flow chart. It shows shares of income, never amounts or a name. The mark and the address sit in the footer, so anyone who sees it knows where to make their own.</p>
+<p class="lg-note">Size: 1200 by 630, the size most sites use for link previews. Shown here at half size.</p>
+</div>
+<div style="flex: 0 0 600px; max-width: 100%; aspect-ratio: 1200 / 630; box-sizing: border-box; background: #ffffff; border: 1px solid #e1e3e7; border-radius: 14px; box-shadow: 0 6px 24px rgba(21,23,26,0.08); padding: 22px 26px 16px; display: flex; flex-direction: column; gap: 8px; --acc: {{accent}}">
+<div style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 20px">Where my money went in November</div>
+<svg viewBox="0 0 540 190" style="width: 100%; flex: 1; min-height: 0" role="img" aria-label="Flow chart: pay 64%, partner 21%, travel work 14% into money in, then bills 49%, day to day 18%, everything else 6%, kept 27%">
+<g fill="{{accent}}" fill-opacity="0.28">
+<path d="M70 10 C150 10 150 10 230 10 L230 90 C150 90 150 90 70 90 Z"/>
+<path d="M70 96 C150 96 150 92 230 92 L230 119 C150 119 150 123 70 123 Z"/>
+<path d="M70 129 C150 129 150 121 230 121 L230 139 C150 139 150 147 70 147 Z" fill="#c2410c"/>
+<path d="M238 10 C320 10 320 10 400 10 L400 72 C320 72 320 72 238 72 Z"/>
+<path d="M238 72 C320 72 320 82 400 82 L400 105 C320 105 320 95 238 95 Z"/>
+<path d="M238 95 C320 95 320 115 400 115 L400 123 C320 123 320 103 238 103 Z"/>
+<path d="M238 103 C320 103 320 133 400 133 L400 168 C320 168 320 139 238 139 Z" fill-opacity="0.5"/>
+</g>
+<rect x="64" y="10" width="6" height="80" fill="#15171a"/><rect x="64" y="96" width="6" height="27" fill="#15171a"/><rect x="64" y="129" width="6" height="18" fill="#c2410c"/>
+<rect x="230" y="10" width="8" height="129" fill="#15171a"/>
+<rect x="400" y="10" width="6" height="62" fill="#15171a"/><rect x="400" y="82" width="6" height="23" fill="#15171a"/><rect x="400" y="115" width="6" height="8" fill="#15171a"/><rect x="400" y="133" width="6" height="35" fill="{{accent}}"/>
+<g font-family="Source Sans 3, sans-serif" font-size="11" fill="#2b2e33">
+<text x="58" y="53" text-anchor="end">My pay 64%</text><text x="58" y="113" text-anchor="end">Partner 21%</text><text x="58" y="141" text-anchor="end" fill="#9a3412">Travel 14%</text>
+<text x="412" y="44">Bills 49%</text><text x="412" y="97">Day to day 18%</text><text x="412" y="122">Everything else 6%</text><text x="412" y="154" font-weight="700" fill="{{accent}}">Kept 27%</text>
+</g>
+</svg>
+<div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #eef0f2; padding-top: 10px; color: #15171a">
+<span style="display: flex; align-items: center; gap: 8px"><svg width="22" height="22" style="--bg: #ffffff"><use href="#m-break"/></svg><span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 15px">First Principles Money</span></span>
+<span style="font-size: 13px; color: #555a61">Make yours free at firstprinciplesmoney.com</span>
+</div>
+</div>
+</section>
+
+<p style="margin: 0; font-size: 13px; color: #555a61">Shapes drawn for this canvas, not traced from any existing mark. Colors follow the app: ink #15171a and the accent blue. Pick one and the GM uses it for the site header, the tab icon and the share image.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1d4ed8","options":["#1d4ed8","#15803d","#15171a"]},"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#1d4ed8' };
+  }
+}
+</script>
+</body>
+</html>
