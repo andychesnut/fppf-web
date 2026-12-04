@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { track } from '@/lib/client.ts';
 import type { FlowChart as Chart } from '@/lib/spending.ts';
+import { MARK_CIRCLE, MARK_LAYERS } from '@/lib/brand.ts';
 
 const pct = (x: number) => Math.round(x * 100) + '%';
 const COLORS = ['#1D4ED8', '#0F766E', '#7C3AED', '#B45309', '#BE185D', '#475569', '#94A3B8'];
@@ -65,7 +66,9 @@ export function FlowChart({ chart }: { chart: Chart }) {
       g.fillStyle = '#fff'; g.font = '34px Arial, sans-serif';
       g.fillText(pct(r.share) + '  ' + r.label, R + bw + 24, top + ly[i] + 12);
     });
-    g.fillStyle = '#94A3B8'; g.font = '28px Arial, sans-serif'; g.fillText('firstprinciplesmoney.com', 60, 1030);
+    drawMark(g, 60, 990, 56, '#0F172A');
+    g.fillStyle = '#fff'; g.font = '600 32px Georgia, serif'; g.fillText('First Principles Money', 132, 1020);
+    g.fillStyle = '#94A3B8'; g.font = '26px Arial, sans-serif'; g.fillText('Make yours at firstprinciplesmoney.com', 132, 1054);
     c.toBlob((b) => {
       if (!b) return;
       const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'where-my-pay-went.png'; a.click();
@@ -94,4 +97,20 @@ export function FlowChart({ chart }: { chart: Chart }) {
       {msg ? <p className="a-help" role="status">{msg}</p> : null}
     </div>
   );
+}
+
+// The strata mark on the dark share picture: white ink, a lighter blue so it shows on navy.
+function drawMark(g: CanvasRenderingContext2D, x: number, y: number, size: number, bg: string) {
+  const k = size / 64;
+  g.save(); g.translate(x, y); g.scale(k, k);
+  g.save(); g.beginPath(); g.arc(MARK_CIRCLE.cx, MARK_CIRCLE.cy, MARK_CIRCLE.r, 0, Math.PI * 2); g.clip();
+  for (const l of MARK_LAYERS) {
+    const p = new Path2D(l.d);
+    g.globalAlpha = l.opacity; g.fillStyle = l.fill === 'accent' ? '#7c9cff' : '#ffffff'; g.fill(p);
+    g.globalAlpha = 1; g.strokeStyle = bg; g.lineWidth = 3; g.stroke(p);
+  }
+  g.restore();
+  g.beginPath(); g.arc(MARK_CIRCLE.cx, MARK_CIRCLE.cy, MARK_CIRCLE.ring, 0, Math.PI * 2);
+  g.strokeStyle = '#ffffff'; g.lineWidth = MARK_CIRCLE.ringWidth; g.stroke();
+  g.restore();
 }

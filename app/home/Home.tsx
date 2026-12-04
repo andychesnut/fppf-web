@@ -8,6 +8,7 @@ import { EMPTY, clearMe, loadMe, saveMe, withNumbers, type Me } from '@/lib/me-s
 import { complete, mirror, mirrorLines } from '@/lib/alignment.ts';
 import { ready as keepReady, summaryLines } from '@/lib/review.ts';
 import { longDate, today } from '@/lib/plan-store.ts';
+import { Mark } from '@/components/Mark.tsx';
 
 const money = (n: number) => (n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US');
 
@@ -21,7 +22,7 @@ export function Home() {
   if (!me.done) {
     return (
       <main className="a-screen">
-        <Link href="/" className="a-brand">First Principles Money</Link>
+        <Link href="/" className="a-brand"><Mark size={22} />First Principles Money</Link>
         <h1 className="a-h1">Nothing here yet.</h1>
         <p className="a-help">Answer a few questions first. It takes about ten minutes.</p>
         <div className="a-bottom"><Link href="/start" className="a-btn">Start</Link></div>
@@ -37,7 +38,7 @@ export function Home() {
 
   return (
     <main className="a-screen a-home">
-      <div className="a-top"><Link href="/" className="a-brand">First Principles Money</Link><Link href="/start" className="a-link">Change my answers</Link></div>
+      <div className="a-top"><Link href="/" className="a-brand"><Mark size={22} />First Principles Money</Link><Link href="/start" className="a-link">Change my answers</Link></div>
 
       <div className="a-dark">
         <span className="a-label">{me.want.trim() ? 'You said you want' : "You're not sure what you want yet"}</span>

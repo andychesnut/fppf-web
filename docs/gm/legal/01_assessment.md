@@ -174,7 +174,7 @@ This replaces memo version 1's R11 (one-time charges only) once the checkout is 
 3. **Renewal billing.** Review the planned checkout, consent record, reminder and cancel flow against ROSCA, California and Colorado. Is anything missing for the other states we're likely to sell in?
 4. **Privacy and terms.** A one-hour review of `03_privacy_and_terms_changes.md`.
 5. **Bank sync.** What must be in place before using an aggregator? Does holding aggregator tokens change anything above?
-6. **Trademark clearance** on "First Principles Money" (memo addendum 1).
+6. **Trademark clearance** on "First Principles Money" (memo addendum 1), and on the strata mark adopted 2026-12-04 (`docs/brand/`).
 
 **Cost:** GM estimate $2,000 to $5,000 for a fixed-fee limited review, unquoted and unmeasured. This is a one-time exception to the $100 envelope and the Principal's call. **Needed by:** before `PAID_CHECKOUT_ENABLED` is set, and before any stage 3 work.
 
