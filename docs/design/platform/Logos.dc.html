@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Logo options</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+body{margin:0}
+.lg-card{background:#ffffff;border:1px solid #e1e3e7;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.lg-hero{height:200px;border-radius:12px;background:#f3f4f6;--bg:#f3f4f6;display:flex;align-items:center;justify-content:center;color:#15171a;--acc:{{accent}}}
+.lg-row{display:flex;gap:10px;flex-wrap:wrap}
+.lg-dark{flex:0 0 96px;height:96px;border-radius:12px;background:#15171a;--bg:#15171a;color:#ffffff;--acc:#7c9cff;display:flex;align-items:center;justify-content:center}
+.lg-tab{flex:1 1 180px;min-width:0;height:96px;border-radius:12px;background:#e9ebee;display:flex;flex-direction:column;justify-content:flex-end;padding:0 10px;box-sizing:border-box}
+.lg-tab-in{--bg:#ffffff;background:#ffffff;border-radius:8px 8px 0 0;height:34px;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:13px;color:#2b2e33;color:#15171a;--acc:{{accent}};white-space:nowrap;overflow:hidden}
+.lg-tab-in span{color:#2b2e33}
+.lg-small{flex:0 0 96px;height:96px;border-radius:12px;background:#f3f4f6;--bg:#f3f4f6;display:flex;align-items:center;justify-content:center;gap:10px;color:#15171a;--acc:{{accent}}}
+.lg-lockup{--bg:#ffffff;display:flex;align-items:center;gap:12px;color:#15171a;--acc:{{accent}};padding:6px 0}
+.lg-word{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:22px;line-height:1}
+.lg-name{margin:0;font-size:19px}
+.lg-note{margin:0;font-size:15px;color:#555a61;line-height:1.45}
+.lg-tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;align-self:flex-start}
+</style>
+</helmet>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="m-strata" viewBox="0 0 64 64">
+<clipPath id="cp-strata"><circle cx="32" cy="32" r="26"/></clipPath>
+<g clip-path="url(#cp-strata)" stroke="var(--bg)" stroke-width="3">
+<path d="M0 22 C18 18 44 26 64 21 L64 31 C42 36 20 28 0 32 Z" fill="var(--acc)"/>
+<path d="M0 32 C20 28 42 36 64 31 L64 40 C46 45 18 38 0 41 Z" fill="currentColor" fill-opacity="0.35"/>
+<path d="M0 41 C18 38 46 45 64 40 L64 49 C44 53 20 47 0 50 Z" fill="currentColor" fill-opacity="0.65"/>
+<path d="M0 50 C20 47 44 53 64 49 L64 64 L0 64 Z" fill="currentColor"/>
+</g>
+<circle cx="32" cy="32" r="27.5" fill="none" stroke="currentColor" stroke-width="3"/>
+</symbol>
+<symbol id="m-ripple" viewBox="0 0 64 64">
+<path d="M12 34 A18 18 0 0 1 30 52" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+<path d="M12 22 A30 30 0 0 1 42 52" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="6" stroke-linecap="round"/>
+<path d="M12 10 A42 42 0 0 1 54 52" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="6" stroke-linecap="round"/>
+<circle cx="13" cy="51" r="7" fill="var(--acc)"/>
+</symbol>
+<symbol id="m-sheets" viewBox="0 0 64 64">
+<rect x="6" y="6" width="32" height="32" rx="6" fill="currentColor" fill-opacity="0.3" stroke="var(--bg)" stroke-width="3"/>
+<rect x="16" y="16" width="32" height="32" rx="6" fill="currentColor" fill-opacity="0.65" stroke="var(--bg)" stroke-width="3"/>
+<rect x="26" y="26" width="32" height="32" rx="6" fill="var(--acc)" stroke="var(--bg)" stroke-width="3"/>
+</symbol>
+<symbol id="m-planes" viewBox="0 0 64 64">
+<path d="M32 36 L58 47 L32 58 L6 47 Z" fill="currentColor" fill-opacity="0.35" stroke="var(--bg)" stroke-width="3" stroke-linejoin="round"/>
+<path d="M32 21 L58 32 L32 43 L6 32 Z" fill="currentColor" fill-opacity="0.7" stroke="var(--bg)" stroke-width="3" stroke-linejoin="round"/>
+<path d="M32 6 L58 17 L32 28 L6 17 Z" fill="var(--acc)" stroke="var(--bg)" stroke-width="3" stroke-linejoin="round"/>
+</symbol>
+<symbol id="m-contour" viewBox="0 0 64 64">
+<path d="M30 6 C48 5 60 16 59 32 C58 48 46 59 30 58 C14 57 5 46 6 31 C7 16 16 7 30 6 Z" fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="3.5"/>
+<path d="M31 15 C44 14 51 22 50 33 C49 44 41 50 30 49 C19 48 14 41 15 31 C16 21 21 16 31 15 Z" fill="none" stroke="currentColor" stroke-opacity="0.75" stroke-width="3.5"/>
+<path d="M33 24 C40 24 43 28 42 33 C41 39 37 41 32 40 C27 39 24 36 25 31 C26 27 28 24 33 24 Z" fill="var(--acc)"/>
+</symbol>
+</defs>
+</svg>
+
+<div style="min-height: 1880px; box-sizing: border-box; background: #f3f4f6; color: #15171a; font-family: 'Source Sans 3', system-ui, sans-serif; padding: 36px 40px 48px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 860px">
+<span style="font-size: 15px; color: #555a61">Brand · second pass: layers · December 4, 2026</span>
+<h1 style="margin: 0; font-size: 32px; line-height: 1.15">Logo options for First Principles Money</h1>
+<p style="margin: 0; font-size: 17px; color: #2b2e33; line-height: 1.45">Five directions, all built on layers. Each is shown big, reversed on dark, as a browser tab icon at 16 pixels, at 32 pixels, and next to the name. The one that still reads at 16 pixels is the one that works on a share image and a phone home screen.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px">
+
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#m-strata"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#m-strata"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#m-strata"/></svg><span>First Principles Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#m-strata"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#m-strata"/></svg><span class="lg-word">First Principles Money</span></div>
+<span class="lg-tag" style="color: #ffffff; background: {{accent}}">GM's pick</span>
+<h2 class="lg-name">F. Strata</h2>
+<p class="lg-note">Layers of rock in a circle: bedrock at the bottom, what you build on top, and the blue layer is where you are now. First principles means starting from the bedrock. It's also the scenario screen: each layer is one thing a decision touches. Holds at 16 pixels as a striped disc.</p>
+</article>
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#m-ripple"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#m-ripple"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#m-ripple"/></svg><span>First Principles Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#m-ripple"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#m-ripple"/></svg><span class="lg-word">First Principles Money</span></div>
+<h2 class="lg-name">G. Ripple</h2>
+<p class="lg-note">A decision (the blue dot) and the layers of impact spreading out from it, fading as they get further away. It's the most direct picture of the scenario feature. The risk is that at small sizes it reads like a wifi or broadcast icon.</p>
+</article>
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#m-sheets"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#m-sheets"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#m-sheets"/></svg><span>First Principles Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#m-sheets"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#m-sheets"/></svg><span class="lg-word">First Principles Money</span></div>
+<h2 class="lg-name">H. Sheets</h2>
+<p class="lg-note">Three layers stacked, the front one in blue. Simple, crisp at every size, and easy to animate (the layers slide apart in a scenario). It says "layers" but not much about money or values.</p>
+</article>
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#m-planes"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#m-planes"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#m-planes"/></svg><span>First Principles Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#m-planes"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#m-planes"/></svg><span class="lg-word">First Principles Money</span></div>
+<h2 class="lg-name">I. Planes</h2>
+<p class="lg-note">Three flat planes stacked in depth, the top one in blue. It reads as layers right away. It's close to the standard "layers" icon in map and design apps, so it's the least ownable.</p>
+</article>
+<article class="lg-card">
+<div class="lg-hero"><svg width="128" height="128"><use href="#m-contour"/></svg></div>
+<div class="lg-row">
+<div class="lg-dark"><svg width="56" height="56"><use href="#m-contour"/></svg></div>
+<div class="lg-tab"><div class="lg-tab-in"><svg width="16" height="16"><use href="#m-contour"/></svg><span>First Principles Money</span></div></div>
+<div class="lg-small"><svg width="32" height="32"><use href="#m-contour"/></svg></div>
+</div>
+<div class="lg-lockup"><svg width="36" height="36"><use href="#m-contour"/></svg><span class="lg-word">First Principles Money</span></div>
+<h2 class="lg-name">J. Contour</h2>
+<p class="lg-note">Contour lines on a map, with you at the summit. Each ring is a layer between where you are and what you want. Warm and distinctive, but the outer ring fades at 16 pixels, leaving a dot in a ring.</p>
+</article>
+<article class="lg-card" style="background: transparent; border-style: dashed">
+<h2 class="lg-name">Dropped from round one</h2>
+<p class="lg-note">A to E (flow F, level, split, cornerstone, name only), at your call on December 4, 2026. Still ruled out: any P monogram, "FPPF", the six stacked bars.</p>
+<p class="lg-note"><strong style="color: #15171a">Not checked:</strong> trademark search on any of these shapes. Do that on the one you pick, before it goes on the site.</p>
+</article>
+
+</div>
+
+<section aria-label="On the share image" style="background: #ffffff; border: 1px solid #e1e3e7; border-radius: 16px; padding: 24px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 22px">How F looks on the share image</h2>
+<p class="lg-note">The image people post from the flow chart. It shows shares of income, never amounts or a name. The mark and the address sit in the footer, so anyone who sees it knows where to make their own.</p>
+<p class="lg-note">Size: 1200 by 630, the size most sites use for link previews. Shown here at half size.</p>
+</div>
+<div style="flex: 0 0 600px; max-width: 100%; aspect-ratio: 1200 / 630; box-sizing: border-box; background: #ffffff; border: 1px solid #e1e3e7; border-radius: 14px; box-shadow: 0 6px 24px rgba(21,23,26,0.08); padding: 22px 26px 16px; display: flex; flex-direction: column; gap: 8px; --acc: {{accent}}">
+<div style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 20px">Where my money went in November</div>
+<svg viewBox="0 0 540 190" style="width: 100%; flex: 1; min-height: 0" role="img" aria-label="Flow chart: pay 64%, partner 21%, travel work 14% into money in, then bills 49%, day to day 18%, everything else 6%, kept 27%">
+<g fill="{{accent}}" fill-opacity="0.28">
+<path d="M70 10 C150 10 150 10 230 10 L230 90 C150 90 150 90 70 90 Z"/>
+<path d="M70 96 C150 96 150 92 230 92 L230 119 C150 119 150 123 70 123 Z"/>
+<path d="M70 129 C150 129 150 121 230 121 L230 139 C150 139 150 147 70 147 Z" fill="#c2410c"/>
+<path d="M238 10 C320 10 320 10 400 10 L400 72 C320 72 320 72 238 72 Z"/>
+<path d="M238 72 C320 72 320 82 400 82 L400 105 C320 105 320 95 238 95 Z"/>
+<path d="M238 95 C320 95 320 115 400 115 L400 123 C320 123 320 103 238 103 Z"/>
+<path d="M238 103 C320 103 320 133 400 133 L400 168 C320 168 320 139 238 139 Z" fill-opacity="0.5"/>
+</g>
+<rect x="64" y="10" width="6" height="80" fill="#15171a"/><rect x="64" y="96" width="6" height="27" fill="#15171a"/><rect x="64" y="129" width="6" height="18" fill="#c2410c"/>
+<rect x="230" y="10" width="8" height="129" fill="#15171a"/>
+<rect x="400" y="10" width="6" height="62" fill="#15171a"/><rect x="400" y="82" width="6" height="23" fill="#15171a"/><rect x="400" y="115" width="6" height="8" fill="#15171a"/><rect x="400" y="133" width="6" height="35" fill="{{accent}}"/>
+<g font-family="Source Sans 3, sans-serif" font-size="11" fill="#2b2e33">
+<text x="58" y="53" text-anchor="end">My pay 64%</text><text x="58" y="113" text-anchor="end">Partner 21%</text><text x="58" y="141" text-anchor="end" fill="#9a3412">Travel 14%</text>
+<text x="412" y="44">Bills 49%</text><text x="412" y="97">Day to day 18%</text><text x="412" y="122">Everything else 6%</text><text x="412" y="154" font-weight="700" fill="{{accent}}">Kept 27%</text>
+</g>
+</svg>
+<div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #eef0f2; padding-top: 10px; color: #15171a">
+<span style="display: flex; align-items: center; gap: 8px"><svg width="22" height="22" style="--bg: #ffffff"><use href="#m-strata"/></svg><span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 15px">First Principles Money</span></span>
+<span style="font-size: 13px; color: #555a61">Make yours free at firstprinciplesmoney.com</span>
+</div>
+</div>
+</section>
+
+<p style="margin: 0; font-size: 13px; color: #555a61">Shapes drawn for this canvas, not traced from any existing mark. Colors follow the app: ink #15171a and the accent blue. Pick one and the GM uses it for the site header, the tab icon and the share image.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1d4ed8","options":["#1d4ed8","#15803d","#15171a"]},"$preview":{"width":1440,"height":1880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#1d4ed8' };
+  }
+}
+</script>
+</body>
+</html>
