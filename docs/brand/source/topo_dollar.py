@@ -14,13 +14,13 @@ cl=[]
 for i in range(0,12,3): cl+=bez(S[i],S[i+1],S[i+2],S[i+3])
 def dist_cl(x,y):
     return min((x-a)**2+(y-b)**2 for a,b in cl)**0.5
-hills=[(31,27,5.5,1.0),(73,30,4.5,0.9),(48,55,5,0.8),(70,82,5.5,1.0),(27,86,5,0.9),(58,20,4,0.7),(40,95,4,0.6)]
+hills=[(31,27,6.5,1.0),(72,82,6.5,1.0),(49,55,5.5,0.7),(27,87,5,0.8)]
 def hillsum(x,y):
     return sum(a*math.exp(-((x-cx)**2+(y-cy)**2)/(2*r*r)) for cx,cy,r,a in hills)
 def height(x,y):
     d=dist_cl(x,y)
-    w=1.6*math.sin(x*0.17+y*0.11)+0.9*math.sin(x*0.07-y*0.19+1.3)+0.5*math.sin(x*0.41+y*0.23)
-    return d+w+6.5*hillsum(x,y)
+    w=1.3*math.sin(x*0.15+y*0.10)+0.7*math.sin(x*0.06-y*0.16+1.3)
+    return d+w+5.5*hillsum(x,y)
 N=1  # grid step in viewBox units
 step=0.5
 gx=int(W/step)+1; gy=int(H/step)+1
@@ -67,7 +67,18 @@ for k in range(len(segs)):
 def pl(line): 
     pts=line[::2]+([line[-1]] if len(line)%2==0 else [])
     return 'M'+' '.join(f'{x:.1f} {y:.1f}' for x,y in pts)
-paths=' '.join(pl(l) for l in lines if len(l)>3)
+def chaikin(pts,it=2):
+    for _ in range(it):
+        out=[pts[0]]
+        for (x0,y0),(x1,y1) in zip(pts,pts[1:]):
+            out+= [(0.75*x0+0.25*x1,0.75*y0+0.25*y1),(0.25*x0+0.75*x1,0.25*y0+0.75*y1)]
+        out.append(pts[-1]); pts=out
+    return pts
+def pl2(line):
+    pts=chaikin(line[::3]+[line[-1]])
+    return 'M'+' '.join(f'{x:.1f} {y:.1f}' for x,y in pts)
+MINLEN=int(os.environ.get('MINLEN','24'))
+paths=' '.join(pl2(l) for l in lines if len(l)>MINLEN)
 # green relief cells (run-length rects) for the upper heights
 rects=[]
 for thr,op in ((0.45,0.38),(0.7,0.5)):
@@ -79,19 +90,19 @@ for thr,op in ((0.45,0.38),(0.7,0.5)):
                 while i<gx-1 and hillsum(i*step,j*step)>thr: i+=1
                 rects.append(f'<rect x="{s0*step:.1f}" y="{j*step:.1f}" width="{(i-s0)*step:.1f}" height="{step+0.05:.2f}" fill-opacity="{op}"/>')
             i+=1
-green=''.join(rects)
+green=''.join(f'<circle cx="{cx}" cy="{cy}" r="{r*1.9:.1f}" fill="url(#GRAD)" opacity="{0.75*a:.2f}"/>' for cx,cy,r,a in hills)
 # river: offset centreline, middle stretch only
 rv=[]
 for i in range(10,150):
     (x0,y0),(x1,y1)=cl[i-1],cl[i+1]
     nx,ny=-(y1-y0),(x1-x0); n=math.hypot(nx,ny) or 1
-    o=1.6*math.sin(i*0.22)+0.8*math.sin(i*0.61)
+    o=1.4*math.sin(i*0.16)
     rv.append((cl[i][0]+o*nx/n, cl[i][1]+o*ny/n))
 river='M'+' '.join(f'{x:.1f} {y:.1f}' for x,y in rv)
 mask=f'<mask id="MASKID"><rect width="100" height="120" fill="black"/><path d="{SPATH}" fill="none" stroke="white" stroke-width="24"/><rect x="45.5" y="5" width="9" height="110" fill="white"/></mask>'
 def full(mid,ink='#d9c28f',ground='#16140f',green_col='#7c9a3a',river_col='#3f97c2'):
     m=mask.replace('MASKID',mid)
-    return f'''{m}<g mask="url(#{mid})"><rect width="100" height="120" fill="{ground}"/>{('<g fill="'+green_col+'">'+green+'</g>') if GREEN else ''}
+    return f'''{m}<g mask="url(#{mid})"><rect width="100" height="120" fill="{ground}"/>{('<radialGradient id="'+mid+'-g"><stop offset="0" stop-color="'+green_col+'" stop-opacity="0.85"/><stop offset="1" stop-color="'+green_col+'" stop-opacity="0"/></radialGradient>'+green.replace('GRAD',mid+'-g')) if GREEN else ''}
 <path d="{paths}" fill="none" stroke="{ink}" stroke-width="{LW}" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="{river}" fill="none" stroke="{river_col}" stroke-width="{RW}" stroke-linecap="round"/></g>
 <path d="{SPATH}" fill="none" stroke="{ink}" stroke-width="0.6" transform="translate(0,0)" opacity="0"/>'''
