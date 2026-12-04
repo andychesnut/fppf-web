@@ -6,6 +6,7 @@ import { track } from '@/lib/client.ts';
 import { PART_NAME, QUESTIONS, reading, told, type Part } from '@/lib/onboarding.ts';
 import { EMPTY, loadMe, saveMe, type Me } from '@/lib/me-store.ts';
 import { Mark } from '@/components/Mark.tsx';
+import { BRAND } from '@/lib/site.ts';
 
 // The order of screens. Questions are one per screen. Everything is saved in the browser as you go.
 type Screen = { kind: 'welcome' } | { kind: 'q'; id: string } | { kind: 'told' } | { kind: 'draft' } | { kind: 'reading' };
@@ -31,7 +32,7 @@ export function Start() {
   if (s.kind === 'welcome') {
     return (
       <main className="a-screen">
-        <Link href="/" className="a-brand"><Mark size={22} />First Principles Money</Link>
+        <Link href="/" className="a-brand"><Mark size={22} />{BRAND}</Link>
         <h1 ref={headingRef} tabIndex={-1} className="a-h1">Before we get to your money, a few questions about you.</h1>
         <div className="a-card a-rows">
           <div className="a-row"><span className="a-dot">1</span><strong>About you</strong><span className="a-quiet">3 min</span></div>

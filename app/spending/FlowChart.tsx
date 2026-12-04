@@ -2,7 +2,8 @@
 import { useState } from 'react';
 import { track } from '@/lib/client.ts';
 import { periodLabel, type FlowChart as Chart } from '@/lib/spending.ts';
-import { MARK_GAP, MARK_LAYERS, MARK_SHAPE } from '@/lib/brand.ts';
+import { MARK_LINE, MARK_LINES, MARK_OUTLINE, MARK_SHAPE, MARK_SUMMIT_Y } from '@/lib/brand.ts';
+import { BRAND } from '@/lib/site.ts';
 
 const pct = (x: number) => Math.round(x * 100) + '%';
 const COLORS = ['#1D4ED8', '#0F766E', '#7C3AED', '#B45309', '#BE185D', '#475569', '#94A3B8'];
@@ -68,7 +69,7 @@ export function FlowChart({ chart }: { chart: Chart }) {
       g.fillText(pct(r.share) + '  ' + r.label, R + bw + 24, top + ly[i] + 12);
     });
     drawMark(g, 60, 990, 56, '#0F172A');
-    g.fillStyle = '#fff'; g.font = '600 32px Georgia, serif'; g.fillText('First Principles Money', 132, 1020);
+    g.fillStyle = '#fff'; g.font = '600 32px Georgia, serif'; g.fillText(BRAND, 132, 1020);
     g.fillStyle = '#94A3B8'; g.font = '26px Arial, sans-serif'; g.fillText('Make yours at firstprinciplesmoney.com', 132, 1054);
     c.toBlob((b) => {
       if (!b) return;
@@ -100,15 +101,16 @@ export function FlowChart({ chart }: { chart: Chart }) {
   );
 }
 
-// The mountain mark on the dark share picture: white ink, a lighter blue so it shows on navy.
-function drawMark(g: CanvasRenderingContext2D, x: number, y: number, size: number, bg: string) {
+// The Topo Money mark on the dark share picture: white lines, a lighter blue at the summit so it shows on navy.
+function drawMark(g: CanvasRenderingContext2D, x: number, y: number, size: number, _bg: string) {
   const k = size / 64;
   g.save(); g.translate(x, y); g.scale(k, k);
-  g.clip(new Path2D(MARK_SHAPE));
-  for (const l of MARK_LAYERS) {
-    const p = new Path2D(l.d);
-    g.globalAlpha = l.opacity; g.fillStyle = l.fill === 'accent' ? '#7c9cff' : '#ffffff'; g.fill(p);
-    g.globalAlpha = 1; g.strokeStyle = bg; g.lineWidth = MARK_GAP; g.lineJoin = 'round'; g.stroke(p);
-  }
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  g.save(); g.clip(new Path2D(MARK_SHAPE));
+  for (const d of MARK_LINES) { g.strokeStyle = '#ffffff'; g.lineWidth = MARK_LINE; g.stroke(new Path2D(d)); }
+  g.beginPath(); g.rect(0, 0, 64, MARK_SUMMIT_Y); g.clip();
+  for (const d of MARK_LINES) { g.strokeStyle = '#7c9cff'; g.lineWidth = MARK_LINE * 1.15; g.stroke(new Path2D(d)); }
+  g.restore();
+  g.strokeStyle = '#ffffff'; g.lineWidth = MARK_OUTLINE; g.stroke(new Path2D(MARK_SHAPE));
   g.restore();
 }

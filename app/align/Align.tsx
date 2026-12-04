@@ -5,6 +5,7 @@ import { track } from '@/lib/client.ts';
 import { GROUPS, MAX_PRIORITIES, PRIORITIES, complete, mirror, mirrorLines, type Alignment, type Serves } from '@/lib/alignment.ts';
 import { EMPTY, loadMe, saveMe, type Me } from '@/lib/me-store.ts';
 import { Mark } from '@/components/Mark.tsx';
+import { BRAND } from '@/lib/site.ts';
 
 const digits = (s: string) => s.replace(/[^0-9]/g, '').slice(0, 9);
 const show = (n: number | undefined) => (n ? n.toLocaleString('en-US') : '');
@@ -22,7 +23,7 @@ export function Align() {
   const set = (next: Alignment) => { const m = { ...me, align: next }; setMe(m); saveMe(m); };
   const filled = GROUPS.filter((g) => (a.amounts[g.id] ?? 0) > 0);
   const top = (
-    <div className="a-top"><Link href="/" className="a-brand"><Mark size={22} />First Principles Money</Link>{me.done ? <Link href="/home" className="a-link">Home</Link> : null}</div>
+    <div className="a-top"><Link href="/" className="a-brand"><Mark size={22} />{BRAND}</Link>{me.done ? <Link href="/home" className="a-link">Home</Link> : null}</div>
   );
 
   if (step === 0) {

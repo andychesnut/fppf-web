@@ -84,6 +84,13 @@ Read this first on every run. The "Standing rulings" section overrides any older
 
 ## Entries
 
+### 2026-12-04 (Mountain, interactive) - renamed to Topo Money, new mark live
+- **Principal's choices:** name Topo Money (domain bought by him); mark "P3, four lines" (two peaks, rising contours, blue at the higher summit).
+- **Shipped:** `BRAND` is "Topo Money" (titles, header, legal pages, emails, about); the four-line peaks mark in the header, tab icon and share picture (`lib/brand.ts`, `components/Mark.tsx`, `app/icon.svg`). Notes in `docs/brand/README.md`. Revert word: "topo".
+- **Kept on purpose:** the site still serves at firstprinciplesmoney.com and the share picture footer still says "Make yours at firstprinciplesmoney.com", because topomoney.com does not point at Vercel yet. Switch both, plus `NEXT_PUBLIC_SITE_URL` and a redirect from the old domain, once the Principal adds the domain in Vercel.
+- **Verified:** `npm test` 90 pass, build passes, rendered locally: landing and Start headers, tab icon, share picture.
+- **Not done:** trademark knockout search on "Topo Money".
+
 ### 2026-12-04 (Mountain, interactive) - flow chart framed as one year: "My 2026 in money"
 - **Principal's ask:** "Let's frame this as all 2026."
 - **Shipped:** the flow chart on `/spending` and its share picture now cover only the latest calendar year in the file. Heading "Your 2026 in money"; picture title "My 2026 in money"; subtitle names the exact months covered (for example "January to November 2026") so a part year is never passed off as a full one. File name `my-2026-in-money.png`. Older rows are left out of the chart only; cash flow and the rest of the page are unchanged.

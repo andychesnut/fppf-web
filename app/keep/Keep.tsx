@@ -5,6 +5,7 @@ import { track } from '@/lib/client.ts';
 import { MAX_ITEMS, MAX_VALUES, alignment, tension, inUnits, rated, ready, summaryLines, summarize, type Again, type Item, type Lane, type Use } from '@/lib/review.ts';
 import { EMPTY, loadMe, saveMe, type Me } from '@/lib/me-store.ts';
 import { Mark } from '@/components/Mark.tsx';
+import { BRAND } from '@/lib/site.ts';
 
 const digits = (s: string) => s.replace(/[^0-9]/g, '').slice(0, 7);
 const USE: [Use, string][] = [['yes', 'Yes'], ['sometimes', 'Sometimes'], ['no', 'No']];
@@ -23,7 +24,7 @@ export function Keep() {
   const items = me.review.items;
   const put = (next: Item[]) => { const m = { ...me, review: { ...me.review, items: next } }; setMe(m); saveMe(m); };
   const edit = (i: number, patch: Partial<Item>) => put(items.map((x, j) => (j === i ? { ...x, ...patch } : x)));
-  const top = <div className="a-top"><Link href="/" className="a-brand"><Mark size={22} />First Principles Money</Link>{me.done ? <Link href="/home" className="a-link">Home</Link> : null}</div>;
+  const top = <div className="a-top"><Link href="/" className="a-brand"><Mark size={22} />{BRAND}</Link>{me.done ? <Link href="/home" className="a-link">Home</Link> : null}</div>;
   const live = items.filter((i) => i.name.trim() && i.monthly > 0);
 
   if (step === 0) {

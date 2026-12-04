@@ -4,7 +4,7 @@ import { BRAND } from '@/lib/site.ts';
 
 export const metadata: Metadata = {
   title: 'Why I built this',
-  description: 'Why First Principles Money exists: using money on purpose, from first principles, so you can choose your own life.',
+  description: 'Why Topo Money exists: using money on purpose, from first principles, so you can choose your own life.',
 };
 
 export default function Page() {
