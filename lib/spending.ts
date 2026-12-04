@@ -133,7 +133,7 @@ export function read(text: string): Reading {
   }
   recurring.sort((a, b) => b.monthly - a.monthly);
   const biggest = [...spend].sort((a, b) => Math.abs(b.cents) - Math.abs(a.cents)).slice(0, 5).map((t) => ({ name: t.name, amount: Math.round(Math.abs(t.cents) / 100) }));
-  return { ok: true, flow: cashFlowOf(tx), chart: flowChartOf(tx), count: spend.length, months: span, monthlyOut: Math.round(total / span), recurring: recurring.slice(0, 10), biggest, recurringMonthly: recurring.reduce((s, r) => s + r.monthly, 0) };
+  return { ok: true, flow: cashFlowOf(tx), chart: flowChartOf(tx.filter((t) => t.date.startsWith(latestYear(tx)))), count: spend.length, months: span, monthlyOut: Math.round(total / span), recurring: recurring.slice(0, 10), biggest, recurringMonthly: recurring.reduce((s, r) => s + r.monthly, 0) };
 }
 
 // Real monthly outflow replaces the typed "everything else" number. Bills stay as the person typed them, so the outflow minus bills is what is left. Never below zero.
@@ -143,15 +143,18 @@ export function dailyFromOutflow(monthlyOut: number, bills: number): number {
 
 // Flow chart: where the income went, as shares of income. Shares, not amounts, so the picture can be shared without exposing numbers.
 export type FlowPart = { name: string; share: number };
-export type FlowChart = { ok: true; hasIncome: boolean; parts: FlowPart[]; leftover: number; shortfall: number } | { ok: false; reason: string };
+export type FlowChart = { ok: true; hasIncome: boolean; parts: FlowPart[]; leftover: number; shortfall: number; from: string; to: string } | { ok: false; reason: string };
 
 export function flowChartOf(tx: Tx[], maxParts = 6): FlowChart {
   const sign = spendSign(tx);
   if (sign !== -1) return { ok: false, reason: 'A card file has no income, so there is nothing to follow it out of. Use an account export.' };
-  let income = 0;
+  let income = 0, from = '', to = '';
   const by = new Map<string, number>();
   for (const t of tx) {
     if (isTransfer(t)) continue;
+    const m = t.date.slice(0, 7);
+    if (!from || m < from) from = m;
+    if (!to || m > to) to = m;
     if (t.cents > 0) income += t.cents; else by.set(t.name, (by.get(t.name) ?? 0) + -t.cents);
   }
   const spent = [...by.values()].reduce((a, b) => a + b, 0);
@@ -160,5 +163,21 @@ export function flowChartOf(tx: Tx[], maxParts = 6): FlowChart {
   const top = sorted.slice(0, maxParts), rest = sorted.slice(maxParts).reduce((s, [, v]) => s + v, 0);
   const parts: FlowPart[] = top.map(([name, v]) => ({ name, share: v / income }));
   if (rest > 0) parts.push({ name: 'Everything else', share: rest / income });
-  return { ok: true, hasIncome: true, parts, leftover: Math.max(0, (income - spent) / income), shortfall: Math.max(0, (spent - income) / income) };
+  return { ok: true, hasIncome: true, parts, leftover: Math.max(0, (income - spent) / income), shortfall: Math.max(0, (spent - income) / income), from, to };
+}
+
+// The flow chart is framed as one calendar year: the latest year in the file. Older rows are left out of the chart.
+export function latestYear(tx: Tx[]): string {
+  return tx.reduce((y, t) => (t.date.slice(0, 4) > y ? t.date.slice(0, 4) : y), '');
+}
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+// "2026" for a full year, "January to November 2026" for part of one, "November 2026" for a single month.
+export function periodLabel(from: string, to: string): string {
+  const y = to.slice(0, 4), a = +from.slice(5), b = +to.slice(5);
+  if (from.slice(0, 4) !== y) return MONTHS[a - 1] + ' ' + from.slice(0, 4) + ' to ' + MONTHS[b - 1] + ' ' + y;
+  if (a === 1 && b === 12) return y;
+  if (a === b) return MONTHS[a - 1] + ' ' + y;
+  return MONTHS[a - 1] + ' to ' + MONTHS[b - 1] + ' ' + y;
 }

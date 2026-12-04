@@ -82,6 +82,13 @@ Read this first on every run. The "Standing rulings" section overrides any older
 
 ## Entries
 
+### 2026-12-04 (Mountain, interactive) - flow chart framed as one year: "My 2026 in money"
+- **Principal's ask:** "Let's frame this as all 2026."
+- **Shipped:** the flow chart on `/spending` and its share picture now cover only the latest calendar year in the file. Heading "Your 2026 in money"; picture title "My 2026 in money"; subtitle names the exact months covered (for example "January to November 2026") so a part year is never passed off as a full one. File name `my-2026-in-money.png`. Older rows are left out of the chart only; cash flow and the rest of the page are unchanged.
+- **Verified:** `npm test` 89 pass (2 new), build passes, rendered locally with a test file spanning December 2025 to November 2026 and looked at.
+- **Why it matters for growth:** year-in-review posts peak in December. This is the timely version of the share loop in `growth_and_money_plan.md`.
+- **Still open:** restyle of the picture to the brand (colours, serif, grouped categories instead of merchant names).
+
 ### 2026-12-04 13:45 UTC (06:45 Mountain) - scheduled run: stage 1 item 2 shipped
 - **Verified at start:** origin is andychesnut/fppf-web. Live (public fetch, `www`, status codes): `/`, `/snapshot`, `/privacy`, `/terms`, `/spending`, `/offer`, `/api/health` all 200. Health: db true, email true, checkout false, stripe test, webhook set. Matches the prior entry.
 - **Metrics (ops-data, 2026-12-04 07:52 UTC):** landing views 217 all time, 21 in 7 days, 8 in 24 hours. `landing_edit` 1, `offer_view` 1, `price_intent_view` 1, `start_view` 5. Still no `spending_*` or `bank_interest_*` events. Waitlist 0, paid 0. No `reviews/verdicts/` exist. No experiment has a sample, so no kill rule fires.

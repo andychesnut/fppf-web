@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseCsv, cleanName, read, dailyFromOutflow, cashFlowOf, toTransactions, flowChartOf } from './spending.ts';
+import { parseCsv, cleanName, read, dailyFromOutflow, cashFlowOf, toTransactions, flowChartOf, periodLabel, latestYear } from './spending.ts';
 
 const mk = (rows: string[]) => 'Date,Description,Amount\n' + rows.join('\n');
 test('parses quotes, commas in quotes and CRLF', () => {
@@ -83,4 +83,23 @@ test('flow chart: spending above income shows a shortfall; card files are refuse
   assert.ok(a.ok); if (a.ok) { assert.equal(a.leftover, 0); assert.equal(a.shortfall, 0.5); }
   const b = flowChartOf(toTransactions(parseCsv(mk(['2026-01-02,A STORE,20.00', '2026-01-03,B STORE,30.00'])))!);
   assert.equal(b.ok, false);
+});
+
+test('flow chart is framed as the latest calendar year in the file', () => {
+  const csv = 'Date,Description,Amount\n2025-12-01,PAY,1000.00\n2025-12-03,OLD RENT,-900.00\n2026-01-01,PAY,1000.00\n2026-01-03,RENT,-500.00\n2026-11-01,PAY,1000.00\n2026-11-03,RENT,-500.00';
+  const r = read(csv);
+  assert.ok(r.ok && r.chart.ok);
+  if (!r.ok || !r.chart.ok) return;
+  assert.equal(r.chart.from, '2026-01');
+  assert.equal(r.chart.to, '2026-11');
+  assert.ok(!r.chart.parts.some((p) => p.name.toLowerCase().includes('old rent')));
+  assert.equal(Math.round(r.chart.parts[0].share * 100), 50);
+});
+
+test('period labels say exactly which months are covered', () => {
+  assert.equal(periodLabel('2026-01', '2026-12'), '2026');
+  assert.equal(periodLabel('2026-01', '2026-11'), 'January to November 2026');
+  assert.equal(periodLabel('2026-11', '2026-11'), 'November 2026');
+  assert.equal(periodLabel('2025-12', '2026-02'), 'December 2025 to February 2026');
+  assert.equal(latestYear(toTransactions(parseCsv('Date,Description,Amount\n2025-05-01,A,-1\n2026-02-01,B,-1'))!), '2026');
 });

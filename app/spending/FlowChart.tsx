@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { track } from '@/lib/client.ts';
-import type { FlowChart as Chart } from '@/lib/spending.ts';
+import { periodLabel, type FlowChart as Chart } from '@/lib/spending.ts';
 import { MARK_GAP, MARK_LAYERS, MARK_SHAPE } from '@/lib/brand.ts';
 
 const pct = (x: number) => Math.round(x * 100) + '%';
@@ -45,6 +45,7 @@ export function FlowChart({ chart }: { chart: Chart }) {
   const lay = layout(rows, H, GAP, 0);
   const svgY = labelYs(lay.map((r) => (r.ry0 + r.ry1) / 2), 17, H - 4);
   const totalLeft = rows.reduce((a, r) => a + r.share, 0);
+  const year = chart.to.slice(0, 4), period = periodLabel(chart.from, chart.to), full = period === year;
 
   function share() {
     const c = document.createElement('canvas');
@@ -52,8 +53,8 @@ export function FlowChart({ chart }: { chart: Chart }) {
     const g = c.getContext('2d');
     if (!g) return;
     g.fillStyle = '#0F172A'; g.fillRect(0, 0, 1080, 1080);
-    g.fillStyle = '#fff'; g.font = '700 54px Arial, sans-serif'; g.fillText('Where my pay went', 60, 100);
-    g.fillStyle = '#94A3B8'; g.font = '30px Arial, sans-serif'; g.fillText('Shares of income. No amounts.', 60, 148);
+    g.fillStyle = '#fff'; g.font = '700 54px Arial, sans-serif'; g.fillText('My ' + year + ' in money', 60, 100);
+    g.fillStyle = '#94A3B8'; g.font = '30px Arial, sans-serif'; g.fillText('Where my pay went' + (full ? '' : ', ' + period) + '. Shares, no amounts.', 60, 148);
     const top = 200, hh = 720, gap = 14, L = 60, R = 520, bw = 40;
     const l = layout(rows, hh, gap, 0);
     g.fillStyle = '#fff'; g.fillRect(L, top, bw, hh);
@@ -71,7 +72,7 @@ export function FlowChart({ chart }: { chart: Chart }) {
     g.fillStyle = '#94A3B8'; g.font = '26px Arial, sans-serif'; g.fillText('Make yours at firstprinciplesmoney.com', 132, 1054);
     c.toBlob((b) => {
       if (!b) return;
-      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'where-my-pay-went.png'; a.click();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'my-' + year + '-in-money.png'; a.click();
       setMsg('Saved to your device. Merchant names are in the picture; edit them out before posting if you like.');
       track('flow_share');
     });
@@ -79,7 +80,7 @@ export function FlowChart({ chart }: { chart: Chart }) {
 
   return (
     <div className="a-card">
-      <div className="a-cardhead"><h2>Where your pay went</h2></div>
+      <div className="a-cardhead"><h2>Your {year} in money</h2></div>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={'Flow of income: ' + rows.map((r) => pct(r.share) + ' ' + r.label).join(', ')} style={{ width: '100%', height: 'auto' }}>
         <rect x={LX - 20} y={0} width={20} height={H} fill="#0F172A" />
         {lay.map((r, i) => (
@@ -92,7 +93,7 @@ export function FlowChart({ chart }: { chart: Chart }) {
         <text x={LX - 28} y={H / 2} fontSize={15} textAnchor="end" fill="currentColor">Income</text>
       </svg>
       {chart.shortfall > 0 ? <p className="a-help">Spending in this file was about {pct(chart.shortfall)} more than the income in it, so there is no left-over band. The bands above add to {pct(totalLeft)} of income.</p> : null}
-      <p className="a-help">Bands are shares of the income in the file, over every month it covers. Moves between your own accounts and card payments are left out.</p>
+      <p className="a-help">Where your pay went{full ? ' in ' + year : ', ' + period}. Bands are shares of the income in those months; anything in the file from before {year} is left out of this chart. Moves between your own accounts and card payments are left out too.</p>
       <button type="button" className="a-btn" onClick={share}>Save a picture to share</button>
       {msg ? <p className="a-help" role="status">{msg}</p> : null}
     </div>
