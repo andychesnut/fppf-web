@@ -1,0 +1,85 @@
+{
+  "collected_at": "2026-12-04T21:09:23.014Z",
+  "window_days": 14,
+  "status": {
+    "hn": {
+      "ok": true,
+      "n": 92
+    },
+    "stackexchange": {
+      "ok": true,
+      "n": 7
+    },
+    "reddit": {
+      "ok": false,
+      "error": "404"
+    },
+    "bluesky": {
+      "ok": false,
+      "error": "403"
+    }
+  },
+  "total_items": 99,
+  "themes": {
+    "hard to stick with": 2,
+    "too manual or complex": 0,
+    "guilt and shame": 1,
+    "paycheck to paycheck": 0,
+    "where did it go": 0,
+    "values vs spending": 0,
+    "privacy and trust": 2,
+    "app shutdown or price": 0
+  },
+  "top": [
+    {
+      "source": "hn",
+      "text": "Avoiding embarrassment is getting expensive",
+      "url": "https://news.ycombinator.com/item?id=50764184",
+      "score": 0,
+      "at": "2026-12-04T17:45:35Z",
+      "themes": [
+        "guilt and shame"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "Nvidia partners with SpaceX to launch datacenters into space",
+      "url": "https://news.ycombinator.com/item?id=50735730",
+      "score": 0,
+      "at": "2026-12-02T20:37:36Z",
+      "themes": [
+        "privacy and trust"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "Nvidia partners with SpaceX to launch datacenters into space",
+      "url": "https://news.ycombinator.com/item?id=50734218",
+      "score": 0,
+      "at": "2026-12-02T19:11:24Z",
+      "themes": [
+        "privacy and trust"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "GameMaker adopts Godot's AI policy, hoping to establish consistency",
+      "url": "https://news.ycombinator.com/item?id=50730980",
+      "score": 0,
+      "at": "2026-12-02T16:08:59Z",
+      "themes": [
+        "hard to stick with"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "I quit big tech to build with AI",
+      "url": "https://news.ycombinator.com/item?id=50756557",
+      "score": 0,
+      "at": "2026-12-04T04:44:26Z",
+      "themes": [
+        "hard to stick with"
+      ]
+    }
+  ]
+}

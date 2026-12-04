@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-03T15:17:05.208Z",
+  "collected_at": "2026-12-04T21:09:23.014Z",
   "window_days": 14,
   "status": {
     "hn": {
@@ -8,7 +8,7 @@
     },
     "stackexchange": {
       "ok": true,
-      "n": 9
+      "n": 7
     },
     "reddit": {
       "ok": false,
@@ -22,33 +22,23 @@
   "total_items": 99,
   "themes": {
     "hard to stick with": 2,
-    "too manual or complex": 1,
-    "guilt and shame": 0,
+    "too manual or complex": 0,
+    "guilt and shame": 1,
     "paycheck to paycheck": 0,
     "where did it go": 0,
-    "values vs spending": 1,
-    "privacy and trust": 5,
+    "values vs spending": 0,
+    "privacy and trust": 2,
     "app shutdown or price": 0
   },
   "top": [
     {
       "source": "hn",
-      "text": "Show HN: Habit-building game-challenge Spacer (iOS)",
-      "url": "https://news.ycombinator.com/item?id=50734425",
-      "score": 1,
-      "at": "2026-12-02T19:23:29Z",
-      "themes": [
-        "hard to stick with"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "Goals don't work. Rely on your values",
-      "url": "https://news.ycombinator.com/item?id=50719073",
+      "text": "Avoiding embarrassment is getting expensive",
+      "url": "https://news.ycombinator.com/item?id=50764184",
       "score": 0,
-      "at": "2026-12-01T18:37:49Z",
+      "at": "2026-12-04T17:45:35Z",
       "themes": [
-        "values vs spending"
+        "guilt and shame"
       ]
     },
     {
@@ -83,42 +73,12 @@
     },
     {
       "source": "hn",
-      "text": "Nvidia partners with SpaceX to launch datacenters into space",
-      "url": "https://news.ycombinator.com/item?id=50737623",
+      "text": "I quit big tech to build with AI",
+      "url": "https://news.ycombinator.com/item?id=50756557",
       "score": 0,
-      "at": "2026-12-02T22:46:57Z",
+      "at": "2026-12-04T04:44:26Z",
       "themes": [
-        "privacy and trust"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "Nvidia partners with SpaceX to launch datacenters into space",
-      "url": "https://news.ycombinator.com/item?id=50737565",
-      "score": 0,
-      "at": "2026-12-02T22:41:45Z",
-      "themes": [
-        "privacy and trust"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "Nvidia Partners with SpaceX to Launch Datacenters into Space",
-      "url": "https://news.ycombinator.com/item?id=50736347",
-      "score": 0,
-      "at": "2026-12-02T21:17:15Z",
-      "themes": [
-        "privacy and trust"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "Manually Creating a ZFS Pool from Mismatched Drives",
-      "url": "https://news.ycombinator.com/item?id=50734744",
-      "score": 0,
-      "at": "2026-12-02T19:42:23Z",
-      "themes": [
-        "too manual or complex"
+        "hard to stick with"
       ]
     }
   ]
