@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseCsv, cleanName, read, dailyFromOutflow, cashFlowOf, toTransactions } from './spending.ts';
+import { parseCsv, cleanName, read, dailyFromOutflow, cashFlowOf, toTransactions, flowChartOf } from './spending.ts';
 
 const mk = (rows: string[]) => 'Date,Description,Amount\n' + rows.join('\n');
 test('parses quotes, commas in quotes and CRLF', () => {
@@ -68,4 +68,19 @@ test('card files have no income', () => {
 test('cash flow text never advises', () => {
   const r = read(mk(['2026-01-05,A,-5.00', '2026-01-06,PAY,50.00']));
   assert.doesNotMatch(JSON.stringify(r), /should|cancel|must|guarantee|—/i);
+});
+
+test('flow chart: shares of income, transfers left out, leftover and shortfall', () => {
+  const tx = toTransactions(parseCsv(mk(['2026-01-01,PAYROLL,4000.00', '2026-01-02,LANDLORD,-1000.00', '2026-01-03,GROCER,-500.00', '2026-01-04,TRANSFER TO SAVINGS,-800.00', '2026-01-05,CAFE,-100.00'])))!;
+  const c = flowChartOf(tx, 2);
+  assert.ok(c.ok); if (!c.ok) return;
+  assert.deepEqual(c.parts.map((p) => p.name), ['Landlord', 'Grocer', 'Everything else']);
+  assert.equal(c.parts[0].share, 0.25);
+  assert.ok(Math.abs(c.leftover - 0.6) < 1e-9); assert.equal(c.shortfall, 0);
+});
+test('flow chart: spending above income shows a shortfall; card files are refused', () => {
+  const a = flowChartOf(toTransactions(parseCsv(mk(['2026-01-01,PAY,1000.00', '2026-01-02,RENT,-1500.00'])))!);
+  assert.ok(a.ok); if (a.ok) { assert.equal(a.leftover, 0); assert.equal(a.shortfall, 0.5); }
+  const b = flowChartOf(toTransactions(parseCsv(mk(['2026-01-02,A STORE,20.00', '2026-01-03,B STORE,30.00'])))!);
+  assert.equal(b.ok, false);
 });

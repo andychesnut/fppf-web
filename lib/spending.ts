@@ -2,7 +2,7 @@
 // The reading describes what the file shows. It never says what to do.
 export type Tx = { date: string; name: string; cents: number; raw?: string };
 export type Recurring = { name: string; monthly: number; months: number };
-export type Reading = { ok: true; flow: CashFlow; count: number; months: number; monthlyOut: number; recurring: Recurring[]; biggest: { name: string; amount: number }[]; recurringMonthly: number } | { ok: false; reason: string };
+export type Reading = { ok: true; flow: CashFlow; chart: FlowChart; count: number; months: number; monthlyOut: number; recurring: Recurring[]; biggest: { name: string; amount: number }[]; recurringMonthly: number } | { ok: false; reason: string };
 
 export const MAX_BYTES = 5_000_000;
 export const MAX_ROWS = 50_000;
@@ -133,10 +133,32 @@ export function read(text: string): Reading {
   }
   recurring.sort((a, b) => b.monthly - a.monthly);
   const biggest = [...spend].sort((a, b) => Math.abs(b.cents) - Math.abs(a.cents)).slice(0, 5).map((t) => ({ name: t.name, amount: Math.round(Math.abs(t.cents) / 100) }));
-  return { ok: true, flow: cashFlowOf(tx), count: spend.length, months: span, monthlyOut: Math.round(total / span), recurring: recurring.slice(0, 10), biggest, recurringMonthly: recurring.reduce((s, r) => s + r.monthly, 0) };
+  return { ok: true, flow: cashFlowOf(tx), chart: flowChartOf(tx), count: spend.length, months: span, monthlyOut: Math.round(total / span), recurring: recurring.slice(0, 10), biggest, recurringMonthly: recurring.reduce((s, r) => s + r.monthly, 0) };
 }
 
 // Real monthly outflow replaces the typed "everything else" number. Bills stay as the person typed them, so the outflow minus bills is what is left. Never below zero.
 export function dailyFromOutflow(monthlyOut: number, bills: number): number {
   return Math.max(0, Math.round(monthlyOut) - Math.round(bills));
+}
+
+// Flow chart: where the income went, as shares of income. Shares, not amounts, so the picture can be shared without exposing numbers.
+export type FlowPart = { name: string; share: number };
+export type FlowChart = { ok: true; hasIncome: boolean; parts: FlowPart[]; leftover: number; shortfall: number } | { ok: false; reason: string };
+
+export function flowChartOf(tx: Tx[], maxParts = 6): FlowChart {
+  const sign = spendSign(tx);
+  if (sign !== -1) return { ok: false, reason: 'A card file has no income, so there is nothing to follow it out of. Use an account export.' };
+  let income = 0;
+  const by = new Map<string, number>();
+  for (const t of tx) {
+    if (isTransfer(t)) continue;
+    if (t.cents > 0) income += t.cents; else by.set(t.name, (by.get(t.name) ?? 0) + -t.cents);
+  }
+  const spent = [...by.values()].reduce((a, b) => a + b, 0);
+  if (income <= 0 || spent <= 0) return { ok: false, reason: 'We need both income and spending rows to draw this.' };
+  const sorted = [...by.entries()].sort((a, b) => b[1] - a[1]);
+  const top = sorted.slice(0, maxParts), rest = sorted.slice(maxParts).reduce((s, [, v]) => s + v, 0);
+  const parts: FlowPart[] = top.map(([name, v]) => ({ name, share: v / income }));
+  if (rest > 0) parts.push({ name: 'Everything else', share: rest / income });
+  return { ok: true, hasIncome: true, parts, leftover: Math.max(0, (income - spent) / income), shortfall: Math.max(0, (spent - income) / income) };
 }

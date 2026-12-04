@@ -181,3 +181,11 @@ No experiment reached a read. E-006 (CSV import) has no `spending_*` events in t
 - Kill or rework rule: if the Principal's own statements show the transfer match misclassifying real spending or income in more than 2 of 20 rows set aside, replace the keyword match with a column review the person can correct.
 - Unmeasured: real-file accuracy of the transfer match. Tested on synthetic rows only.
 - Revert word: "cashflow".
+
+## 2026-12-04 - Stage 1 item 2: flow chart and share picture (`/spending`)
+- Change: after a CSV is read, `/spending` draws income as one bar flowing to the six largest payees, "Everything else" and "Left over" (or a stated shortfall), as shares of income. A button saves a 1080 by 1080 picture, made in the browser, showing shares only and no amounts. Event `flow_share` counts saves.
+- Prediction: of people who read an account file, at least 15 percent save the picture (`flow_share` over `spending_read`). Read after 20 reads.
+- Kill or rework rule: under 5 percent after 20 reads means the picture is not worth sharing; replace payee names with grouped categories the person picks, or drop the picture. Zero reads by 2027-01-15 is unmeasured; keep it.
+- Known weakness: bands are by payee name, not category, so a person with many small payees sees a long "Everything else". Payee names appear in the picture; the page says so.
+- Unmeasured: real-statement behaviour. Tested on synthetic rows only.
+- Revert word: "flowchart".

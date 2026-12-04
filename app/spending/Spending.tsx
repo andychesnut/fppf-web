@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { track } from '@/lib/client.ts';
 import { loadMe, saveMe } from '@/lib/me-store.ts';
 import { MAX_ITEMS } from '@/lib/review.ts';
+import { FlowChart } from './FlowChart.tsx';
 import { MAX_BYTES, dailyFromOutflow, read, type Reading } from '@/lib/spending.ts';
 
 const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
@@ -83,6 +84,7 @@ export function Spending() {
               {r.flow.months.length > 12 ? <p className="a-help">Showing the latest 12 months.</p> : null}
             </div>
           ) : null}
+          <FlowChart chart={r.chart} />
           {r.recurring.length ? (
             <div className="a-card a-rows">
               <div className="a-cardhead"><h2>Charges that repeat</h2></div>

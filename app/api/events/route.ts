@@ -5,7 +5,7 @@ const ALLOWED = new Set([
   'landing_view', 'snapshot_start', 'question_answered', 'snapshot_complete',
   'price_intent_view', 'price_intent_click', 'email_saved',
   'offer_view', 'offer_start', 'waitlist_joined', 'checkout_start', 'checkout_cancel', 'checkout_success_view', 'landing_edit', 'journey_view', 'journey_step', 'journey_complete', 'journey_update',
-  'align_view', 'align_done', 'keep_view', 'keep_done', 'start_view', 'start_step', 'start_done', 'home_view', 'numbers_saved', 'whatif_view', 'whatif_try', 'journey_edit', 'journey_new_yes', 'journey_new_no', 'journey_trapped_yes', 'journey_trapped_no', 'spending_view', 'spending_read', 'spending_added', 'spending_used', 'bank_interest_view', 'bank_interest_click',
+  'align_view', 'align_done', 'keep_view', 'keep_done', 'start_view', 'start_step', 'start_done', 'home_view', 'numbers_saved', 'whatif_view', 'whatif_try', 'journey_edit', 'journey_new_yes', 'journey_new_no', 'journey_trapped_yes', 'journey_trapped_no', 'spending_view', 'spending_read', 'spending_added', 'spending_used', 'bank_interest_view', 'bank_interest_click', 'flow_share',
 ]);
 
 // Anonymous funnel events. No answers are recorded, only progress.
