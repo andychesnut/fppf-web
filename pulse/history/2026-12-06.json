@@ -1,0 +1,85 @@
+{
+  "collected_at": "2026-12-06T20:53:08.216Z",
+  "window_days": 14,
+  "status": {
+    "hn": {
+      "ok": true,
+      "n": 88
+    },
+    "stackexchange": {
+      "ok": true,
+      "n": 6
+    },
+    "reddit": {
+      "ok": false,
+      "error": "404"
+    },
+    "bluesky": {
+      "ok": false,
+      "error": "403"
+    }
+  },
+  "total_items": 93,
+  "themes": {
+    "hard to stick with": 2,
+    "too manual or complex": 0,
+    "guilt and shame": 0,
+    "paycheck to paycheck": 0,
+    "where did it go": 0,
+    "values vs spending": 0,
+    "privacy and trust": 3,
+    "app shutdown or price": 0
+  },
+  "top": [
+    {
+      "source": "hn",
+      "text": "Nvidia partners with SpaceX to launch datacenters into space",
+      "url": "https://news.ycombinator.com/item?id=50735730",
+      "score": 0,
+      "at": "2026-12-02T20:37:36Z",
+      "themes": [
+        "privacy and trust"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "GameMaker adopts Godot's AI policy, hoping to establish consistency",
+      "url": "https://news.ycombinator.com/item?id=50730980",
+      "score": 0,
+      "at": "2026-12-02T16:08:59Z",
+      "themes": [
+        "hard to stick with"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "FCC approves 1M SpaceX data centers in space. Astronomers are dismayed",
+      "url": "https://news.ycombinator.com/item?id=50679577",
+      "score": 0,
+      "at": "2026-11-28T16:58:18Z",
+      "themes": [
+        "privacy and trust"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "AI's Half-Used Data Centers",
+      "url": "https://news.ycombinator.com/item?id=50785895",
+      "score": 0,
+      "at": "2026-12-06T17:57:13Z",
+      "themes": [
+        "privacy and trust"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "I quit big tech to build with AI",
+      "url": "https://news.ycombinator.com/item?id=50756557",
+      "score": 0,
+      "at": "2026-12-04T04:44:26Z",
+      "themes": [
+        "hard to stick with"
+      ]
+    }
+  ]
+}
