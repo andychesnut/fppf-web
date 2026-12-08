@@ -1,14 +1,14 @@
 {
-  "collected_at": "2026-12-06T20:53:08.216Z",
+  "collected_at": "2026-12-08T02:31:14.522Z",
   "window_days": 14,
   "status": {
     "hn": {
       "ok": true,
-      "n": 88
+      "n": 84
     },
     "stackexchange": {
       "ok": true,
-      "n": 6
+      "n": 5
     },
     "reddit": {
       "ok": false,
@@ -19,18 +19,58 @@
       "error": "403"
     }
   },
-  "total_items": 93,
+  "total_items": 88,
   "themes": {
-    "hard to stick with": 2,
+    "hard to stick with": 1,
     "too manual or complex": 0,
-    "guilt and shame": 0,
+    "guilt and shame": 1,
     "paycheck to paycheck": 0,
     "where did it go": 0,
-    "values vs spending": 0,
-    "privacy and trust": 3,
-    "app shutdown or price": 0
+    "values vs spending": 5,
+    "privacy and trust": 2,
+    "app shutdown or price": 1
   },
   "top": [
+    {
+      "source": "hn",
+      "text": "Ask HN: Is Learning a Waste of Time?",
+      "url": "https://news.ycombinator.com/item?id=50798724",
+      "score": 0,
+      "at": "2026-12-07T18:38:13Z",
+      "themes": [
+        "values vs spending"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "Lawmakers Probe Data Security at ID Verification Firms",
+      "url": "https://news.ycombinator.com/item?id=50798255",
+      "score": 0,
+      "at": "2026-12-07T18:01:20Z",
+      "themes": [
+        "privacy and trust"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "US home prices: record highs in dollars, but not after inflation",
+      "url": "https://news.ycombinator.com/item?id=50792510",
+      "score": 0,
+      "at": "2026-12-07T08:04:05Z",
+      "themes": [
+        "app shutdown or price"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "Avoiding embarrassment is getting expensive",
+      "url": "https://news.ycombinator.com/item?id=50764184",
+      "score": 0,
+      "at": "2026-12-04T17:45:35Z",
+      "themes": [
+        "guilt and shame"
+      ]
+    },
     {
       "source": "hn",
       "text": "Nvidia partners with SpaceX to launch datacenters into space",
@@ -53,32 +93,42 @@
     },
     {
       "source": "hn",
-      "text": "FCC approves 1M SpaceX data centers in space. Astronomers are dismayed",
-      "url": "https://news.ycombinator.com/item?id=50679577",
+      "text": "Ask HN: Is Learning a Waste of Time?",
+      "url": "https://news.ycombinator.com/item?id=50803492",
       "score": 0,
-      "at": "2026-11-28T16:58:18Z",
+      "at": "2026-12-08T02:17:01Z",
       "themes": [
-        "privacy and trust"
+        "values vs spending"
       ]
     },
     {
       "source": "hn",
-      "text": "AI's Half-Used Data Centers",
-      "url": "https://news.ycombinator.com/item?id=50785895",
+      "text": "Ask HN: Is Learning a Waste of Time?",
+      "url": "https://news.ycombinator.com/item?id=50802754",
       "score": 0,
-      "at": "2026-12-06T17:57:13Z",
+      "at": "2026-12-08T00:39:22Z",
       "themes": [
-        "privacy and trust"
+        "values vs spending"
       ]
     },
     {
       "source": "hn",
-      "text": "I quit big tech to build with AI",
-      "url": "https://news.ycombinator.com/item?id=50756557",
+      "text": "Ask HN: Is Learning a Waste of Time?",
+      "url": "https://news.ycombinator.com/item?id=50801059",
       "score": 0,
-      "at": "2026-12-04T04:44:26Z",
+      "at": "2026-12-07T21:43:40Z",
       "themes": [
-        "hard to stick with"
+        "values vs spending"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "Ask HN: Is Learning a Waste of Time?",
+      "url": "https://news.ycombinator.com/item?id=50798614",
+      "score": 0,
+      "at": "2026-12-07T18:29:19Z",
+      "themes": [
+        "values vs spending"
       ]
     }
   ]
