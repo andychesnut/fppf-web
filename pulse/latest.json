@@ -1,14 +1,14 @@
 {
-  "collected_at": "2026-12-08T23:44:57.134Z",
+  "collected_at": "2026-12-10T03:33:45.825Z",
   "window_days": 14,
   "status": {
     "hn": {
       "ok": true,
-      "n": 84
+      "n": 94
     },
     "stackexchange": {
       "ok": true,
-      "n": 6
+      "n": 4
     },
     "reddit": {
       "ok": false,
@@ -19,23 +19,23 @@
       "error": "403"
     }
   },
-  "total_items": 89,
+  "total_items": 97,
   "themes": {
-    "hard to stick with": 0,
+    "hard to stick with": 9,
     "too manual or complex": 0,
     "guilt and shame": 0,
     "paycheck to paycheck": 0,
     "where did it go": 0,
-    "values vs spending": 5,
-    "privacy and trust": 2,
-    "app shutdown or price": 2
+    "values vs spending": 1,
+    "privacy and trust": 1,
+    "app shutdown or price": 3
   },
   "top": [
     {
       "source": "hn",
       "text": "Ask HN: Have you given up on privacy to use AI?",
       "url": "https://news.ycombinator.com/item?id=50814983",
-      "score": 4,
+      "score": 11,
       "at": "2026-12-08T21:38:23Z",
       "themes": [
         "privacy and trust"
@@ -53,6 +53,16 @@
     },
     {
       "source": "hn",
+      "text": "I am curious about the anti-AI motivations",
+      "url": "https://news.ycombinator.com/item?id=50817679",
+      "score": 0,
+      "at": "2026-12-09T02:34:11Z",
+      "themes": [
+        "hard to stick with"
+      ]
+    },
+    {
+      "source": "hn",
       "text": "Ask HN: Is Learning a Waste of Time?",
       "url": "https://news.ycombinator.com/item?id=50798724",
       "score": 0,
@@ -63,62 +73,102 @@
     },
     {
       "source": "hn",
-      "text": "Nvidia partners with SpaceX to launch datacenters into space",
-      "url": "https://news.ycombinator.com/item?id=50735730",
+      "text": "I am curious about the anti-AI motivations",
+      "url": "https://news.ycombinator.com/item?id=50816859",
       "score": 0,
-      "at": "2026-12-02T20:37:36Z",
+      "at": "2026-12-09T00:42:26Z",
       "themes": [
-        "privacy and trust"
+        "hard to stick with"
       ]
     },
     {
       "source": "hn",
-      "text": "Real Tracks Are Becoming Too Expensive for Racing Games",
-      "url": "https://news.ycombinator.com/item?id=50806164",
+      "text": "I am curious about the anti-AI motivations",
+      "url": "https://news.ycombinator.com/item?id=50823135",
       "score": 0,
-      "at": "2026-12-08T09:41:09Z",
+      "at": "2026-12-09T14:39:39Z",
+      "themes": [
+        "hard to stick with"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "I am curious about the anti-AI motivations",
+      "url": "https://news.ycombinator.com/item?id=50822738",
+      "score": 0,
+      "at": "2026-12-09T14:06:47Z",
+      "themes": [
+        "hard to stick with"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "I am curious about the anti-AI motivations",
+      "url": "https://news.ycombinator.com/item?id=50821812",
+      "score": 0,
+      "at": "2026-12-09T12:33:10Z",
+      "themes": [
+        "hard to stick with"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "I am curious about the anti-AI motivations",
+      "url": "https://news.ycombinator.com/item?id=50819207",
+      "score": 0,
+      "at": "2026-12-09T06:38:38Z",
+      "themes": [
+        "hard to stick with"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "GameStop exits its entire Bitcoin position at below purchase price",
+      "url": "https://news.ycombinator.com/item?id=50817133",
+      "score": 0,
+      "at": "2026-12-09T01:23:43Z",
       "themes": [
         "app shutdown or price"
       ]
     },
     {
       "source": "hn",
-      "text": "Ask HN: Is learning a waste of time?",
-      "url": "https://news.ycombinator.com/item?id=50806101",
+      "text": "AI made me quit my developer career",
+      "url": "https://news.ycombinator.com/item?id=50820962",
       "score": 0,
-      "at": "2026-12-08T09:31:30Z",
+      "at": "2026-12-09T10:42:53Z",
       "themes": [
-        "values vs spending"
+        "hard to stick with"
       ]
     },
     {
       "source": "hn",
-      "text": "Ask HN: Is learning a waste of time?",
-      "url": "https://news.ycombinator.com/item?id=50805398",
+      "text": "GameStop exits its entire Bitcoin position at below purchase price",
+      "url": "https://news.ycombinator.com/item?id=50817826",
       "score": 0,
-      "at": "2026-12-08T07:44:06Z",
+      "at": "2026-12-09T02:54:23Z",
       "themes": [
-        "values vs spending"
+        "app shutdown or price"
       ]
     },
     {
       "source": "hn",
-      "text": "Ask HN: Is learning a waste of time?",
-      "url": "https://news.ycombinator.com/item?id=50801059",
+      "text": "AI made me quit my developer career",
+      "url": "https://news.ycombinator.com/item?id=50822006",
       "score": 0,
-      "at": "2026-12-07T21:43:40Z",
+      "at": "2026-12-09T12:55:18Z",
       "themes": [
-        "values vs spending"
+        "hard to stick with"
       ]
     },
     {
       "source": "hn",
-      "text": "Ask HN: Is learning a waste of time?",
-      "url": "https://news.ycombinator.com/item?id=50798614",
+      "text": "I am curious about the anti-AI motivations",
+      "url": "https://news.ycombinator.com/item?id=50821837",
       "score": 0,
-      "at": "2026-12-07T18:29:19Z",
+      "at": "2026-12-09T12:36:09Z",
       "themes": [
-        "values vs spending"
+        "hard to stick with"
       ]
     }
   ]
