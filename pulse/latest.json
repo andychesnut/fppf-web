@@ -1,10 +1,10 @@
 {
-  "collected_at": "2026-12-10T03:33:45.825Z",
+  "collected_at": "2026-12-11T06:07:26.948Z",
   "window_days": 14,
   "status": {
     "hn": {
       "ok": true,
-      "n": 94
+      "n": 93
     },
     "stackexchange": {
       "ok": true,
@@ -19,38 +19,18 @@
       "error": "403"
     }
   },
-  "total_items": 97,
+  "total_items": 94,
   "themes": {
-    "hard to stick with": 9,
+    "hard to stick with": 6,
     "too manual or complex": 0,
     "guilt and shame": 0,
     "paycheck to paycheck": 0,
     "where did it go": 0,
     "values vs spending": 1,
-    "privacy and trust": 1,
-    "app shutdown or price": 3
+    "privacy and trust": 0,
+    "app shutdown or price": 1
   },
   "top": [
-    {
-      "source": "hn",
-      "text": "Ask HN: Have you given up on privacy to use AI?",
-      "url": "https://news.ycombinator.com/item?id=50814983",
-      "score": 11,
-      "at": "2026-12-08T21:38:23Z",
-      "themes": [
-        "privacy and trust"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "Show HN: Paxi: Compare Waymo, Uber, Tesla Robotaxi, and Lyft Prices in One App",
-      "url": "https://news.ycombinator.com/item?id=50812444",
-      "score": 1,
-      "at": "2026-12-08T18:38:06Z",
-      "themes": [
-        "app shutdown or price"
-      ]
-    },
     {
       "source": "hn",
       "text": "I am curious about the anti-AI motivations",
@@ -84,26 +64,6 @@
     {
       "source": "hn",
       "text": "I am curious about the anti-AI motivations",
-      "url": "https://news.ycombinator.com/item?id=50823135",
-      "score": 0,
-      "at": "2026-12-09T14:39:39Z",
-      "themes": [
-        "hard to stick with"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "I am curious about the anti-AI motivations",
-      "url": "https://news.ycombinator.com/item?id=50822738",
-      "score": 0,
-      "at": "2026-12-09T14:06:47Z",
-      "themes": [
-        "hard to stick with"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "I am curious about the anti-AI motivations",
       "url": "https://news.ycombinator.com/item?id=50821812",
       "score": 0,
       "at": "2026-12-09T12:33:10Z",
@@ -119,16 +79,6 @@
       "at": "2026-12-09T06:38:38Z",
       "themes": [
         "hard to stick with"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "GameStop exits its entire Bitcoin position at below purchase price",
-      "url": "https://news.ycombinator.com/item?id=50817133",
-      "score": 0,
-      "at": "2026-12-09T01:23:43Z",
-      "themes": [
-        "app shutdown or price"
       ]
     },
     {
@@ -153,20 +103,10 @@
     },
     {
       "source": "hn",
-      "text": "AI made me quit my developer career",
-      "url": "https://news.ycombinator.com/item?id=50822006",
+      "text": "Why did big pharmaceutical companies abandon antibiotics?",
+      "url": "https://news.ycombinator.com/item?id=50834138",
       "score": 0,
-      "at": "2026-12-09T12:55:18Z",
-      "themes": [
-        "hard to stick with"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "I am curious about the anti-AI motivations",
-      "url": "https://news.ycombinator.com/item?id=50821837",
-      "score": 0,
-      "at": "2026-12-09T12:36:09Z",
+      "at": "2026-12-10T06:02:10Z",
       "themes": [
         "hard to stick with"
       ]
