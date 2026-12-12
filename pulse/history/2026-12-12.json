@@ -1,0 +1,95 @@
+{
+  "collected_at": "2026-12-12T06:06:38.285Z",
+  "window_days": 14,
+  "status": {
+    "hn": {
+      "ok": true,
+      "n": 94
+    },
+    "stackexchange": {
+      "ok": true,
+      "n": 3
+    },
+    "reddit": {
+      "ok": false,
+      "error": "404"
+    },
+    "bluesky": {
+      "ok": false,
+      "error": "403"
+    }
+  },
+  "total_items": 94,
+  "themes": {
+    "hard to stick with": 3,
+    "too manual or complex": 1,
+    "guilt and shame": 0,
+    "paycheck to paycheck": 0,
+    "where did it go": 0,
+    "values vs spending": 1,
+    "privacy and trust": 0,
+    "app shutdown or price": 1
+  },
+  "top": [
+    {
+      "source": "hn",
+      "text": "RISC-V ISA Manuals Ratified as ISO/IEC 26791 International Standards",
+      "url": "https://news.ycombinator.com/item?id=50860689",
+      "score": 0,
+      "at": "2026-12-11T23:20:57Z",
+      "themes": [
+        "too manual or complex"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "I am curious about the anti-AI motivations",
+      "url": "https://news.ycombinator.com/item?id=50817679",
+      "score": 0,
+      "at": "2026-12-09T02:34:11Z",
+      "themes": [
+        "hard to stick with"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "Ask HN: Is Learning a Waste of Time?",
+      "url": "https://news.ycombinator.com/item?id=50798724",
+      "score": 0,
+      "at": "2026-12-07T18:38:13Z",
+      "themes": [
+        "values vs spending"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "I am curious about the anti-AI motivations",
+      "url": "https://news.ycombinator.com/item?id=50816859",
+      "score": 0,
+      "at": "2026-12-09T00:42:26Z",
+      "themes": [
+        "hard to stick with"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "AI made me quit my developer career",
+      "url": "https://news.ycombinator.com/item?id=50820962",
+      "score": 0,
+      "at": "2026-12-09T10:42:53Z",
+      "themes": [
+        "hard to stick with"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "GameStop exits its entire Bitcoin position at below purchase price",
+      "url": "https://news.ycombinator.com/item?id=50817826",
+      "score": 0,
+      "at": "2026-12-09T02:54:23Z",
+      "themes": [
+        "app shutdown or price"
+      ]
+    }
+  ]
+}

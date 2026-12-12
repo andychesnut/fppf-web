@@ -1,14 +1,14 @@
 {
-  "collected_at": "2026-12-11T06:07:26.948Z",
+  "collected_at": "2026-12-12T06:06:38.285Z",
   "window_days": 14,
   "status": {
     "hn": {
       "ok": true,
-      "n": 93
+      "n": 94
     },
     "stackexchange": {
       "ok": true,
-      "n": 4
+      "n": 3
     },
     "reddit": {
       "ok": false,
@@ -21,8 +21,8 @@
   },
   "total_items": 94,
   "themes": {
-    "hard to stick with": 6,
-    "too manual or complex": 0,
+    "hard to stick with": 3,
+    "too manual or complex": 1,
     "guilt and shame": 0,
     "paycheck to paycheck": 0,
     "where did it go": 0,
@@ -31,6 +31,16 @@
     "app shutdown or price": 1
   },
   "top": [
+    {
+      "source": "hn",
+      "text": "RISC-V ISA Manuals Ratified as ISO/IEC 26791 International Standards",
+      "url": "https://news.ycombinator.com/item?id=50860689",
+      "score": 0,
+      "at": "2026-12-11T23:20:57Z",
+      "themes": [
+        "too manual or complex"
+      ]
+    },
     {
       "source": "hn",
       "text": "I am curious about the anti-AI motivations",
@@ -63,26 +73,6 @@
     },
     {
       "source": "hn",
-      "text": "I am curious about the anti-AI motivations",
-      "url": "https://news.ycombinator.com/item?id=50821812",
-      "score": 0,
-      "at": "2026-12-09T12:33:10Z",
-      "themes": [
-        "hard to stick with"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "I am curious about the anti-AI motivations",
-      "url": "https://news.ycombinator.com/item?id=50819207",
-      "score": 0,
-      "at": "2026-12-09T06:38:38Z",
-      "themes": [
-        "hard to stick with"
-      ]
-    },
-    {
-      "source": "hn",
       "text": "AI made me quit my developer career",
       "url": "https://news.ycombinator.com/item?id=50820962",
       "score": 0,
@@ -99,16 +89,6 @@
       "at": "2026-12-09T02:54:23Z",
       "themes": [
         "app shutdown or price"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "Why did big pharmaceutical companies abandon antibiotics?",
-      "url": "https://news.ycombinator.com/item?id=50834138",
-      "score": 0,
-      "at": "2026-12-10T06:02:10Z",
-      "themes": [
-        "hard to stick with"
       ]
     }
   ]
