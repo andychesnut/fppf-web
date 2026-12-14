@@ -1,14 +1,14 @@
 {
-  "collected_at": "2026-12-13T04:51:46.274Z",
+  "collected_at": "2026-12-14T03:58:29.058Z",
   "window_days": 14,
   "status": {
     "hn": {
       "ok": true,
-      "n": 93
+      "n": 94
     },
     "stackexchange": {
       "ok": true,
-      "n": 3
+      "n": 4
     },
     "reddit": {
       "ok": false,
@@ -19,28 +19,18 @@
       "error": "403"
     }
   },
-  "total_items": 93,
+  "total_items": 95,
   "themes": {
-    "hard to stick with": 4,
+    "hard to stick with": 2,
     "too manual or complex": 1,
     "guilt and shame": 0,
     "paycheck to paycheck": 0,
     "where did it go": 0,
     "values vs spending": 1,
-    "privacy and trust": 1,
-    "app shutdown or price": 2
+    "privacy and trust": 0,
+    "app shutdown or price": 1
   },
   "top": [
-    {
-      "source": "hn",
-      "text": "Ask HN: Have you given up on privacy to use AI?",
-      "url": "https://news.ycombinator.com/item?id=50814983",
-      "score": 12,
-      "at": "2026-12-08T21:38:23Z",
-      "themes": [
-        "privacy and trust"
-      ]
-    },
     {
       "source": "hn",
       "text": "RISC-V ISA Manuals Ratified as ISO/IEC 26791 International Standards",
@@ -73,26 +63,6 @@
     },
     {
       "source": "hn",
-      "text": "I am curious about the anti-AI motivations",
-      "url": "https://news.ycombinator.com/item?id=50821812",
-      "score": 0,
-      "at": "2026-12-09T12:33:10Z",
-      "themes": [
-        "hard to stick with"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "GameStop exits its entire Bitcoin position at below purchase price",
-      "url": "https://news.ycombinator.com/item?id=50817133",
-      "score": 0,
-      "at": "2026-12-09T01:23:43Z",
-      "themes": [
-        "app shutdown or price"
-      ]
-    },
-    {
-      "source": "hn",
       "text": "AI made me quit my developer career",
       "url": "https://news.ycombinator.com/item?id=50820962",
       "score": 0,
@@ -109,16 +79,6 @@
       "at": "2026-12-09T02:54:23Z",
       "themes": [
         "app shutdown or price"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "Why did big pharmaceutical companies abandon antibiotics?",
-      "url": "https://news.ycombinator.com/item?id=50834138",
-      "score": 0,
-      "at": "2026-12-10T06:02:10Z",
-      "themes": [
-        "hard to stick with"
       ]
     }
   ]
