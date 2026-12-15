@@ -1,10 +1,10 @@
 {
-  "collected_at": "2026-12-14T03:58:29.058Z",
+  "collected_at": "2026-12-15T10:17:51.453Z",
   "window_days": 14,
   "status": {
     "hn": {
       "ok": true,
-      "n": 94
+      "n": 95
     },
     "stackexchange": {
       "ok": true,
@@ -19,26 +19,36 @@
       "error": "403"
     }
   },
-  "total_items": 95,
+  "total_items": 96,
   "themes": {
     "hard to stick with": 2,
-    "too manual or complex": 1,
-    "guilt and shame": 0,
+    "too manual or complex": 0,
+    "guilt and shame": 9,
     "paycheck to paycheck": 0,
     "where did it go": 0,
     "values vs spending": 1,
-    "privacy and trust": 0,
-    "app shutdown or price": 1
+    "privacy and trust": 1,
+    "app shutdown or price": 2
   },
   "top": [
     {
       "source": "hn",
-      "text": "RISC-V ISA Manuals Ratified as ISO/IEC 26791 International Standards",
-      "url": "https://news.ycombinator.com/item?id=50860689",
+      "text": "AI boom drives record rise in computer prices",
+      "url": "https://news.ycombinator.com/item?id=50900374",
       "score": 0,
-      "at": "2026-12-11T23:20:57Z",
+      "at": "2026-12-15T03:00:48Z",
       "themes": [
-        "too manual or complex"
+        "app shutdown or price"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "Ask HN: How do you deal with AI anxiety?",
+      "url": "https://news.ycombinator.com/item?id=50894121",
+      "score": 0,
+      "at": "2026-12-14T18:09:00Z",
+      "themes": [
+        "guilt and shame"
       ]
     },
     {
@@ -53,12 +63,82 @@
     },
     {
       "source": "hn",
-      "text": "I am curious about the anti-AI motivations",
-      "url": "https://news.ycombinator.com/item?id=50816859",
+      "text": "Ask HN: How do you deal with AI anxiety?",
+      "url": "https://news.ycombinator.com/item?id=50894353",
       "score": 0,
-      "at": "2026-12-09T00:42:26Z",
+      "at": "2026-12-14T18:21:15Z",
       "themes": [
-        "hard to stick with"
+        "guilt and shame"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "Ask HN: How do you deal with AI anxiety?",
+      "url": "https://news.ycombinator.com/item?id=50893071",
+      "score": 0,
+      "at": "2026-12-14T17:06:42Z",
+      "themes": [
+        "guilt and shame"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "Ask HN: How do you deal with AI anxiety?",
+      "url": "https://news.ycombinator.com/item?id=50891696",
+      "score": 0,
+      "at": "2026-12-14T15:48:24Z",
+      "themes": [
+        "guilt and shame"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "Ask HN: How do you deal with AI anxiety?",
+      "url": "https://news.ycombinator.com/item?id=50900730",
+      "score": 0,
+      "at": "2026-12-15T03:52:43Z",
+      "themes": [
+        "guilt and shame"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "Ask HN: How do you deal with AI anxiety?",
+      "url": "https://news.ycombinator.com/item?id=50900140",
+      "score": 0,
+      "at": "2026-12-15T02:26:43Z",
+      "themes": [
+        "guilt and shame"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "Ask HN: How do you deal with AI anxiety?",
+      "url": "https://news.ycombinator.com/item?id=50898854",
+      "score": 0,
+      "at": "2026-12-14T23:38:34Z",
+      "themes": [
+        "guilt and shame"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "Ask HN: How do you deal with AI anxiety?",
+      "url": "https://news.ycombinator.com/item?id=50892404",
+      "score": 0,
+      "at": "2026-12-14T16:31:51Z",
+      "themes": [
+        "guilt and shame"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "Ask HN: How do you deal with AI anxiety?",
+      "url": "https://news.ycombinator.com/item?id=50891244",
+      "score": 0,
+      "at": "2026-12-14T15:22:39Z",
+      "themes": [
+        "guilt and shame"
       ]
     },
     {
@@ -79,6 +159,26 @@
       "at": "2026-12-09T02:54:23Z",
       "themes": [
         "app shutdown or price"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "iConvert.ca – Quick, multi-modal data transformation",
+      "url": "https://news.ycombinator.com/item?id=50887987",
+      "score": 0,
+      "at": "2026-12-14T10:27:21Z",
+      "themes": [
+        "privacy and trust"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "Why did big pharmaceutical companies abandon antibiotics?",
+      "url": "https://news.ycombinator.com/item?id=50834138",
+      "score": 0,
+      "at": "2026-12-10T06:02:10Z",
+      "themes": [
+        "hard to stick with"
       ]
     }
   ]
