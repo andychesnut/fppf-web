@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-16T06:06:08.274Z",
+  "collected_at": "2026-12-16T21:21:52.421Z",
   "window_days": 14,
   "status": {
     "hn": {
@@ -8,7 +8,7 @@
     },
     "stackexchange": {
       "ok": true,
-      "n": 5
+      "n": 4
     },
     "reddit": {
       "ok": false,
@@ -19,15 +19,15 @@
       "error": "403"
     }
   },
-  "total_items": 100,
+  "total_items": 99,
   "themes": {
-    "hard to stick with": 1,
+    "hard to stick with": 2,
     "too manual or complex": 0,
-    "guilt and shame": 9,
+    "guilt and shame": 7,
     "paycheck to paycheck": 0,
     "where did it go": 0,
     "values vs spending": 0,
-    "privacy and trust": 0,
+    "privacy and trust": 1,
     "app shutdown or price": 2
   },
   "top": [
@@ -49,6 +49,16 @@
       "at": "2026-12-14T18:09:00Z",
       "themes": [
         "guilt and shame"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "I am curious about the anti-AI motivations",
+      "url": "https://news.ycombinator.com/item?id=50816859",
+      "score": 0,
+      "at": "2026-12-09T00:42:26Z",
+      "themes": [
+        "hard to stick with"
       ]
     },
     {
@@ -113,26 +123,6 @@
     },
     {
       "source": "hn",
-      "text": "Ask HN: How do you deal with AI anxiety?",
-      "url": "https://news.ycombinator.com/item?id=50892404",
-      "score": 0,
-      "at": "2026-12-14T16:31:51Z",
-      "themes": [
-        "guilt and shame"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "Ask HN: How do you deal with AI anxiety?",
-      "url": "https://news.ycombinator.com/item?id=50891244",
-      "score": 0,
-      "at": "2026-12-14T15:22:39Z",
-      "themes": [
-        "guilt and shame"
-      ]
-    },
-    {
-      "source": "hn",
       "text": "AI made me quit my developer career",
       "url": "https://news.ycombinator.com/item?id=50820962",
       "score": 0,
@@ -149,6 +139,16 @@
       "at": "2026-12-09T02:54:23Z",
       "themes": [
         "app shutdown or price"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "Toronto approves one-year data centre moratorium",
+      "url": "https://news.ycombinator.com/item?id=50925883",
+      "score": 0,
+      "at": "2026-12-16T20:50:08Z",
+      "themes": [
+        "privacy and trust"
       ]
     }
   ]
