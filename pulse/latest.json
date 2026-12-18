@@ -1,10 +1,10 @@
 {
-  "collected_at": "2026-12-17T18:02:09.247Z",
+  "collected_at": "2026-12-18T17:51:28.908Z",
   "window_days": 14,
   "status": {
     "hn": {
       "ok": true,
-      "n": 75
+      "n": 91
     },
     "stackexchange": {
       "ok": true,
@@ -19,28 +19,18 @@
       "error": "403"
     }
   },
-  "total_items": 78,
+  "total_items": 95,
   "themes": {
-    "hard to stick with": 2,
+    "hard to stick with": 3,
     "too manual or complex": 0,
     "guilt and shame": 6,
     "paycheck to paycheck": 0,
     "where did it go": 0,
     "values vs spending": 0,
-    "privacy and trust": 0,
-    "app shutdown or price": 3
+    "privacy and trust": 1,
+    "app shutdown or price": 2
   },
   "top": [
-    {
-      "source": "hn",
-      "text": "Show HN: ParfumTracker – Track fragrance prices across the US and pay less",
-      "url": "https://news.ycombinator.com/item?id=50934456",
-      "score": 1,
-      "at": "2026-12-17T11:56:19Z",
-      "themes": [
-        "app shutdown or price"
-      ]
-    },
     {
       "source": "hn",
       "text": "AI boom drives record rise in computer prices",
@@ -63,6 +53,16 @@
     },
     {
       "source": "hn",
+      "text": "Tell HN: Canada just passed privacy-destroying Bill C-22, companies are leaving",
+      "url": "https://news.ycombinator.com/item?id=50941129",
+      "score": 0,
+      "at": "2026-12-17T19:24:38Z",
+      "themes": [
+        "privacy and trust"
+      ]
+    },
+    {
+      "source": "hn",
       "text": "I am curious about the anti-AI motivations",
       "url": "https://news.ycombinator.com/item?id=50816859",
       "score": 0,
@@ -74,11 +74,21 @@
     {
       "source": "hn",
       "text": "Ask HN: How do you deal with AI anxiety?",
-      "url": "https://news.ycombinator.com/item?id=50908112",
+      "url": "https://news.ycombinator.com/item?id=50894353",
       "score": 0,
-      "at": "2026-12-15T17:48:27Z",
+      "at": "2026-12-14T18:21:15Z",
       "themes": [
         "guilt and shame"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "I am curious about the anti-AI motivations",
+      "url": "https://news.ycombinator.com/item?id=50821812",
+      "score": 0,
+      "at": "2026-12-09T12:33:10Z",
+      "themes": [
+        "hard to stick with"
       ]
     },
     {
