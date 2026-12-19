@@ -1,10 +1,10 @@
 {
-  "collected_at": "2026-12-18T17:51:28.908Z",
+  "collected_at": "2026-12-19T17:16:04.629Z",
   "window_days": 14,
   "status": {
     "hn": {
       "ok": true,
-      "n": 91
+      "n": 93
     },
     "stackexchange": {
       "ok": true,
@@ -19,14 +19,14 @@
       "error": "403"
     }
   },
-  "total_items": 95,
+  "total_items": 97,
   "themes": {
-    "hard to stick with": 3,
+    "hard to stick with": 1,
     "too manual or complex": 0,
-    "guilt and shame": 6,
+    "guilt and shame": 5,
     "paycheck to paycheck": 0,
     "where did it go": 0,
-    "values vs spending": 0,
+    "values vs spending": 1,
     "privacy and trust": 1,
     "app shutdown or price": 2
   },
@@ -63,32 +63,12 @@
     },
     {
       "source": "hn",
-      "text": "I am curious about the anti-AI motivations",
-      "url": "https://news.ycombinator.com/item?id=50816859",
+      "text": "The Wastefulness of Tech",
+      "url": "https://news.ycombinator.com/item?id=50966489",
       "score": 0,
-      "at": "2026-12-09T00:42:26Z",
+      "at": "2026-12-19T16:07:57Z",
       "themes": [
-        "hard to stick with"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "Ask HN: How do you deal with AI anxiety?",
-      "url": "https://news.ycombinator.com/item?id=50894353",
-      "score": 0,
-      "at": "2026-12-14T18:21:15Z",
-      "themes": [
-        "guilt and shame"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "I am curious about the anti-AI motivations",
-      "url": "https://news.ycombinator.com/item?id=50821812",
-      "score": 0,
-      "at": "2026-12-09T12:33:10Z",
-      "themes": [
-        "hard to stick with"
+        "values vs spending"
       ]
     },
     {
