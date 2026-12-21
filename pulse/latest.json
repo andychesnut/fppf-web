@@ -1,14 +1,14 @@
 {
-  "collected_at": "2026-12-20T17:28:39.263Z",
+  "collected_at": "2026-12-21T21:16:26.247Z",
   "window_days": 14,
   "status": {
     "hn": {
       "ok": true,
-      "n": 97
+      "n": 99
     },
     "stackexchange": {
       "ok": true,
-      "n": 5
+      "n": 3
     },
     "reddit": {
       "ok": false,
@@ -19,11 +19,11 @@
       "error": "403"
     }
   },
-  "total_items": 101,
+  "total_items": 102,
   "themes": {
     "hard to stick with": 2,
     "too manual or complex": 0,
-    "guilt and shame": 6,
+    "guilt and shame": 5,
     "paycheck to paycheck": 0,
     "where did it go": 0,
     "values vs spending": 0,
@@ -69,16 +69,6 @@
       "at": "2026-12-09T00:42:26Z",
       "themes": [
         "hard to stick with"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "Ask HN: How do you deal with AI anxiety?",
-      "url": "https://news.ycombinator.com/item?id=50894353",
-      "score": 0,
-      "at": "2026-12-14T18:21:15Z",
-      "themes": [
-        "guilt and shame"
       ]
     },
     {
