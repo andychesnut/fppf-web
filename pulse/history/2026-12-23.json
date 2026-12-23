@@ -1,0 +1,115 @@
+{
+  "collected_at": "2026-12-23T19:15:54.113Z",
+  "window_days": 14,
+  "status": {
+    "hn": {
+      "ok": true,
+      "n": 70
+    },
+    "stackexchange": {
+      "ok": true,
+      "n": 3
+    },
+    "reddit": {
+      "ok": false,
+      "error": "404"
+    },
+    "bluesky": {
+      "ok": false,
+      "error": "403"
+    }
+  },
+  "total_items": 73,
+  "themes": {
+    "hard to stick with": 0,
+    "too manual or complex": 0,
+    "guilt and shame": 4,
+    "paycheck to paycheck": 0,
+    "where did it go": 0,
+    "values vs spending": 1,
+    "privacy and trust": 1,
+    "app shutdown or price": 2
+  },
+  "top": [
+    {
+      "source": "hn",
+      "text": "Tell HN: Canada just passed privacy-destroying Bill C-22, companies are leaving",
+      "url": "https://news.ycombinator.com/item?id=50941129",
+      "score": 0,
+      "at": "2026-12-17T19:24:38Z",
+      "themes": [
+        "privacy and trust"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "I'm canceling my Anthropic Max subscription",
+      "url": "https://news.ycombinator.com/item?id=51007001",
+      "score": 0,
+      "at": "2026-12-22T14:13:59Z",
+      "themes": [
+        "app shutdown or price"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "DeepSeek prices may be causing Anthropic to influence government regulations",
+      "url": "https://news.ycombinator.com/item?id=51001548",
+      "score": 0,
+      "at": "2026-12-22T03:48:10Z",
+      "themes": [
+        "app shutdown or price"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "EY study finds AI value is lost where work hasn’t been redesigned",
+      "url": "https://news.ycombinator.com/item?id=51000696",
+      "score": 0,
+      "at": "2026-12-22T02:03:18Z",
+      "themes": [
+        "values vs spending"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "Ask HN: How do you deal with AI anxiety?",
+      "url": "https://news.ycombinator.com/item?id=50900730",
+      "score": 0,
+      "at": "2026-12-15T03:52:43Z",
+      "themes": [
+        "guilt and shame"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "Ask HN: How do you deal with AI anxiety?",
+      "url": "https://news.ycombinator.com/item?id=50900140",
+      "score": 0,
+      "at": "2026-12-15T02:26:43Z",
+      "themes": [
+        "guilt and shame"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "Ask HN: How do you deal with AI anxiety?",
+      "url": "https://news.ycombinator.com/item?id=50898854",
+      "score": 0,
+      "at": "2026-12-14T23:38:34Z",
+      "themes": [
+        "guilt and shame"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "Ask HN: How do you deal with AI anxiety?",
+      "url": "https://news.ycombinator.com/item?id=50893071",
+      "score": 0,
+      "at": "2026-12-14T17:06:42Z",
+      "themes": [
+        "guilt and shame"
+      ]
+    }
+  ]
+}
