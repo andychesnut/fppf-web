@@ -1,14 +1,14 @@
 {
-  "collected_at": "2026-12-24T19:12:46.324Z",
+  "collected_at": "2026-12-25T18:57:43.005Z",
   "window_days": 14,
   "status": {
     "hn": {
       "ok": true,
-      "n": 90
+      "n": 86
     },
     "stackexchange": {
       "ok": true,
-      "n": 2
+      "n": 3
     },
     "reddit": {
       "ok": false,
@@ -19,11 +19,11 @@
       "error": "403"
     }
   },
-  "total_items": 92,
+  "total_items": 89,
   "themes": {
     "hard to stick with": 0,
     "too manual or complex": 0,
-    "guilt and shame": 6,
+    "guilt and shame": 5,
     "paycheck to paycheck": 0,
     "where did it go": 0,
     "values vs spending": 0,
@@ -97,16 +97,6 @@
       "url": "https://news.ycombinator.com/item?id=50893071",
       "score": 0,
       "at": "2026-12-14T17:06:42Z",
-      "themes": [
-        "guilt and shame"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "I am not afraid for the future of mathematics",
-      "url": "https://news.ycombinator.com/item?id=51001523",
-      "score": 0,
-      "at": "2026-12-22T03:44:34Z",
       "themes": [
         "guilt and shame"
       ]
