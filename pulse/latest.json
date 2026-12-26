@@ -1,14 +1,14 @@
 {
-  "collected_at": "2026-12-25T18:57:43.005Z",
+  "collected_at": "2026-12-26T17:49:24.955Z",
   "window_days": 14,
   "status": {
     "hn": {
       "ok": true,
-      "n": 86
+      "n": 77
     },
     "stackexchange": {
       "ok": true,
-      "n": 3
+      "n": 4
     },
     "reddit": {
       "ok": false,
@@ -19,11 +19,11 @@
       "error": "403"
     }
   },
-  "total_items": 89,
+  "total_items": 81,
   "themes": {
-    "hard to stick with": 0,
+    "hard to stick with": 1,
     "too manual or complex": 0,
-    "guilt and shame": 5,
+    "guilt and shame": 6,
     "paycheck to paycheck": 0,
     "where did it go": 0,
     "values vs spending": 0,
@@ -63,6 +63,16 @@
     },
     {
       "source": "hn",
+      "text": "Abandonment of safe medical advice by LLMs under patient resistance",
+      "url": "https://news.ycombinator.com/item?id=51059963",
+      "score": 0,
+      "at": "2026-12-26T11:34:42Z",
+      "themes": [
+        "hard to stick with"
+      ]
+    },
+    {
+      "source": "hn",
       "text": "Ask HN: How do you deal with AI anxiety?",
       "url": "https://news.ycombinator.com/item?id=50900730",
       "score": 0,
@@ -97,6 +107,16 @@
       "url": "https://news.ycombinator.com/item?id=50893071",
       "score": 0,
       "at": "2026-12-14T17:06:42Z",
+      "themes": [
+        "guilt and shame"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "I am not afraid for the future of mathematics",
+      "url": "https://news.ycombinator.com/item?id=51001523",
+      "score": 0,
+      "at": "2026-12-22T03:44:34Z",
       "themes": [
         "guilt and shame"
       ]
