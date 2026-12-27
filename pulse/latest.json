@@ -1,14 +1,14 @@
 {
-  "collected_at": "2026-12-26T17:49:24.955Z",
+  "collected_at": "2026-12-27T18:13:15.378Z",
   "window_days": 14,
   "status": {
     "hn": {
       "ok": true,
-      "n": 77
+      "n": 87
     },
     "stackexchange": {
       "ok": true,
-      "n": 4
+      "n": 5
     },
     "reddit": {
       "ok": false,
@@ -19,18 +19,28 @@
       "error": "403"
     }
   },
-  "total_items": 81,
+  "total_items": 92,
   "themes": {
     "hard to stick with": 1,
     "too manual or complex": 0,
-    "guilt and shame": 6,
+    "guilt and shame": 5,
     "paycheck to paycheck": 0,
     "where did it go": 0,
     "values vs spending": 0,
-    "privacy and trust": 1,
-    "app shutdown or price": 1
+    "privacy and trust": 2,
+    "app shutdown or price": 2
   },
   "top": [
+    {
+      "source": "hn",
+      "text": "Ask HN: How to use left over tokens of LLM subscriptions",
+      "url": "https://news.ycombinator.com/item?id=51068727",
+      "score": 0,
+      "at": "2026-12-27T00:35:43Z",
+      "themes": [
+        "app shutdown or price"
+      ]
+    },
     {
       "source": "hn",
       "text": "AI boom drives record rise in computer prices",
@@ -113,12 +123,12 @@
     },
     {
       "source": "hn",
-      "text": "I am not afraid for the future of mathematics",
-      "url": "https://news.ycombinator.com/item?id=51001523",
+      "text": "London's facial recognition cameras blur the lines between security and privacy",
+      "url": "https://news.ycombinator.com/item?id=51073210",
       "score": 0,
-      "at": "2026-12-22T03:44:34Z",
+      "at": "2026-12-27T12:41:00Z",
       "themes": [
-        "guilt and shame"
+        "privacy and trust"
       ]
     }
   ]
