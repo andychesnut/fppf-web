@@ -1,10 +1,10 @@
 {
-  "collected_at": "2026-12-27T18:13:15.378Z",
+  "collected_at": "2026-12-28T22:56:08.853Z",
   "window_days": 14,
   "status": {
     "hn": {
       "ok": true,
-      "n": 87
+      "n": 85
     },
     "stackexchange": {
       "ok": true,
@@ -19,46 +19,26 @@
       "error": "403"
     }
   },
-  "total_items": 92,
+  "total_items": 90,
   "themes": {
-    "hard to stick with": 1,
+    "hard to stick with": 4,
     "too manual or complex": 0,
-    "guilt and shame": 5,
+    "guilt and shame": 3,
     "paycheck to paycheck": 0,
     "where did it go": 0,
     "values vs spending": 0,
-    "privacy and trust": 2,
-    "app shutdown or price": 2
+    "privacy and trust": 1,
+    "app shutdown or price": 0
   },
   "top": [
     {
       "source": "hn",
-      "text": "Ask HN: How to use left over tokens of LLM subscriptions",
-      "url": "https://news.ycombinator.com/item?id=51068727",
+      "text": "I Give Up on Games",
+      "url": "https://news.ycombinator.com/item?id=51086455",
       "score": 0,
-      "at": "2026-12-27T00:35:43Z",
+      "at": "2026-12-28T12:25:35Z",
       "themes": [
-        "app shutdown or price"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "AI boom drives record rise in computer prices",
-      "url": "https://news.ycombinator.com/item?id=50900374",
-      "score": 0,
-      "at": "2026-12-15T03:00:48Z",
-      "themes": [
-        "app shutdown or price"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "Ask HN: How do you deal with AI anxiety?",
-      "url": "https://news.ycombinator.com/item?id=50894121",
-      "score": 0,
-      "at": "2026-12-14T18:09:00Z",
-      "themes": [
-        "guilt and shame"
+        "hard to stick with"
       ]
     },
     {
@@ -73,10 +53,20 @@
     },
     {
       "source": "hn",
-      "text": "Abandonment of safe medical advice by LLMs under patient resistance",
-      "url": "https://news.ycombinator.com/item?id=51059963",
+      "text": "I Give Up on Games",
+      "url": "https://news.ycombinator.com/item?id=51090513",
       "score": 0,
-      "at": "2026-12-26T11:34:42Z",
+      "at": "2026-12-28T17:03:09Z",
+      "themes": [
+        "hard to stick with"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "I Give Up on Games",
+      "url": "https://news.ycombinator.com/item?id=51087587",
+      "score": 0,
+      "at": "2026-12-28T13:51:34Z",
       "themes": [
         "hard to stick with"
       ]
@@ -113,22 +103,12 @@
     },
     {
       "source": "hn",
-      "text": "Ask HN: How do you deal with AI anxiety?",
-      "url": "https://news.ycombinator.com/item?id=50893071",
+      "text": "I Give Up on Games",
+      "url": "https://news.ycombinator.com/item?id=51085875",
       "score": 0,
-      "at": "2026-12-14T17:06:42Z",
+      "at": "2026-12-28T11:35:08Z",
       "themes": [
-        "guilt and shame"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "London's facial recognition cameras blur the lines between security and privacy",
-      "url": "https://news.ycombinator.com/item?id=51073210",
-      "score": 0,
-      "at": "2026-12-27T12:41:00Z",
-      "themes": [
-        "privacy and trust"
+        "hard to stick with"
       ]
     }
   ]
