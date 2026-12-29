@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-28T1644Z",
+  "collected_at": "2026-12-29T0149Z",
   "site": "https://www.firstprinciplesmoney.com",
   "home_status": "200",
   "health": {
@@ -12,7 +12,7 @@
   },
   "metrics": {
     "ok": true,
-    "generated_at": "2026-12-28T16:44:48.133Z",
+    "generated_at": "2026-12-29T01:49:18.888Z",
     "db": true,
     "waitlist": {
       "total": 0,
@@ -25,6 +25,13 @@
       "test": 0
     },
     "events": [
+      {
+        "name": "bank_interest_view",
+        "all_time": 1,
+        "last_7d": 1,
+        "last_24h": 1,
+        "visitors_all_time": 1
+      },
       {
         "name": "email_saved",
         "all_time": 1,
@@ -41,17 +48,17 @@
       },
       {
         "name": "landing_view",
-        "all_time": 253,
-        "last_7d": 9,
-        "last_24h": 1,
-        "visitors_all_time": 235
+        "all_time": 256,
+        "last_7d": 11,
+        "last_24h": 4,
+        "visitors_all_time": 237
       },
       {
         "name": "offer_view",
-        "all_time": 11,
-        "last_7d": 0,
-        "last_24h": 0,
-        "visitors_all_time": 11
+        "all_time": 12,
+        "last_7d": 1,
+        "last_24h": 1,
+        "visitors_all_time": 12
       },
       {
         "name": "price_intent_view",
@@ -82,6 +89,13 @@
         "visitors_all_time": 1
       },
       {
+        "name": "spending_view",
+        "all_time": 1,
+        "last_7d": 1,
+        "last_24h": 1,
+        "visitors_all_time": 1
+      },
+      {
         "name": "start_step",
         "all_time": 6,
         "last_7d": 0,
@@ -90,17 +104,17 @@
       },
       {
         "name": "start_view",
-        "all_time": 6,
-        "last_7d": 0,
-        "last_24h": 0,
-        "visitors_all_time": 3
+        "all_time": 7,
+        "last_7d": 1,
+        "last_24h": 1,
+        "visitors_all_time": 4
       },
       {
         "name": "whatif_view",
-        "all_time": 1,
-        "last_7d": 0,
-        "last_24h": 0,
-        "visitors_all_time": 1
+        "all_time": 2,
+        "last_7d": 1,
+        "last_24h": 1,
+        "visitors_all_time": 2
       }
     ],
     "dropoff": [
