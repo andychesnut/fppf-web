@@ -1,10 +1,10 @@
 {
-  "collected_at": "2026-12-29T20:24:59.254Z",
+  "collected_at": "2026-12-30T19:52:10.789Z",
   "window_days": 14,
   "status": {
     "hn": {
       "ok": true,
-      "n": 83
+      "n": 79
     },
     "stackexchange": {
       "ok": true,
@@ -19,18 +19,28 @@
       "error": "403"
     }
   },
-  "total_items": 88,
+  "total_items": 84,
   "themes": {
-    "hard to stick with": 4,
+    "hard to stick with": 3,
     "too manual or complex": 0,
-    "guilt and shame": 0,
+    "guilt and shame": 1,
     "paycheck to paycheck": 0,
     "where did it go": 0,
     "values vs spending": 0,
-    "privacy and trust": 2,
+    "privacy and trust": 1,
     "app shutdown or price": 0
   },
   "top": [
+    {
+      "source": "hn",
+      "text": "Portland, OR: Why \"the city that works\" stopped working",
+      "url": "https://news.ycombinator.com/item?id=51114201",
+      "score": 0,
+      "at": "2026-12-30T04:04:43Z",
+      "themes": [
+        "hard to stick with"
+      ]
+    },
     {
       "source": "hn",
       "text": "I Give Up on Games",
@@ -53,26 +63,6 @@
     },
     {
       "source": "hn",
-      "text": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
-      "url": "https://news.ycombinator.com/item?id=51108293",
-      "score": 0,
-      "at": "2026-12-29T19:07:07Z",
-      "themes": [
-        "privacy and trust"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "I Give Up on Games",
-      "url": "https://news.ycombinator.com/item?id=51090513",
-      "score": 0,
-      "at": "2026-12-28T17:03:09Z",
-      "themes": [
-        "hard to stick with"
-      ]
-    },
-    {
-      "source": "hn",
       "text": "I Give Up on Games",
       "url": "https://news.ycombinator.com/item?id=51087587",
       "score": 0,
@@ -83,12 +73,12 @@
     },
     {
       "source": "hn",
-      "text": "I Give Up on Games",
-      "url": "https://news.ycombinator.com/item?id=51085875",
+      "text": "I am not afraid for the future of mathematics",
+      "url": "https://news.ycombinator.com/item?id=51001523",
       "score": 0,
-      "at": "2026-12-28T11:35:08Z",
+      "at": "2026-12-22T03:44:34Z",
       "themes": [
-        "hard to stick with"
+        "guilt and shame"
       ]
     }
   ]
