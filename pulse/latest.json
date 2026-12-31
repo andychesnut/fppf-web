@@ -1,14 +1,14 @@
 {
-  "collected_at": "2026-12-30T19:52:10.789Z",
+  "collected_at": "2026-12-31T20:09:38.412Z",
   "window_days": 14,
   "status": {
     "hn": {
       "ok": true,
-      "n": 79
+      "n": 83
     },
     "stackexchange": {
       "ok": true,
-      "n": 5
+      "n": 6
     },
     "reddit": {
       "ok": false,
@@ -19,15 +19,15 @@
       "error": "403"
     }
   },
-  "total_items": 84,
+  "total_items": 88,
   "themes": {
-    "hard to stick with": 3,
+    "hard to stick with": 4,
     "too manual or complex": 0,
-    "guilt and shame": 1,
+    "guilt and shame": 0,
     "paycheck to paycheck": 0,
     "where did it go": 0,
     "values vs spending": 0,
-    "privacy and trust": 1,
+    "privacy and trust": 0,
     "app shutdown or price": 0
   },
   "top": [
@@ -53,12 +53,12 @@
     },
     {
       "source": "hn",
-      "text": "Tell HN: Canada just passed privacy-destroying Bill C-22, companies are leaving",
-      "url": "https://news.ycombinator.com/item?id=50941129",
+      "text": "I Give Up on Games",
+      "url": "https://news.ycombinator.com/item?id=51090513",
       "score": 0,
-      "at": "2026-12-17T19:24:38Z",
+      "at": "2026-12-28T17:03:09Z",
       "themes": [
-        "privacy and trust"
+        "hard to stick with"
       ]
     },
     {
@@ -69,16 +69,6 @@
       "at": "2026-12-28T13:51:34Z",
       "themes": [
         "hard to stick with"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "I am not afraid for the future of mathematics",
-      "url": "https://news.ycombinator.com/item?id=51001523",
-      "score": 0,
-      "at": "2026-12-22T03:44:34Z",
-      "themes": [
-        "guilt and shame"
       ]
     }
   ]

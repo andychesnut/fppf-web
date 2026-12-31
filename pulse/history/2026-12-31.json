@@ -1,0 +1,75 @@
+{
+  "collected_at": "2026-12-31T20:09:38.412Z",
+  "window_days": 14,
+  "status": {
+    "hn": {
+      "ok": true,
+      "n": 83
+    },
+    "stackexchange": {
+      "ok": true,
+      "n": 6
+    },
+    "reddit": {
+      "ok": false,
+      "error": "404"
+    },
+    "bluesky": {
+      "ok": false,
+      "error": "403"
+    }
+  },
+  "total_items": 88,
+  "themes": {
+    "hard to stick with": 4,
+    "too manual or complex": 0,
+    "guilt and shame": 0,
+    "paycheck to paycheck": 0,
+    "where did it go": 0,
+    "values vs spending": 0,
+    "privacy and trust": 0,
+    "app shutdown or price": 0
+  },
+  "top": [
+    {
+      "source": "hn",
+      "text": "Portland, OR: Why \"the city that works\" stopped working",
+      "url": "https://news.ycombinator.com/item?id=51114201",
+      "score": 0,
+      "at": "2026-12-30T04:04:43Z",
+      "themes": [
+        "hard to stick with"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "I Give Up on Games",
+      "url": "https://news.ycombinator.com/item?id=51086455",
+      "score": 0,
+      "at": "2026-12-28T12:25:35Z",
+      "themes": [
+        "hard to stick with"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "I Give Up on Games",
+      "url": "https://news.ycombinator.com/item?id=51090513",
+      "score": 0,
+      "at": "2026-12-28T17:03:09Z",
+      "themes": [
+        "hard to stick with"
+      ]
+    },
+    {
+      "source": "hn",
+      "text": "I Give Up on Games",
+      "url": "https://news.ycombinator.com/item?id=51087587",
+      "score": 0,
+      "at": "2026-12-28T13:51:34Z",
+      "themes": [
+        "hard to stick with"
+      ]
+    }
+  ]
+}
