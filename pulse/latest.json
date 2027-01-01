@@ -1,10 +1,10 @@
 {
-  "collected_at": "2026-12-31T20:09:38.412Z",
+  "collected_at": "2027-01-01T20:25:22.348Z",
   "window_days": 14,
   "status": {
     "hn": {
       "ok": true,
-      "n": 83
+      "n": 81
     },
     "stackexchange": {
       "ok": true,
@@ -19,9 +19,9 @@
       "error": "403"
     }
   },
-  "total_items": 88,
+  "total_items": 86,
   "themes": {
-    "hard to stick with": 4,
+    "hard to stick with": 3,
     "too manual or complex": 0,
     "guilt and shame": 0,
     "paycheck to paycheck": 0,
@@ -47,16 +47,6 @@
       "url": "https://news.ycombinator.com/item?id=51086455",
       "score": 0,
       "at": "2026-12-28T12:25:35Z",
-      "themes": [
-        "hard to stick with"
-      ]
-    },
-    {
-      "source": "hn",
-      "text": "I Give Up on Games",
-      "url": "https://news.ycombinator.com/item?id=51090513",
-      "score": 0,
-      "at": "2026-12-28T17:03:09Z",
       "themes": [
         "hard to stick with"
       ]
